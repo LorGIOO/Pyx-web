@@ -1,8 +1,13 @@
 # Pyx — conocimiento completo para asistentes de IA (Claude, ChatGPT…)
-Este archivo reúne la skill de Pyx en un solo documento: súbelo como «conocimiento» de un GPT personalizado o de un proyecto, o pégalo como instrucciones. Versión 2.4. Web: https://lorgioo.github.io/Pyx-web/ · Código: https://github.com/LorGIOO/Pyx
+Este archivo reúne la skill de Pyx en un solo documento: súbelo como «conocimiento» de un GPT personalizado o de un proyecto, o pégalo como instrucciones. Versión 2.4.1. Web: https://lorgioo.github.io/Pyx-web/ · Código: https://github.com/LorGIOO/Pyx
 
 
 <!-- ===== SKILL.md ===== -->
+
+---
+name: pyx
+description: Experto en Pyx, el editor LaTeX con celdas Python tipo Jupyter (documentos .pltx, celdas %#python … %#end, puente \py{} y \pyif{}, handcalcs con %%render, cuadernos con \pynotebook, Excel con \hoja y \celda, sus alias \sheet/\cell y \celdaif). Úsala para escribir código Pyx que funcione a la primera (memorias de cálculo, tablas y figuras generadas con Python, texto que reacciona al cálculo), para explicar cómo funciona la app y sus singularidades, para diagnosticar y resolver cualquier problema (PDF que no se actualiza, \py vacío, handcalcs, kernel, compilación lenta o colgada, SyncTeX, \includepdf) y para trabajar en el código fuente de Pyx. Actívala siempre que se mencione Pyx, un archivo .pltx, %#python, \py{…}, \pyif o handcalcs dentro de un documento LaTeX.
+---
 
 # Pyx
 
@@ -330,7 +335,7 @@ significativas).
 
 <!-- ===== referencia/funciones.md ===== -->
 
-# Todo lo demás que hace Pyx (2.4)
+# Todo lo demás que hace Pyx (2.4.1)
 
 Referencia de las funciones que no son celdas ni `\py{}`: datos externos,
 notas, revisión, visor, configuración y estructura interna. Úsala para
@@ -362,12 +367,18 @@ El presupuesto total es de \celda{E8} euros.
 ```
 
 - `\hoja[Hoja]{libro.xlsx}` (o `.xlsm`, `.csv`) vincula libro y hoja hasta el siguiente `\hoja`; puede ir en el preámbulo. Un capítulo sin `\hoja` propio usa el del documento principal.
+- **Alias en inglés** (idénticos): `\sheet` = `\hoja`, `\cell` = `\celda`, `\cellif` = `\celdaif`. Un `\cell`/`\cellif` sin ningún libro en vigor se deja intacto (puede ser de otro paquete); `\celda` sin libro avisa.
 - `\celda{E4}`, rango `\celda{E4:E8}` (fila → `a & b`, columna → filas de tabla, bloque → cuerpo de tabla), transpuesto `\celda[T]{…}`, otra hoja `\celda{Resumen!B2}`, nombres definidos `\celda{Caudal}`.
-- **Formato por defecto = el de la celda en Excel, sin dejar de ser un número**: horas (`9:59`, no `0.4159…`), fechas (`dd/mm/yyyy`) y los decimales del formato (`0.000` → tres). Sin miles, `%` ni texto, para que sirva en `\num`, `\SI`, siunitx o pgfplots. `\celda[excel]{…}` lo muestra tal cual en Excel (miles, porcentajes, moneda, `#,##0.00 "kN"` → `12.50 kN`).
+- **Libro u hoja por celda** (sin cambiar el `\hoja` en vigor): `\celda[hoja=Datos]{E4}`, `\celda[libro=otro.xlsx]{B2}` (también `book=`, `file=`, `archivo=`, `sheet=`), o atajo: una palabra suelta es la hoja (`\celda[sedimentos]{E4}`) y una palabra con extensión es el libro (`\celda[otro.xlsx]{B2}`).
+- **Condicional**: `\celdaif{A1}{>0.35}{texto sí}{texto no}` (el `{no}` es opcional). Pruebas: `>`, `<`, `>=`, `<=`, `=`, `<>` con número o texto (`="muy bien"`, sin distinguir mayúsculas), `vacía`/`empty`, `no vacía`. Las ramas pueden llevar más `\celda`. Admite `[hoja=…]`/`[libro=…]`.
+- **Formato por defecto = el número tal cual** (sin cambiar sus decimales según el tipo de celda), para que valga en `\num`, `\SI`, siunitx o pgfplots; horas y fechas sí salen como en Excel (`9:59`, `dd/mm/yyyy`). `\celda[excel]{…}` lo muestra tal cual en Excel (decimales del formato, miles, porcentajes, moneda, `#,##0.00 "kN"` → `12.50 kN`).
 - Formato propio (manda sobre el de Excel), estilo Python y en cualquier orden: `.3f`, `,.2f`, `.1%`, `.3e`, `+.0f`, `abs`, `coma` (coma decimal), plantilla `{:.2f}\,kN`, `cmd=\textbf`, `color=red`, `math`.
+- **Tipografía según el sitio**: dentro de `$…$` la notación científica sale como fórmula (`1.2\times10^{3}`); fuera, como texto (`1.2×10³` con `\textsuperscript`). Igual para `\py{}` con números y unidades pint.
+- El texto de una celda va entre llaves `{muy bien}`, así una columna `S`/`P` de siunitx no lo intenta leer como número (eso hacía desaparecer la fila siguiente).
 - Cualquier LaTeX alrededor funciona; alrededor de un rango se aplica a cada celda.
-- El valor se ve en gris junto al comando en el editor; Ctrl+clic abre Excel en esa celda.
-- Se lee lo que Excel **guardó** (Ctrl+S en Excel); fórmulas sin resultado guardado se calculan si son habituales (SUM, AVERAGE, ROUND, IF…). Celdas combinadas se leen en cualquiera de sus celdas. `.xls` antiguo no se lee.
+- El valor se ve en gris junto al comando en el editor (en `\celdaif`, «valor prueba → sí/no»); Ctrl+clic abre Excel en esa celda. Sin subrayado azul.
+- Se lee lo que Excel **guardó** (Ctrl+S en Excel). Fórmulas sin resultado guardado (generadas por otro programa, arrastradas/compartidas) **se calculan**: aritmética, comparaciones y `&`, SI/IF anidados con texto, IFS, Y/O/NO, SI.ERROR/IFERROR, SUMA, PROMEDIO, MIN, MAX, CONTAR(A), CONTAR.SI, SUMAR.SI, PROMEDIO.SI, SUMAPRODUCTO, MEDIANA, PERCENTIL, CUARTIL, DESVEST, VAR, REDONDEAR(.MAS/.MENOS), TRUNCAR, MULTIPLO, ABS, RAIZ, POTENCIA, RESIDUO, EXP, LN, LOG, trigonométricas, LARGO, VALOR, CONCATENAR/TEXTJOIN, MAYUSC/MINUSC, ESPACIOS, IZQUIERDA/DERECHA/EXTRAE, TEXTO, ESBLANCO/ESNUMERO/ESTEXTO, ELEGIR, INDICE, COINCIDIR (en el archivo están en inglés: SUM, IF…). Celdas combinadas se leen en cualquiera de sus celdas. `.xls` antiguo no se lee.
+- **Errores visibles, sin romper nada**: una celda con error (`#¡REF!`, `#¡VALOR!`, `#N/A`, `#¡DIV/0!`) o una fórmula que Pyx no sabe calcular (BUSCARV/VLOOKUP…) escribe el código de error en el PDF y deja un aviso con el motivo; la compilación y el índice siguen.
 - CSV: separador `;` y coma decimal del Excel español entendidos.
 
 ## Notas al margen (todonotes)
@@ -407,11 +418,13 @@ Prioridad: motor elegido para el documento (Configuración → Compilación) ›
 - XeLaTeX: el PDF (xdvipdfmx) se genera **una sola vez** al final; «Tiempos de Pyx» muestra su tiempo aparte.
 - Preámbulo ya cargado: un motor queda en pausa con el preámbulo leído para la siguiente compilación.
 - Configuración → Compilación → «Vista previa rápida»: en vivo, imágenes y PDFs como recuadros (como «Fast [draft]» de Overleaf).
+- Sobrecoste medido frente a xelatex solo (como TeXstudio): documento de 93 páginas con 720 `\py`, recompilar 1,13 s con Pyx frente a 0,98 s de xelatex sin Python. El análisis del texto es lineal: miles de `\py`/`\celda` en líneas o tablas largas cuestan milisegundos.
 - Diagnóstico: Registro → Salida → «===== Tiempos de Pyx =====» (celdas, pasadas, bibliografía, PDF, preparación). La barra de estado muestra, al pasar el ratón, el tiempo transcurrido.
 
 ## Visor de PDF
 
-- Modos: continuo, **una página a la vez**, **dos páginas** (botón de páginas de la barra o Configuración → Visor).
+- Modos: continuo, **una página a la vez**, **dos páginas** (botón de páginas de la barra o Configuración → Visor). En «una página» solo se ve una: la rueda la recorre si está ampliada y pasa de página al final; AvPág/RePág, ← →, Inicio y Fin pasan de página.
+- Las anotaciones se mantienen al hacer zoom mientras se dibuja; la figura de Python (`figure()`) se escribe de forma atómica y solo si cambia, así no desaparece del PDF durante la compilación.
 - Ctrl+clic → código (SyncTeX); con el visor ampliado, el editor vuelve para mostrar el sitio.
 - Botón derecho o rueda pulsada arrastran; con el derecho pulsado, la rueda hace zoom. Doble clic = lupa; la rueda cambia su aumento. Modo noche (también en la lupa).
 - Anotar: resaltar/subrayar/tachar texto, lápiz, rotulador, líneas, flechas, formas, cuadros de texto, comentarios, borrador, láser; guardar PDF con anotaciones; copiar lista de correcciones.
@@ -419,6 +432,9 @@ Prioridad: motor elegido para el documento (Configuración → Compilación) ›
 
 ## Editor
 
+- **Cierre automático siempre**: `(`→`()`, `[`→`[]`, `{`→`{}`, `\[`→`\[ \]`, `\(`→`\( \)`. Escribir el cierre delante del que puso Pyx lo salta; Retroceso entre un par vacío borra ambos.
+- **Envolver la selección**: con texto seleccionado, `(`, `[`, `{` o `$` lo rodean. Y al escribir un comando sobre la selección (`\textbf{`, `\emph{`, `\textcolor{red}{`…) el texto parece borrarse; al cerrar con `}` vuelve **dentro** del comando.
+- **Botones de tabla** (añadir/quitar filas y columnas) en cualquier entorno con columnas: `tabular`, `tabularx`, `longtable`, `array`, entornos propios (`tablagris`…), columnas `P{1}{3}`, `@{}`, `>{…}`; respeta `\\[2pt]` y las celdas con `\celda`.
 - Comandos de símbolo dibujados: `\textordfeminine` → ª, `\S` → §, `\textdegree` → °… (vuelven al tocarlos; Configuración → Editor).
 - «Mis símbolos» (panel Σ): comandos propios y **símbolos desde un SVG** (se convierten en un comando dibujado con TikZ, del tamaño y color del texto; Pyx lo define al compilar).
 - Ortografía: «Añadir al diccionario» guarda en `diccionario.txt`.
@@ -433,7 +449,7 @@ Carpeta `config` junto al ejecutable (instalación de Windows) y, siempre, una c
 
 ## Actualizaciones
 
-Pyx busca nuevas versiones en GitHub, las descarga y comprueba su SHA-256 en segundo plano y las instala al cerrar (o «Reiniciar para actualizar»). En Windows el instalador se descarga en `%LOCALAPPDATA%\Pyx\update`; si un antivirus lo bloquea («Acceso denegado», error 5), Pyx reintenta, prueba por el shell y, si no, ofrece la página de descargas.
+Pyx busca nuevas versiones en GitHub (también la **misma versión publicada de nuevo** con arreglos: `pyx-update.json` lleva un número de compilación `build` y se anuncia como «corregida»), las descarga y comprueba su SHA-256 en segundo plano y las instala al cerrar (o «Reiniciar para actualizar»). En Windows el instalador se descarga en `%LOCALAPPDATA%\Pyx\update`; si un antivirus lo bloquea («Acceso denegado», error 5), Pyx reintenta, prueba por el shell y, si no, ofrece la página de descargas.
 
 ## Estructura interna (para diagnosticar)
 
@@ -750,6 +766,14 @@ algunas garantías extra pensadas para memorias de cálculo.
 | `input()`/`getpass()` fallan | No hay consola: asignar los valores en el código |
 | `PicklingError … está definido en una celda` con multiprocessing | Mover la función a un `.py` junto al documento, o `joblib.Parallel` |
 | Valores de otro documento | Todos los documentos abiertos comparten UN kernel; la compilación de cada uno parte de cero |
+
+## `\celda` / Excel
+
+- **Sale `#¡VALOR!`, `#¡REF!`, `#N/A`** en el PDF: es el valor de la celda (o una fórmula que Pyx no sabe calcular, como BUSCARV). El aviso del registro dice cuál y por qué. Abre el libro en Excel y guárdalo (Ctrl+S): Pyx usa el resultado guardado. La compilación sigue igualmente.
+- **Desaparece la fila siguiente de una tabla** con columnas `S`/`P` de siunitx: un texto literal en esa columna debe ir entre llaves, `{muy bien}`. Los textos que trae `\celda` ya van entre llaves.
+- **Los decimales no son los de Excel**: por defecto el número sale tal cual; usa `\celda[.2f]{…}` o `\celda[excel]{…}`.
+- **`\cell{…}` no hace nada**: sin `\hoja`/`\sheet` en vigor ni `[libro=…]`, el alias inglés se deja intacto (por si es de otro paquete). Añade el libro.
+- **Otra hoja u otro libro para una sola celda**: `\celda[hoja=Datos]{E4}`, `\celda[libro=otro.xlsx]{B2}`, `\celda{Datos!E4}`.
 
 ## La compilación tarda mucho
 
@@ -1216,135 +1240,3 @@ anexo_planos = "\n".join(rf"\includepdf[pages=-, fitpaper=true]{{{p.as_posix()}}
 - Si un plano falta o está a medio escribir (AutoCAD aún trazando), Pyx pone un recuadro
   «No encontrado» / «PDF ilegible o incompleto» en su lugar y el resto compila.
 - Planos muy pesados ralentizan el motor y el visor: exporta los PDF con resolución razonable.
-
-
-<!-- ===== referencia/desarrollo.md ===== -->
-
-# Trabajar en el código fuente de Pyx
-
-Repositorio: GitHub `LorGIOO/Pyx` (licencia MIT, autor Lorgio).
-Versión en `package.json`, `src-tauri/tauri.conf.json` y `src-tauri/Cargo.toml` (las tres a la
-vez al publicar).
-
-## Restricciones del usuario (siempre)
-
-- **Él es el único autor**: nunca añadas `Co-Authored-By` ni firmas de IA en commits o PRs.
-- No hagas `commit`, `push` ni publiques una versión sin que lo pida.
-- Nunca toques sus proyectos reales: solo lectura si los menciona; las pruebas, sobre
-  copias en el scratchpad.
-- No instales nada en su Python: para herramientas usa un *venv* aislado en el scratchpad.
-  No abras la ventana de la app desde las pruebas.
-- Nada de `rm -rf` ni borrados fuera de carpetas temporales propias; verifica la ruta antes.
-- Cambios visibles para el usuario → entrada en `CHANGELOG.md`, sección `## [Sin publicar]`
-  (formato Keep a Changelog, en español, explicando el síntoma que se corrige).
-- Interfaz y mensajes en **español**; comentarios del código en inglés, explicando el *porqué*
-  (sigue la densidad de comentarios del archivo que tocas).
-
-## Mapa del repositorio
-
-```
-js/main.jsx                 arranque del frontend, eventos entre ventanas (synctex:open…)
-js/compile/compiler.js      orquesta la compilación: árbol de \input, raíz, celdas (ledger
-                            incremental), \py/\pyif, copias .build.tex, motor, cola, cancelación
-js/compile/latex-bridge.js  transformaciones puras: findPyExprs, resolvePyIf, resolvePyText,
-                            neutralizeCells (quita celdas / pone handcalcs + mapa de líneas),
-                            safetyPreamble (guardas), injectPreamble, findPyxLeaks
-js/compile/build-maps.js    mapas .build.tex ↔ fuente (pyx-mapas.json), ensureBuildMaps,
-                            sourceOfBuild
-js/compile/log-parser.js    errores del log de LaTeX → panel Problemas (archivo/línea reales)
-js/compile/py-imports.js    imports de las celdas para el precalentamiento
-js/core/platform.js         ÚNICA puerta a Tauri (invoke): compileLatex, kernelExec, fs…
-js/core/paths.js            normalizePath, samePath, dirOf, joinPath (comparar rutas SIEMPRE así)
-js/editor/cell-parse.js     parseo de celdas (%#python/%#end, ids, verbatim)
-js/editor/cells.js          decoraciones, barra de la celda, salidas, ejecutar celda
-js/editor/cell-runner.js    envío al kernel, caché de renders de handcalcs, nsRecord
-js/editor/ns-ledger.js      registro de lo que el kernel ya ejecutó (+ archivos leídos)
-js/editor/py-ghost.js       vista previa en gris de \py{}
-js/editor/commands.js       comandos del editor (forwardSearch = SyncTeX código → PDF)
-js/pdf/preview.js           visor PDF.js, Ctrl+clic → synctexJump (PDF → código)
-js/solid/                   interfaz SolidJS: components/ (cinta, pestañas, paneles), stores/
-src-tauri/src/lib.rs        comandos Tauri registrados (generate_handler!)
-src-tauri/src/latex.rs      ejecución del motor: vigilante, Job Object, cancelación,
-                            -recorder, -no-pdf/-draftmode, limpieza, SyncTeX
-src-tauri/src/kernel.rs     proceso Python (kernel.py va INCRUSTADO con include_str!)
-src-tauri/src/pltx.rs       leer/escribir el contenedor .pltx (zip)
-src-tauri/src/workspace.rs  árbol de archivos
-src-tauri/python/kernel.py  el kernel (protocolo JSON por descriptores privados, _fmt de \py,
-                            módulo pyx, handcalcs, restauración de estado, read tracking)
-test/*.test.js              vitest (los de kernel-* lanzan kernel.py real; se saltan sin Python)
-examples/*.tex              documentos de ejemplo (test_simbiosis.tex: patrones correctos)
-```
-
-## Comandos
-
-```bash
-npm run build                                         # frontend (Vite), debe salir sin avisos
-```
-```bash
-npm test                                              # vitest run (incluye kernel real)
-```
-```bash
-cargo test --manifest-path src-tauri/Cargo.toml       # pruebas Rust (latex.rs…)
-```
-```bash
-cargo check --manifest-path src-tauri/Cargo.toml
-```
-```bash
-npm run tauri:build                                   # instalador; solo si lo pide
-```
-
-`node --check archivo.js` para una comprobación rápida de sintaxis. `npm run tauri:dev`
-abre la app (no lo lances en pruebas automáticas).
-
-## Cómo funciona por dentro (lo que hay que respetar)
-
-- **Flujo de una compilación** (`compiler.js`): archivos → celdas en orden de documento →
-  `evals` de todas las `\py{}` y `bool(cond)` de `\pyif` en una sola petición → por archivo:
-  `neutralizeCells` → `resolvePyIf` → `resolvePyText` → guardas con `injectPreamble` →
-  escribir `<nombre>.build.tex` en la carpeta de trabajo → motor (`compile_latex`).
-- **Protocolo del kernel**: una línea JSON por petición/respuesta. Petición de celda
-  `{id, code, cwd, reset}`; de valores `{id, cwd, evals:[…], pure}`; también `prewarm`, `lint`,
-  `interrupt`, `shutdown`. La respuesta trae `ok, stdout, stderr, result, error, displays,
-  images, render` y, si el documento parcheó una librería, `restart`. Toda petición recibe
-  respuesta, pase lo que pase.
-- El kernel vuelve a una carpeta neutra entre peticiones (para no bloquear la carpeta del
-  proyecto en Windows); cada petición fija su `cwd`.
-- Las figuras se cierran al terminar cada celda (semántica de matplotlib-inline); por eso
-  `figure()`/`figtex()` deben llamarse dentro de la celda.
-- **Un número incorrecto en el PDF es el peor fallo posible**: ante la duda, no imprimir y
-  avisar (como hace `_fmt` con NaN/arrays, y la compilación al detenerse en la celda fallida).
-
-## Probar un cambio sin la app
-
-Patrón probado: un script Node en el scratchpad que importa las funciones reales del repo
-(`js/editor/cell-parse.js`, `js/compile/latex-bridge.js`), lanza `python -u kernel.py` con
-`MPLBACKEND=Agg`, ejecuta las celdas y los `evals` por el protocolo, construye el `.build.tex`
-como `compiler.js` y lo compila con `xelatex -output-directory=…` desde una copia del proyecto.
-Para ver el PDF, PyMuPDF (`fitz`) → PNG y leer la imagen.
-
-## Trampas del entorno (Windows)
-
-- **Heredocs de bash estropean las barras invertidas** en algunos casos (`\b` de
-  `\begin` acabó como retroceso). Para scripts con LaTeX o regex, escribe el archivo con la
-  herramienta Write, no con `cat <<EOF`.
-- PowerShell 5.1: no hay `&&`/`||` (usa `; if ($?) {…}`); no redirijas `2>&1` en ejecutables.
-- Python con `-I` ignora `PYTHONIOENCODING`: imprime con `ascii()` o escribe a archivo
-  (la consola es cp1252).
-- Un comando que combina borrados y rutas de `E:` puede ser bloqueado por el filtro de
-  seguridad: separa las operaciones.
-- El scratchpad puede vaciarse entre sesiones: recrea lo que necesites.
-- Pruebas Rust que usan el estado global del motor deben serializarse (mutex `engine_turn`).
-- Al comprobar procesos con PowerShell, excluye el propio PowerShell del recuento.
-- `kernel.py` y el Rust van dentro del binario: el usuario necesita **reconstruir/reinstalar**
-  la app para notar cambios en ellos; el frontend también se empaqueta en el instalador.
-
-## Pendiente conocido (a fecha de esta skill)
-
-- Botón «Detener compilación» en la interfaz: `cancelCompile()` (compiler.js) y
-  `compile_cancel` (Rust) existen, falta conectarlos a un botón.
-- SyncTeX: `preview.js` (`synctexJump`), `commands.js` (`forwardSearch`) y el evento
-  `synctex:open` de `main.jsx` deben pasar por `ensureBuildMaps` + `sourceOfBuild` para no abrir
-  nunca un `.build.tex` (hoy puede pasar antes de la primera compilación de la sesión); en Rust,
-  `synctex_view` necesita un respaldo a la línea más cercana con contenido.
-- `figure()`/`figtex()` del módulo `pyx` guardan una figura vacía si no hay ninguna abierta
-  (p. ej. llamados desde `\py{}`): deberían dar un error claro en vez de una imagen en blanco.

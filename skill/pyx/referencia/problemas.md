@@ -83,6 +83,14 @@
 | `PicklingError … está definido en una celda` con multiprocessing | Mover la función a un `.py` junto al documento, o `joblib.Parallel` |
 | Valores de otro documento | Todos los documentos abiertos comparten UN kernel; la compilación de cada uno parte de cero |
 
+## `\celda` / Excel
+
+- **Sale `#¡VALOR!`, `#¡REF!`, `#N/A`** en el PDF: es el valor de la celda (o una fórmula que Pyx no sabe calcular, como BUSCARV). El aviso del registro dice cuál y por qué. Abre el libro en Excel y guárdalo (Ctrl+S): Pyx usa el resultado guardado. La compilación sigue igualmente.
+- **Desaparece la fila siguiente de una tabla** con columnas `S`/`P` de siunitx: un texto literal en esa columna debe ir entre llaves, `{muy bien}`. Los textos que trae `\celda` ya van entre llaves.
+- **Los decimales no son los de Excel**: por defecto el número sale tal cual; usa `\celda[.2f]{…}` o `\celda[excel]{…}`.
+- **`\cell{…}` no hace nada**: sin `\hoja`/`\sheet` en vigor ni `[libro=…]`, el alias inglés se deja intacto (por si es de otro paquete). Añade el libro.
+- **Otra hoja u otro libro para una sola celda**: `\celda[hoja=Datos]{E4}`, `\celda[libro=otro.xlsx]{B2}`, `\celda{Datos!E4}`.
+
 ## La compilación tarda mucho
 
 Lee «Tiempos de Pyx» para saber dónde se va el tiempo.

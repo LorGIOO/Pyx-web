@@ -13,6 +13,70 @@
    ========================================================================== */
 window.PYX_NOVEDADES = [
   {
+    version: "2.4.1",
+    fecha: "2026-11-29",
+    titulo: "Excel celda a celda, cierre automático y una página de verdad",
+    grupos: [
+      {
+        nombre: "Excel",
+        cambios: [
+          "`\\celda[hoja=Datos]{E4}`, `\\celda[libro=otro.xlsx]{B2}` o `\\celda[sedimentos]{E4}`: **cada celda de su libro u hoja**.",
+          "Alias en inglés: `\\sheet`, `\\cell` y `\\cellif`. Nuevo `\\celdaif{A1}{>0.35}{sí}{no}`: texto según el valor de una celda.",
+          "Pyx **calcula las fórmulas** sin valor guardado: SI anidados con texto, fórmulas arrastradas, SUMAR.SI, CONTAR.SI, INDICE/COINCIDIR y muchas más.",
+          "Los números salen **tal cual** (sin cambiar decimales por el formato de la celda); `\\celda[excel]` los muestra como Excel. Tipografía de fórmula dentro de `$…$` y de texto fuera.",
+          "`#¡REF!`, `#¡VALOR!`, `#N/A`… se ven en el PDF y en el aviso, sin parar la compilación ni el índice. La fila tras una celda de texto ya no desaparece y no hay subrayado azul.",
+        ],
+      },
+      {
+        nombre: "Editor",
+        cambios: [
+          "**Cierre automático siempre**: `(`, `[`, `{`, `\\[`, `\\(`. Con texto seleccionado, un paréntesis o `$` lo envuelven, y al escribir `\\textbf{` el texto vuelve dentro al cerrar la llave.",
+          "Botones de tabla en **cualquier entorno** con columnas (tablas propias, `tabularx`, `longtable`, columnas `P{…}`).",
+          "Análisis mucho más rápido con documentos enormes: miles de `\\py` o `\\celda` en milisegundos.",
+        ],
+      },
+      {
+        nombre: "Visor y actualizaciones",
+        cambios: [
+          "**Una página a la vez** de verdad: la rueda, AvPág/RePág, flechas, Inicio y Fin pasan de página.",
+          "Las anotaciones ya no desaparecen al hacer zoom mientras se dibuja; la imagen generada por Python no parpadea al compilar.",
+          "Una versión publicada de nuevo con arreglos también se ofrece como actualización («corregida»).",
+        ],
+      },
+    ],
+    en: {
+      titulo: "Excel cell by cell, auto-closing brackets and a real single page",
+      grupos: [
+        {
+          nombre: "Excel",
+          cambios: [
+            "`\\cell[sheet=Data]{E4}`, `\\cell[book=other.xlsx]{B2}` or `\\cell[sediments]{E4}`: **each cell from its own workbook or sheet**.",
+            "English aliases: `\\sheet`, `\\cell` and `\\cellif`. New `\\cellif{A1}{>0.35}{yes}{no}`: text depending on a cell's value.",
+            "Pyx **works out formulas** with no saved value: nested IFs with text, dragged formulas, SUMIF, COUNTIF, INDEX/MATCH and many more.",
+            "Numbers come out **as they are** (decimals not changed by the cell format); `\\cell[excel]` shows them as Excel does. Math typography inside `$…$`, text typography outside.",
+            "`#REF!`, `#VALUE!`, `#N/A`… show in the PDF and in the warning, without stopping the compile or the TOC. The row after a text cell no longer disappears, and no blue underline.",
+          ],
+        },
+        {
+          nombre: "Editor",
+          cambios: [
+            "**Brackets always close**: `(`, `[`, `{`, `\\[`, `\\(`. With text selected, a bracket or `$` wraps it, and typing `\\textbf{` puts the text back inside when you close the brace.",
+            "Table buttons in **any environment** with columns (custom tables, `tabularx`, `longtable`, `P{…}` columns).",
+            "Much faster analysis of huge documents: thousands of `\\py` or `\\cell` in milliseconds.",
+          ],
+        },
+        {
+          nombre: "Viewer and updates",
+          cambios: [
+            "A **real single page** mode: the wheel, PgDn/PgUp, arrows, Home and End turn the page.",
+            "Annotations no longer vanish when zooming while drawing; the image made by Python no longer flickers while compiling.",
+            "A version republished with fixes is offered as an update too («fixed»).",
+          ],
+        },
+      ],
+    },
+  },
+  {
     version: "2.4.0",
     fecha: "2026-11-29",
     titulo: "Reglas sobre el PDF, una o dos páginas y Excel tal como se ve",

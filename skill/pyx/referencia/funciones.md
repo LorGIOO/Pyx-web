@@ -1,4 +1,4 @@
-# Todo lo demás que hace Pyx (2.4)
+# Todo lo demás que hace Pyx (2.4.1)
 
 Referencia de las funciones que no son celdas ni `\py{}`: datos externos,
 notas, revisión, visor, configuración y estructura interna. Úsala para
@@ -30,12 +30,18 @@ El presupuesto total es de \celda{E8} euros.
 ```
 
 - `\hoja[Hoja]{libro.xlsx}` (o `.xlsm`, `.csv`) vincula libro y hoja hasta el siguiente `\hoja`; puede ir en el preámbulo. Un capítulo sin `\hoja` propio usa el del documento principal.
+- **Alias en inglés** (idénticos): `\sheet` = `\hoja`, `\cell` = `\celda`, `\cellif` = `\celdaif`. Un `\cell`/`\cellif` sin ningún libro en vigor se deja intacto (puede ser de otro paquete); `\celda` sin libro avisa.
 - `\celda{E4}`, rango `\celda{E4:E8}` (fila → `a & b`, columna → filas de tabla, bloque → cuerpo de tabla), transpuesto `\celda[T]{…}`, otra hoja `\celda{Resumen!B2}`, nombres definidos `\celda{Caudal}`.
-- **Formato por defecto = el de la celda en Excel, sin dejar de ser un número**: horas (`9:59`, no `0.4159…`), fechas (`dd/mm/yyyy`) y los decimales del formato (`0.000` → tres). Sin miles, `%` ni texto, para que sirva en `\num`, `\SI`, siunitx o pgfplots. `\celda[excel]{…}` lo muestra tal cual en Excel (miles, porcentajes, moneda, `#,##0.00 "kN"` → `12.50 kN`).
+- **Libro u hoja por celda** (sin cambiar el `\hoja` en vigor): `\celda[hoja=Datos]{E4}`, `\celda[libro=otro.xlsx]{B2}` (también `book=`, `file=`, `archivo=`, `sheet=`), o atajo: una palabra suelta es la hoja (`\celda[sedimentos]{E4}`) y una palabra con extensión es el libro (`\celda[otro.xlsx]{B2}`).
+- **Condicional**: `\celdaif{A1}{>0.35}{texto sí}{texto no}` (el `{no}` es opcional). Pruebas: `>`, `<`, `>=`, `<=`, `=`, `<>` con número o texto (`="muy bien"`, sin distinguir mayúsculas), `vacía`/`empty`, `no vacía`. Las ramas pueden llevar más `\celda`. Admite `[hoja=…]`/`[libro=…]`.
+- **Formato por defecto = el número tal cual** (sin cambiar sus decimales según el tipo de celda), para que valga en `\num`, `\SI`, siunitx o pgfplots; horas y fechas sí salen como en Excel (`9:59`, `dd/mm/yyyy`). `\celda[excel]{…}` lo muestra tal cual en Excel (decimales del formato, miles, porcentajes, moneda, `#,##0.00 "kN"` → `12.50 kN`).
 - Formato propio (manda sobre el de Excel), estilo Python y en cualquier orden: `.3f`, `,.2f`, `.1%`, `.3e`, `+.0f`, `abs`, `coma` (coma decimal), plantilla `{:.2f}\,kN`, `cmd=\textbf`, `color=red`, `math`.
+- **Tipografía según el sitio**: dentro de `$…$` la notación científica sale como fórmula (`1.2\times10^{3}`); fuera, como texto (`1.2×10³` con `\textsuperscript`). Igual para `\py{}` con números y unidades pint.
+- El texto de una celda va entre llaves `{muy bien}`, así una columna `S`/`P` de siunitx no lo intenta leer como número (eso hacía desaparecer la fila siguiente).
 - Cualquier LaTeX alrededor funciona; alrededor de un rango se aplica a cada celda.
-- El valor se ve en gris junto al comando en el editor; Ctrl+clic abre Excel en esa celda.
-- Se lee lo que Excel **guardó** (Ctrl+S en Excel); fórmulas sin resultado guardado se calculan si son habituales (SUM, AVERAGE, ROUND, IF…). Celdas combinadas se leen en cualquiera de sus celdas. `.xls` antiguo no se lee.
+- El valor se ve en gris junto al comando en el editor (en `\celdaif`, «valor prueba → sí/no»); Ctrl+clic abre Excel en esa celda. Sin subrayado azul.
+- Se lee lo que Excel **guardó** (Ctrl+S en Excel). Fórmulas sin resultado guardado (generadas por otro programa, arrastradas/compartidas) **se calculan**: aritmética, comparaciones y `&`, SI/IF anidados con texto, IFS, Y/O/NO, SI.ERROR/IFERROR, SUMA, PROMEDIO, MIN, MAX, CONTAR(A), CONTAR.SI, SUMAR.SI, PROMEDIO.SI, SUMAPRODUCTO, MEDIANA, PERCENTIL, CUARTIL, DESVEST, VAR, REDONDEAR(.MAS/.MENOS), TRUNCAR, MULTIPLO, ABS, RAIZ, POTENCIA, RESIDUO, EXP, LN, LOG, trigonométricas, LARGO, VALOR, CONCATENAR/TEXTJOIN, MAYUSC/MINUSC, ESPACIOS, IZQUIERDA/DERECHA/EXTRAE, TEXTO, ESBLANCO/ESNUMERO/ESTEXTO, ELEGIR, INDICE, COINCIDIR (en el archivo están en inglés: SUM, IF…). Celdas combinadas se leen en cualquiera de sus celdas. `.xls` antiguo no se lee.
+- **Errores visibles, sin romper nada**: una celda con error (`#¡REF!`, `#¡VALOR!`, `#N/A`, `#¡DIV/0!`) o una fórmula que Pyx no sabe calcular (BUSCARV/VLOOKUP…) escribe el código de error en el PDF y deja un aviso con el motivo; la compilación y el índice siguen.
 - CSV: separador `;` y coma decimal del Excel español entendidos.
 
 ## Notas al margen (todonotes)
@@ -75,11 +81,13 @@ Prioridad: motor elegido para el documento (Configuración → Compilación) ›
 - XeLaTeX: el PDF (xdvipdfmx) se genera **una sola vez** al final; «Tiempos de Pyx» muestra su tiempo aparte.
 - Preámbulo ya cargado: un motor queda en pausa con el preámbulo leído para la siguiente compilación.
 - Configuración → Compilación → «Vista previa rápida»: en vivo, imágenes y PDFs como recuadros (como «Fast [draft]» de Overleaf).
+- Sobrecoste medido frente a xelatex solo (como TeXstudio): documento de 93 páginas con 720 `\py`, recompilar 1,13 s con Pyx frente a 0,98 s de xelatex sin Python. El análisis del texto es lineal: miles de `\py`/`\celda` en líneas o tablas largas cuestan milisegundos.
 - Diagnóstico: Registro → Salida → «===== Tiempos de Pyx =====» (celdas, pasadas, bibliografía, PDF, preparación). La barra de estado muestra, al pasar el ratón, el tiempo transcurrido.
 
 ## Visor de PDF
 
-- Modos: continuo, **una página a la vez**, **dos páginas** (botón de páginas de la barra o Configuración → Visor).
+- Modos: continuo, **una página a la vez**, **dos páginas** (botón de páginas de la barra o Configuración → Visor). En «una página» solo se ve una: la rueda la recorre si está ampliada y pasa de página al final; AvPág/RePág, ← →, Inicio y Fin pasan de página.
+- Las anotaciones se mantienen al hacer zoom mientras se dibuja; la figura de Python (`figure()`) se escribe de forma atómica y solo si cambia, así no desaparece del PDF durante la compilación.
 - Ctrl+clic → código (SyncTeX); con el visor ampliado, el editor vuelve para mostrar el sitio.
 - Botón derecho o rueda pulsada arrastran; con el derecho pulsado, la rueda hace zoom. Doble clic = lupa; la rueda cambia su aumento. Modo noche (también en la lupa).
 - Anotar: resaltar/subrayar/tachar texto, lápiz, rotulador, líneas, flechas, formas, cuadros de texto, comentarios, borrador, láser; guardar PDF con anotaciones; copiar lista de correcciones.
@@ -87,6 +95,9 @@ Prioridad: motor elegido para el documento (Configuración → Compilación) ›
 
 ## Editor
 
+- **Cierre automático siempre**: `(`→`()`, `[`→`[]`, `{`→`{}`, `\[`→`\[ \]`, `\(`→`\( \)`. Escribir el cierre delante del que puso Pyx lo salta; Retroceso entre un par vacío borra ambos.
+- **Envolver la selección**: con texto seleccionado, `(`, `[`, `{` o `$` lo rodean. Y al escribir un comando sobre la selección (`\textbf{`, `\emph{`, `\textcolor{red}{`…) el texto parece borrarse; al cerrar con `}` vuelve **dentro** del comando.
+- **Botones de tabla** (añadir/quitar filas y columnas) en cualquier entorno con columnas: `tabular`, `tabularx`, `longtable`, `array`, entornos propios (`tablagris`…), columnas `P{1}{3}`, `@{}`, `>{…}`; respeta `\\[2pt]` y las celdas con `\celda`.
 - Comandos de símbolo dibujados: `\textordfeminine` → ª, `\S` → §, `\textdegree` → °… (vuelven al tocarlos; Configuración → Editor).
 - «Mis símbolos» (panel Σ): comandos propios y **símbolos desde un SVG** (se convierten en un comando dibujado con TikZ, del tamaño y color del texto; Pyx lo define al compilar).
 - Ortografía: «Añadir al diccionario» guarda en `diccionario.txt`.
@@ -101,7 +112,7 @@ Carpeta `config` junto al ejecutable (instalación de Windows) y, siempre, una c
 
 ## Actualizaciones
 
-Pyx busca nuevas versiones en GitHub, las descarga y comprueba su SHA-256 en segundo plano y las instala al cerrar (o «Reiniciar para actualizar»). En Windows el instalador se descarga en `%LOCALAPPDATA%\Pyx\update`; si un antivirus lo bloquea («Acceso denegado», error 5), Pyx reintenta, prueba por el shell y, si no, ofrece la página de descargas.
+Pyx busca nuevas versiones en GitHub (también la **misma versión publicada de nuevo** con arreglos: `pyx-update.json` lleva un número de compilación `build` y se anuncia como «corregida»), las descarga y comprueba su SHA-256 en segundo plano y las instala al cerrar (o «Reiniciar para actualizar»). En Windows el instalador se descarga en `%LOCALAPPDATA%\Pyx\update`; si un antivirus lo bloquea («Acceso denegado», error 5), Pyx reintenta, prueba por el shell y, si no, ofrece la página de descargas.
 
 ## Estructura interna (para diagnosticar)
 
