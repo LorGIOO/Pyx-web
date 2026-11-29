@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI skill · Pyx</title>
+  <meta name="description" content="A skill for AI assistants (Claude and others) with everything needed to write Pyx documents, link Excel and Jupyter notebooks, and fix errors.">
+  <meta name="theme-color" content="#f4f2ec" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111214" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="../../assets/img/logo.svg" type="image/svg+xml">
+  <link rel="icon" href="../../assets/img/favicon-32.png" sizes="32x32" type="image/png">
+  <script>try{var t=localStorage.getItem('pyx-tema');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="stylesheet" href="../../assets/css/base.css?v=20261129a">
+  <link rel="stylesheet" href="../../assets/css/doc.css?v=20261129a">
+  <link rel="alternate" hreflang="es" href="https://lorgioo.github.io/Pyx-web/skill/">
+  <link rel="alternate" hreflang="en" href="https://lorgioo.github.io/Pyx-web/en/ai-skill/">
+</head>
+<body>
+<a class="skip" href="#contenido">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="logo" viewBox="-2 -4 86 104"><rect x=".5" y="11.15" width="6.25" height="74.4" rx="3.1" fill="var(--blue)"/><path d="M67.2 16.93C67.2-1.91 41.1-1.91 41.1 23.21V73.46C41.1 98.59 15 98.59 15 79.74" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/><path d="M80.06 84.77 58.5 95.28V74.26Z" fill="var(--blue)"/></symbol>
+  <symbol id="i-contrast" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 3.4a8.6 8.6 0 0 1 0 17.2Z" fill="currentColor"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v13M6 12l6 6 6-6M5 21h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-gh" viewBox="0 0 24 24"><path d="M12 2.3a9.8 9.8 0 0 0-3.1 19.1c.5.1.7-.2.7-.5v-1.7c-2.7.6-3.3-1.3-3.3-1.3-.4-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.2-4.5-1.1-4.5-4.9 0-1.1.4-2 1-2.7-.1-.2-.4-1.2.1-2.6 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 4.9 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.6.6.7 1 1.6 1 2.7 0 3.8-2.3 4.7-4.5 4.9.4.3.7.9.7 1.8v2.7c0 .3.2.6.7.5A9.8 9.8 0 0 0 12 2.3Z" fill="currentColor"/></symbol>
+</defs></svg>
+
+<header class="runhead">
+  <a class="brand" href="../" aria-label="Pyx, home"><svg aria-hidden="true"><use href="#logo"/></svg></a>
+  <nav aria-label="Main">
+    <a href="../#laboratorio">Lab</a>
+    <a href="../examples/">Examples</a>
+    <a href="../manual/">Manual</a>
+    <a href="../news/">What’s new</a>
+    <a class="key small primary" href="../#descargar"><svg aria-hidden="true"><use href="#i-down"/></svg>Download</a>
+  </nav>
+  <a class="icon-btn lang-btn" href="../../skill/" hreflang="es" lang="es" title="Ver en español" aria-label="Ver en español">ES</a>
+  <a class="icon-btn gh-btn" href="https://github.com/LorGIOO/Pyx" aria-label="Pyx’s code on GitHub" title="Pyx’s code on GitHub"><svg aria-hidden="true"><use href="#i-gh"/></svg></a>
+  <button class="icon-btn" type="button" data-theme-toggle aria-label="Change the theme"><svg aria-hidden="true"><use href="#i-contrast"/></svg></button>
+  <button class="icon-btn menu-btn" type="button" aria-label="Menu" aria-expanded="false"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
+</header>
+<header class="page-head">
+  <p class="eyebrow"><span>AI</span><span class="n">Skill for assistants</span></p>
+  <h1>Pyx explained to your <em>AI</em></h1>
+  <p class="lede">A <em>skill</em>: a bundle of instructions and references an AI assistant reads to work with Pyx like someone who knows it inside out. It writes cells and <code>\py{}</code> that work first time, links Excel and Jupyter notebooks, and diagnoses errors with the app's internal structure. The skill is written in Spanish; assistants follow it in any language.</p>
+</header>
+
+<div class="doc-layout single">
+  <main class="doc-body" id="contenido">
+    <div class="summary">
+      <p style="margin:0"><strong><a href="../../skill/pyx-skill.zip" download>Download the skill (pyx-skill.zip)</a></strong> · version 2.4 · <a href="../../skill/pyx/SKILL.md">view SKILL.md</a></p>
+    </div>
+    <h2 id="what">What it knows</h2>
+    <ul>
+      <li><strong>Writing Pyx code</strong>: <code>%#python … %#end</code> cells, <code>\py{}</code>, <code>\pyif{}</code>, handcalcs, tables and figures with the <code>pyx</code> module, with a checklist before answering.</li>
+      <li><strong>External data</strong>: notebooks and Python files (<code>\pynotebook</code>, <code>\pyfile</code>) and Excel/CSV without Python (<code>\hoja</code>, <code>\celda</code>, with Excel's cell format).</li>
+      <li><strong>The whole app</strong>: compiling and engines, <code>\todo</code> notes, the «To do» panel, comparing versions, the viewer and its rulers, shortcuts, settings files and updates.</li>
+      <li><strong>Troubleshooting</strong>: symptom → cause → fix (PDF not updating, empty <code>\py</code>, kernel, slow compiles, SyncTeX…).</li>
+      <li><strong>Internal structure</strong>: what each part of the code does, the working folder and the guards Pyx adds.</li>
+    </ul>
+    <h2 id="install">How to install it</h2>
+    <ul>
+      <li><strong>Claude (claude.ai or the app)</strong>: Settings → Capabilities → Skills → «Upload skill» and choose <code>pyx-skill.zip</code>.</li>
+      <li><strong>Claude Code</strong>: unzip the <code>pyx</code> folder into <code>~/.claude/skills/</code> (or your project's <code>.claude/skills/</code>).</li>
+      <li><strong>Other assistants</strong>: add <code>SKILL.md</code> and the <code>referencia</code> folder to the assistant's instructions or knowledge.</li>
+    </ul>
+  </main>
+</div>>
+
+<footer class="colophon">
+  <div class="colophon-inner">
+    <div>
+      <a class="brand" href="../"><svg aria-hidden="true"><use href="#logo"/></svg>Pyx</a>
+      <p>The calculation and the document, in one file.</p>
+      <p>No cookies or trackers.</p>
+    </div>
+    <div><h2>Product</h2><ul><li><a href="../#laboratorio">Lab</a></li><li><a href="../examples/">Examples</a></li><li><a href="../#descargar">Download</a></li><li><a href="../news/">What’s new</a></li></ul></div>
+    <div><h2>Help</h2><ul><li><a href="../manual/">User manual</a></li><li><a href="../manual/pyx-user-manual.pdf">Manual as PDF</a></li><li><a href="https://github.com/LorGIOO/Pyx/issues">Report a bug</a></li></ul></div>
+    <div><h2>Project</h2><ul><li><a href="https://github.com/LorGIOO/Pyx">Source code</a></li><li><a href="../privacy/">Privacy</a></li><li><a href="../signing/">Code signing</a></li><li><a href="./">AI skill</a></li><li><a href="https://github.com/LorGIOO/Pyx/blob/main/LICENSE">MIT licence</a></li></ul></div>
+  </div>
+  <div class="endmark"><span>© <span data-year>2026</span> Pyx · Free software</span><span>∎</span></div>
+</footer>
+<script src="../../assets/js/common.js?v=20261129a"></script>
+</body>
+</html>

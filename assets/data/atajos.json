@@ -349,5 +349,143 @@
   ],
   "texto": "Ctrl+rueda",
   "accion": "Zoom del editor o del PDF"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Acción",
+  "accion": "Atajo"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Nuevo documento",
+  "accion": "Ctrl+N"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Abrir",
+  "accion": "Ctrl+O"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Guardar",
+  "accion": "Ctrl+S"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Cerrar pestaña",
+  "accion": "Ctrl+W"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Buscar (editor o PDF, según el foco)",
+  "accion": "Ctrl+F"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Reemplazar (la palabra seleccionada, si la hay)",
+  "accion": "Ctrl+R"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Buscar en todo el proyecto",
+  "accion": "Ctrl+Mayús+F"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Ejecutar la celda actual",
+  "accion": "Ctrl+Intro"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Ejecutar celda y avanzar",
+  "accion": "Mayús+Intro"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Nueva celda Python",
+  "accion": "Ctrl+Alt+C"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Ejecutar todas las celdas",
+  "accion": "Ctrl+Alt+Intro"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Reiniciar el kernel",
+  "accion": "Ctrl+Alt+R"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Compilar y ver",
+  "accion": "Ctrl+Mayús+B"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Recompilar desde cero (kernel nuevo, sin datos auxiliares)",
+  "accion": "Ctrl+Alt+Mayús+B"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Detener la compilación",
+  "accion": ""
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Compilar al escribir (alternar)",
+  "accion": ""
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Ir a esta línea en el PDF (búsqueda directa)",
+  "accion": "Ctrl+Alt+F"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Modo zen",
+  "accion": "Ctrl+Alt+Z"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Mostrar/ocultar el visor PDF",
+  "accion": "Ctrl+Alt+P"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Terminal",
+  "accion": "Ctrl+Alt+T"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Mostrar/ocultar el registro de compilación",
+  "accion": "Ctrl+Alt+L"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Dividir el editor",
+  "accion": "Ctrl+Alt+D"
  }
 ]

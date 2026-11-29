@@ -13,6 +13,66 @@
    ========================================================================== */
 window.PYX_NOVEDADES = [
   {
+    version: "2.4.0",
+    fecha: "2026-11-29",
+    titulo: "Reglas sobre el PDF, una o dos páginas y Excel tal como se ve",
+    grupos: [
+      {
+        nombre: "Visor",
+        cambios: [
+          "**Reglas**: regla recta, escuadra y transportador a escala real del papel (mm, cm, pulgadas, puntos; grados, radianes o gon). El lápiz traza rectas a lo largo de su borde, con cualquier inclinación.",
+          "**Una página a la vez** o **dos páginas** como un libro abierto, además del modo continuo.",
+          "Ctrl+clic con el visor ampliado vuelve al editor; la lupa respeta el modo noche; un documento sin PDF propio ya no muestra el de otro.",
+        ],
+      },
+      {
+        nombre: "Documento",
+        cambios: [
+          "`\\celda` muestra cada número **como Excel**: horas (9:59), decimales, porcentajes, fechas, miles y unidades.",
+          "Notas `\\todo`: la portada ya no se ensancha, las páginas con notas se alinean con las demás, y opción para que quepan en el margen.",
+          "XeLaTeX escribe el PDF **una sola vez**: compilaciones más rápidas cuando hace falta otra pasada; y **vista previa rápida** opcional con las imágenes como recuadros.",
+        ],
+      },
+      {
+        nombre: "Aplicación",
+        cambios: [
+          "Explorador como el de VS Code: **arrastra archivos** a otra carpeta para moverlos.",
+          "Las pestañas vuelven al reabrir Pyx; el diccionario personal en `diccionario.txt`; ajustes y plantillas a salvo al actualizar; pegar sin el aviso de Edge; tiempo de compilación al pasar el ratón.",
+          "**Skill para IA** en la web y manual con la referencia completa de ajustes, atajos y botones.",
+        ],
+      },
+    ],
+    en: {
+      titulo: "Rulers over the PDF, one or two pages and Excel as it looks",
+      grupos: [
+        {
+          nombre: "Viewer",
+          cambios: [
+            "**Rulers**: a straight ruler, a set square and a protractor at the paper's real scale (mm, cm, inches, points; degrees, radians or gon). The pen draws straight lines along their edge, at any angle.",
+            "**One page at a time** or **two pages** like an open book, besides continuous.",
+            "Ctrl+click with the viewer maximized brings the editor back; the loupe follows night mode; a document without its own PDF no longer shows someone else's.",
+          ],
+        },
+        {
+          nombre: "Document",
+          cambios: [
+            "`\\celda` shows each number **as Excel does**: times (9:59), decimals, percentages, dates, thousands and units.",
+            "`\\todo` notes: the cover no longer widens, pages with notes line up with the others, and an option to fit them in the margin.",
+            "XeLaTeX writes the PDF **only once**: faster compiles when another pass is needed; and an optional **fast preview** with images as boxes.",
+          ],
+        },
+        {
+          nombre: "Application",
+          cambios: [
+            "Explorer like VS Code's: **drag files** onto another folder to move them.",
+            "Tabs come back when Pyx reopens; the personal dictionary in `diccionario.txt`; settings and templates safe across updates; paste without Edge's prompt; compile time on hover.",
+            "**AI skill** on the website and a manual with the complete reference of settings, shortcuts and buttons.",
+          ],
+        },
+      ],
+    },
+  },
+  {
     version: "2.3.1",
     fecha: "2026-11-25",
     titulo: "Notas al margen en su sitio, panel «Por hacer» y símbolos desde SVG",
