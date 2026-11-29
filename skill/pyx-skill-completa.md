@@ -363,7 +363,7 @@ El presupuesto total es de \celda{E8} euros.
 
 - `\hoja[Hoja]{libro.xlsx}` (o `.xlsm`, `.csv`) vincula libro y hoja hasta el siguiente `\hoja`; puede ir en el preámbulo. Un capítulo sin `\hoja` propio usa el del documento principal.
 - `\celda{E4}`, rango `\celda{E4:E8}` (fila → `a & b`, columna → filas de tabla, bloque → cuerpo de tabla), transpuesto `\celda[T]{…}`, otra hoja `\celda{Resumen!B2}`, nombres definidos `\celda{Caudal}`.
-- **Formato por defecto = el de la celda en Excel** (2.4): una hora sale `9:59` (no `0.4159…`), `0.000` da tres decimales, `0%` porcentaje, fechas `dd/mm/yyyy`, miles, moneda, texto literal del formato (`#,##0.00 "kN"` → `12.50 kN`).
+- **Formato por defecto = el de la celda en Excel, sin dejar de ser un número**: horas (`9:59`, no `0.4159…`), fechas (`dd/mm/yyyy`) y los decimales del formato (`0.000` → tres). Sin miles, `%` ni texto, para que sirva en `\num`, `\SI`, siunitx o pgfplots. `\celda[excel]{…}` lo muestra tal cual en Excel (miles, porcentajes, moneda, `#,##0.00 "kN"` → `12.50 kN`).
 - Formato propio (manda sobre el de Excel), estilo Python y en cualquier orden: `.3f`, `,.2f`, `.1%`, `.3e`, `+.0f`, `abs`, `coma` (coma decimal), plantilla `{:.2f}\,kN`, `cmd=\textbf`, `color=red`, `math`.
 - Cualquier LaTeX alrededor funciona; alrededor de un rango se aplica a cada celda.
 - El valor se ve en gris junto al comando en el editor; Ctrl+clic abre Excel en esa celda.
