@@ -1,0 +1,1350 @@
+# Pyx — conocimiento completo para asistentes de IA (Claude, ChatGPT…)
+Este archivo reúne la skill de Pyx en un solo documento: súbelo como «conocimiento» de un GPT personalizado o de un proyecto, o pégalo como instrucciones. Versión 2.4. Web: https://lorgioo.github.io/Pyx-web/ · Código: https://github.com/LorGIOO/Pyx
+
+
+<!-- ===== SKILL.md ===== -->
+
+# Pyx
+
+Pyx une **el cálculo y el documento en un mismo archivo**: un editor LaTeX de escritorio
+(Tauri 2 + SolidJS + CodeMirror 6 + PDF.js) con un **kernel Python persistente tipo Jupyter**.
+Escribes Python en celdas dentro del `.tex`/`.pltx`, metes los resultados en el texto con
+`\py{…}`, haces que el texto reaccione al cálculo con `\pyif{…}{…}{…}`, y al compilar sale un
+PDF con tipografía LaTeX y los números ya calculados. Cambia un dato → recompila → toda la
+memoria se recalcula. Su uso típico: **memorias de cálculo de ingeniería** (hidráulica, marítima, estructuras…),
+informes técnicos y trabajos académicos.
+
+Código fuente: GitHub `LorGIOO/Pyx` (licencia MIT). Web: https://lorgioo.github.io/Pyx-web/. Responde en el idioma del usuario.
+
+## Reglas de oro (no negociables)
+
+1. **Nunca muestres preámbulo salvo que el usuario lo pida explícitamente.** Entrega solo el
+   **código principal**: celdas `%#python … %#end` y el cuerpo LaTeX que va dentro del
+   documento. Nada de `\documentclass`, `\usepackage`, `\begin{document}`, `\sisetup`,
+   definiciones de colores o estilos. El preámbulo del usuario (su `memoria.sty` y su
+   `_Preámbulo.pltx`) ya existe. Si el código necesita de verdad un paquete que podría no
+   estar cargado, dilo en **una sola línea fuera del bloque** («requiere `booktabs`»), sin
+   escribirlo.
+2. **Todo import va en las celdas.** El kernel arranca vacío, como Jupyter: nada viene
+   precargado (ni numpy, ni `figure`, ni `ureg`). Los ayudantes de Pyx se importan:
+   `from pyx import figure, figtex, tabletex, tex, texesc`.
+3. **Cadenas LaTeX en Python siempre como *raw strings*** (`r"\frac{a}{b}"`, `rf"…"`). Sin
+   la `r`, `"\textbf"` contiene un tabulador (`\t`), `"\frac"` un salto de página (`\f`),
+   `"\beta"` un retroceso (`\b`)… En f-strings, las llaves literales de LaTeX se duplican:
+   `rf"\SI{{{F:.2f}}}{{\kilo\newton}}"`.
+4. **`\py{}` se evalúa al final, contra el estado FINAL del kernel.** Si un capítulo posterior
+   reasigna `F`, todas las `\py{F}` anteriores mostrarán el último valor. Usa nombres únicos
+   por apartado (`F_muro`, `F_c2`) o diccionarios. (handcalcs, en cambio, fija sus valores
+   cuando la celda se ejecuta.)
+5. **Rutas relativas a la carpeta del documento RAÍZ**, tanto en Python (`open`, `pd.read_excel`)
+   como en LaTeX (`\includegraphics`, `\includepdf`). En la estructura habitual del usuario
+   (`Proyecto/1. Main/_Preámbulo.pltx`), los recursos están en `../999. Recursos/…`.
+6. **No toques archivos reales del usuario** sin que lo pida: para
+   probar, trabaja sobre copias en el scratchpad. No hagas `commit` ni `push` sin que se pida.
+
+## Sintaxis esencial (resumen; detalle en `referencia/sintaxis.md`)
+
+```latex
+%#python
+import math
+D = 0.50                     # diámetro (m)
+A = math.pi * (D / 2)**2     # área (m²)
+%#end
+
+El área de la sección es \py{round(A, 4)}~m$^2$.
+\pyif{A > 0.15}{\textcolor{red}{Sección sobredimensionada.}}{Dentro de lo previsto.}
+```
+
+| Elemento | Qué hace |
+|---|---|
+| `%#python` … `%#end` | Celda Python (son comentarios LaTeX: el archivo sigue siendo LaTeX válido). Cada marcador en su propia línea. La app añade sola un `id=…` estable al ejecutar. |
+| `\py{expr}` | Inserta el valor de `expr` formateado de forma estricta (ver abajo). Si falla, **no imprime nada** y el error aparece en «Avisos de Pyx». |
+| `\py*{expr}` | Muestra literalmente el texto `\py{expr}` (para documentar). |
+| `\pyif{cond}{sí}{no}` | Elige una rama según `bool(cond)`. La rama `{no}` es opcional; se puede anidar y las ramas admiten `\py{}`. |
+| `%%render` / `%%tex` | Celdas **handcalcs**: el desarrollo del cálculo se compone en el PDF en el sitio de la celda. Requieren `import handcalcs.render` antes (en una celda previa o en líneas anteriores de la misma celda). |
+
+Formato de `\py{}`: enteros exactos; floats en **coma fija** con 12 cifras significativas y
+sin ceros sobrantes (`0.1+0.2` → `0.3`); extremos (|x|<10⁻⁹ o ≥10²¹) como `m×10ⁿ`; **NaN e
+Inf son error** (nunca llegan al PDF); un `array` de numpy es error (usa `tex(arr)`); pint y
+sympy salen tipografiados con `\ensuremath{…}`; una `str` se inserta tal cual como LaTeX (solo
+se escapa un `%` suelto en cadenas de una línea); cualquier otro objeto se escapa como texto.
+
+## Lo que solo llega al PDF por estas vías
+
+El PDF recibe **únicamente**: el texto LaTeX, los valores de `\py{}`, la rama elegida de
+`\pyif{}` y los bloques de las celdas `%%render`/`%%tex`. **Nada de lo que una celda imprima o
+muestre** (print, tablas de pandas, figuras de matplotlib) pasa al PDF: eso se ve en la salida
+de la celda en el editor. Para llevar algo al PDF:
+- un número o texto → `\py{…}`;
+- una tabla o bloque LaTeX → construye la cadena en la celda y ponla con `\py{tabla}`
+  (las cadenas multilínea se insertan crudas) o usa `tabletex(df, …)`;
+- una figura → **en la celda que dibuja**: `fig_x = figtex("nombre", caption=…, label=…)` y en
+  el texto `\py{fig_x}`; o `p = figure("nombre")` en la celda + `\includegraphics[…]{\py{p}}`
+  (se guarda en `xref/` junto a la raíz). **Nunca** `\py{figtex(…)}` directamente en el texto:
+  al evaluarse ya no hay figura abierta y sale una imagen **en blanco**.
+
+## Cómo trabajar con una petición
+
+Clasifícala y sigue el flujo correspondiente:
+
+1. **«Hazme el código Pyx de…»** (lo más habitual) → lee `referencia/ejemplos.md` si el caso se
+   parece a una receta. Entrega:
+   - una frase de qué hace el código;
+   - **un único bloque** ```` ```latex ```` con celdas + cuerpo, listo para pegar dentro del
+     documento (nunca preámbulo);
+   - como mucho 2-4 viñetas con supuestos (unidades, nombres de variables que reutilizar,
+     archivos que deben existir) y, si aplica, la línea «requiere `paquete`».
+   Antes de entregarlo, pasa la **lista de comprobación** de abajo.
+2. **«¿Cómo funciona…?» / «¿por qué Pyx hace…?»** → `referencia/funciones.md` (todo lo que no son celdas), `referencia/app.md` (archivos, compilación,
+   kernel, SyncTeX, carpeta de trabajo) y `referencia/kernel.md` (Python).
+3. **«Me falla…» / «no se actualiza…» / «se queda compilando…»** → `referencia/problemas.md`:
+   localiza el síntoma, pide o lee el registro («Avisos de Pyx», «Tiempos de Pyx», el log del
+   motor) y aplica la solución. Diagnostica antes de proponer cambios.
+4. **«Cambia/arregla la app Pyx»** (código fuente) → `referencia/desarrollo.md`: mapa del
+   repositorio, comandos de prueba y las trampas del entorno.
+
+Si la carpeta del proyecto del usuario está disponible y vas a usar entornos o comandos
+propios de su plantilla (por ejemplo los definidos en `memoria.sty`), **léela antes** en vez
+de suponer: no inventes macros que la plantilla no define.
+
+## Lista de comprobación antes de entregar código Pyx
+
+- [ ] Sin preámbulo (salvo petición expresa).
+- [ ] Cada celda abre con `%#python` y cierra con `%#end`, cada uno en su línea.
+- [ ] Todos los `import` están en las celdas; los ayudantes vienen de `from pyx import …`.
+- [ ] Cadenas LaTeX en Python como `r"…"` / `rf"…"`, con llaves duplicadas en f-strings.
+- [ ] Llaves equilibradas dentro de cada `\py{…}` y `\pyif{…}{…}{…}`.
+- [ ] Nombres de variables únicos donde se reutilicen (regla 4).
+- [ ] Ningún `\py{}` dentro de un comentario `%` ni de un entorno verbatim/minted/lstlisting
+      (ahí no se evalúa, o en un comentario una cadena multilínea escaparía de él).
+- [ ] Unidades coherentes y explícitas; nada de NaN/Inf posibles sin controlar (`\pyif`).
+- [ ] Para `\num{}`/`\qty{}` de siunitx, pasa números puros (`\py{F.m}` con pint, `round(x, 2)`).
+- [ ] `figure()`/`figtex()` llamados en la celda que dibuja y guardados en una variable (nunca
+      dentro de `\py{}` en el texto: imagen en blanco).
+- [ ] handcalcs: `import handcalcs.render` antes del primer `%%render`; una asignación por línea.
+- [ ] Rutas relativas a la carpeta raíz (`../999. Recursos/…` en la estructura habitual).
+- [ ] Si va en un capítulo `.tex`, que tenga al menos una celda o sea `.pltx`: en un `.tex`
+      sin celdas los `\py{}` **no se evalúan** (no imprimen nada).
+
+## Referencias
+
+- `referencia/sintaxis.md` — celdas, `\py`, `\py*`, `\pyif`, handcalcs, módulo `pyx`, formato.
+- `referencia/app.md` — archivos `.pltx`/`.tex`, documento raíz, compilación, carpeta de trabajo,
+  vista previa en vivo, SyncTeX, guardas, vigilante, atajos.
+- `referencia/kernel.md` — el kernel Python: qué hace igual que Jupyter y qué no.
+- `referencia/problemas.md` — guía de diagnóstico síntoma → causa → solución.
+- `referencia/ejemplos.md` — recetas probadas (cálculo, CUMPLE/NO CUMPLE, tablas, figuras,
+  handcalcs, pint, Excel/CSV, capítulos).
+- `referencia/desarrollo.md` — arquitectura del código de Pyx y cómo modificarlo con seguridad.
+- `referencia/funciones.md` — cuadernos y `.py` (`\pynotebook`, `\pyfile`), Excel/CSV (`\hoja`, `\celda`
+  con el formato de Excel), notas `\todo`, panel «Por hacer», comparar versiones, motor, velocidad,
+  visor (modos, reglas), editor, archivos de configuración, actualizaciones y estructura interna.
+
+
+<!-- ===== referencia/sintaxis.md ===== -->
+
+# Sintaxis de Pyx
+
+## 1. Celdas Python
+
+```latex
+%#python
+import numpy as np
+L = 6.0      # luz (m)
+q = 12.5     # carga (kN/m)
+M = q * L**2 / 8
+%#end
+```
+
+- `%#python` y `%#end` son **comentarios LaTeX**: el archivo sigue compilando en cualquier
+  editor. Cada uno debe empezar su propia línea (se admiten espacios delante).
+- Al ejecutar, la app añade un identificador estable: `%#python id=a1b2c3d4`. No hace falta
+  escribirlo; si ya está, **no lo cambies** (es la clave con la que se guardan los resultados y
+  los bloques de handcalcs).
+- El cuerpo es Python normal (tabuladores o espacios, `match`, `async`/`await` de nivel
+  superior, anotaciones…). El espacio de nombres es **común a todas las celdas** del proyecto.
+- Orden de ejecución: **orden del documento**, entrando en cada `\input`/`\include` donde
+  aparece (las celdas de un capítulo se ejecutan en la posición de su `\input`). Profundidad
+  máxima de `\input` anidados: 3.
+- Una celda que falla **detiene** las siguientes en esa compilación (sus valores serían
+  incorrectos). El error se ve en la celda (traza coloreada con la línea exacta del documento)
+  y en «Avisos de Pyx».
+- Dentro de entornos verbatim (`verbatim`, `Verbatim`, `lstlisting`, `minted`, `alltt`,
+  `comment`, `filecontents`) los marcadores son **código mostrado**, no celdas.
+- La celda **no deja rastro en el PDF**: desaparece del `.build.tex` (salvo las de handcalcs,
+  que se sustituyen por su bloque).
+- Magias de IPython admitidas en celdas normales: `%matplotlib inline`, `%time`, `%timeit`,
+  `%%time`, `%%capture`, `%%writefile`, `%%html`, `!cmd`, `x = !cmd`, `%load_ext autoreload`…
+  (cargan IPython la primera vez: ~1 s).
+
+## 2. `\py{expresión}` — valores en el texto
+
+- `expresión` es **cualquier expresión Python** evaluada en el espacio de nombres del kernel:
+  `\py{M}`, `\py{round(M, 2)}`, `\py{f"{M:.2f}"}`, `\py{max(lista)}`, `\py{df.loc[0, 'Q']}`.
+- Llaves **equilibradas**: las f-strings con llaves (`\py{f"{x:.3f}"}`) funcionan. Una
+  `\py{` sin cerrar se ignora y se avisa (el resto del documento sigue compilando).
+- Se evalúan **todas al final**, cuando ya han corrido todas las celdas, contra el estado
+  final. Consecuencia: una variable reasignada después cambia también las `\py{}` anteriores.
+  Usa nombres únicos por apartado o estructuras (`res["muro"]["F"]`).
+- Si la expresión falla (NameError, NaN, array…), **no imprime nada** en el PDF y se lista en
+  «Avisos de Pyx» con su línea. Nunca aparece «??» ni basura en la página.
+- Funciona en modo texto y en modo matemático: `$F = \py{F}$~kN`, `\[ M = \py{M} \]`.
+- **No** se evalúa: dentro de verbatim/`\verb`, ni en archivos `.tex` sin celdas (regla por
+  archivo, ver `app.md`). En un comentario `% … \py{x}` sí se sustituye (queda comentado), pero
+  una cadena multilínea escaparía del comentario: no pongas `\py{}` en comentarios.
+
+### Formato del valor (estricto, pensado para documentos con validez técnica)
+
+| Valor | Resultado |
+|---|---|
+| `int`, `bool`, enteros numpy | dígitos exactos (`True`/`False` para bool) |
+| `float` | coma fija, 12 cifras significativas, sin ceros finales: `0.1+0.2` → `0.3`, `1e20` → `100000000000000000000`, `2.50` → `2.5` |
+| `float` grande (≥10¹²) | representación exacta, sin ceros falsos: `12345678901234.5` |
+| `float` extremo (\|x\|<10⁻⁹ o ≥10²¹) | `\ensuremath{1.5\times10^{-12}}` |
+| `NaN`, `Inf` | **error** (nunca llegan al PDF) |
+| `float32`/`float16` | su representación más corta (`0.1`, no `0.10000000149`) |
+| array numpy 0-d | como escalar |
+| array numpy | **error** → usa `tex(arr)` |
+| `Decimal`, `Fraction` | coma fija exacta / `1/3` |
+| pint `Quantity` | `\ensuremath{9.81\,\frac{\mathrm{m}}{\mathrm{s}^{2}}}` |
+| sympy entero/flotante | como número |
+| otro objeto sympy | `\ensuremath{<sympy.latex>}` |
+| `str` | **LaTeX tal cual**; en cadenas de UNA línea se escapa un `%` suelto (`f"{r:.1%}"` → `25.0\%`). Las multilínea van crudas. |
+| objeto con `_repr_latex_` | su LaTeX (matemáticas envueltas en `\ensuremath`) |
+| cualquier otro | su texto **escapado** (`{'a': 1}` → `\{'a': 1\}`) |
+
+Control del redondeo: hazlo tú en la expresión (`round(x, 2)`, `f"{x:.2f}"`). Para coma decimal
+o separación de miles, deja el número en manos de siunitx: `\num{\py{round(x, 3)}}`,
+`\qty{\py{round(F, 1)}}{\kilo\newton}` (o `\SI` en siunitx antiguo). Con pint, pasa la
+magnitud: `\qty{\py{F.to('kN').m}}{\kilo\newton}`.
+
+## 3. `\py*{expresión}` — mostrar la sintaxis literal
+
+Imprime el texto `\py{expresión}` tal cual (como `\%` imprime `%`). Útil en manuales.
+
+## 4. `\pyif{condición}{rama sí}{rama no}` — texto que reacciona al cálculo
+
+```latex
+La tensión máxima es \py{round(sigma, 1)}~MPa, por lo que la sección
+\pyif{sigma <= fyd}{\textbf{CUMPLE}}{\textbf{\textcolor{red}{NO CUMPLE}}}.
+```
+
+- Se evalúa `bool(condición)` al final (como `\py{}`).
+- `{rama no}` es opcional: `\pyif{c}{texto}` muestra `texto` o nada.
+- Las ramas pueden contener párrafos, `\py{}`, figuras y otros `\pyif` anidados.
+- Si la condición falla, se toma la rama «no» y se avisa en «Avisos de Pyx».
+
+## 5. handcalcs (`%%render`, `%%tex`)
+
+```latex
+%#python
+import handcalcs.render
+from math import sqrt
+%#end
+
+%#python
+%%render params
+b = 0.30   # ancho (m)
+h = 0.50   # canto (m)
+f_ck = 25  # (MPa)
+%#end
+
+%#python
+%%render 2
+A_c = b * h
+W = b * h**2 / 6
+%#end
+```
+
+- `import handcalcs.render` es **obligatorio**, igual que en Jupyter (si falta: error
+  `MagicNotRegistered`). Puede ir en una celda anterior o en líneas **previas** de la misma
+  celda (extensión de Pyx: lo que va antes de `%%render` se ejecuta pero no se compone).
+- La línea `%%render [opciones]` va sola. Opciones de handcalcs: `params` (valores en
+  columnas), `long`, `short`, `symbolic`, `sympy`, un entero de precisión (`%%render 3`),
+  `sci_not`. Primera línea de comentario equivalente: `# Parameters`, `# Long`, `# Short`,
+  `# Symbolic`.
+- El bloque compuesto (`\[ \begin{aligned} … \end{aligned} \]`) **sustituye a la celda en el
+  PDF**, en su posición; en el editor se ve con KaTeX. `%%tex` además imprime el LaTeX.
+- Una asignación por línea; comentarios al final de línea aparecen como descripción.
+  Condicionales en el formato de handcalcs (`if h > 2: c = 1` / `else: c = 0`, una rama por
+  línea). Bucles y funciones con varias líneas no se componen (calcúlalos en una celda normal).
+- Las líneas `import`/`from` dentro del bloque se ejecutan pero no se componen.
+- Opciones globales: `handcalcs.set_option("param_columns", 3)`,
+  `"math_environment_start"` (por defecto `aligned`), `"line_break"`,
+  `"preferred_string_formatter"` (`"~L"` para pint), `"decimal_separator"`… En cada
+  compilación completa se reinician a sus valores por defecto (o a los guardados con
+  `handcalcs.save_config()`): ponlas en una celda del documento si las quieres.
+- Las variables de una celda handcalcs siguen disponibles para `\py{}` y celdas posteriores.
+- Decorador: `from handcalcs.decorator import handcalc`; `@handcalc()` devuelve `(latex, valor)`;
+  el `latex` se inserta con `\py{…}`.
+
+## 6. El módulo `pyx`
+
+```python
+from pyx import figure, figtex, tabletex, tex, texesc
+from pyx import display, HTML, Markdown, Image, Audio, Video
+```
+
+| Función | Uso |
+|---|---|
+| `figure(nombre, fig=None, dpi=150)` | Guarda la figura actual (o `fig`) en `xref/<nombre>.png` **junto al documento raíz** y devuelve la ruta relativa `"xref/<nombre>.png"`. Después de `plt.show()` en la misma celda, usa la figura recién mostrada. |
+| `figtex(nombre, caption=None, label=None, width=0.8, fig=None, dpi=150, placement="htbp")` | Guarda la figura y devuelve el entorno `figure` completo (`\centering`, `\includegraphics[width=…\linewidth]`, `\caption`, `\label`). |
+| `tabletex(obj, caption=None, label=None, prec=None, index=False, placement="htbp")` | Entorno `table` completo a partir de un DataFrame (vía `to_latex`: usa `\toprule`… de booktabs; con pandas ≥2 necesita `jinja2`). No alinea columnas ni fija decimales: para eso, `df.to_latex(index=False, float_format="%.2f", column_format="lrr")` en la celda (receta 6 de `ejemplos.md`). |
+| `tex(obj, prec=None, env="bmatrix", index=False)` | LaTeX de un objeto: sympy → `sympy.latex` (modo matemático); pint → `{:~L}` (modo matemático); array numpy → `\begin{bmatrix}…` (modo matemático, amsmath); DataFrame/Series → `tabular`; float + `prec` → redondeado. |
+| `texesc(s)` | Escapa `\ & % $ # _ { } ~ ^` para insertar texto arbitrario. |
+| `display(…)`, `HTML`, `Markdown`, `Image`, `Audio`, `Video` | Salidas ricas **en el editor** (no en el PDF). |
+
+**`prec` no significa lo mismo en todos los casos**: con un `float` son **decimales**
+(`%.{prec}f`); con arrays de numpy y DataFrames son **cifras significativas** (`%.{prec}g`:
+`prec=3` convierte `1234.5` en `1.23e+03`). Para tablas con decimales fijos, redondea antes
+(`df.round(2)`) y no pases `prec`.
+
+> ⚠️ **`figure()` y `figtex()` se llaman SIEMPRE dentro de la celda que dibuja**, guardando el
+> resultado en una variable, y en el texto se pone la variable:
+>
+> ```latex
+> %#python
+> import matplotlib.pyplot as plt
+> from pyx import figtex
+> plt.plot(x, y)
+> fig_perfil = figtex("perfil", caption="Perfil longitudinal", label="fig:perfil")
+> %#end
+>
+> \py{fig_perfil}
+> ```
+>
+> Escribir `\py{figtex("perfil")}` directamente en el texto **produce una imagen en blanco**
+> (comprobado): las `\py{}` se evalúan al final, cuando Pyx ya ha cerrado todas las figuras al
+> terminar cada celda (como Jupyter inline), así que se guarda una figura nueva y vacía.
+> Lo mismo con `\includegraphics{\py{figure("g")}}`: usa `p = figure("g")` en la celda.
+
+Ejemplo de matriz: `\[ K = \py{tex(K, prec=3)} \]` (`K` array de numpy; `prec` = cifras
+significativas).
+
+## 7. Directivas en comentarios
+
+- `% !TEX root = ../_Preámbulo.pltx` — en un capítulo: qué documento raíz compilar.
+- `% !TeX program = pdflatex` (o `xelatex`, `lualatex`) — motor del documento (por defecto
+  xelatex; el ajuste por documento en Configuración tiene prioridad).
+
+
+<!-- ===== referencia/funciones.md ===== -->
+
+# Todo lo demás que hace Pyx (2.4)
+
+Referencia de las funciones que no son celdas ni `\py{}`: datos externos,
+notas, revisión, visor, configuración y estructura interna. Úsala para
+responder «¿cómo hago…?» y para diagnosticar.
+
+## Cuadernos de Jupyter y archivos `.py`: `\pynotebook` / `\pyfile`
+
+```latex
+\pyfile{calculos/datos.py}
+\pynotebook{calculos/oleaje.ipynb}
+La altura de ola de diseño es $H_s = \py{Hs}$~m.
+```
+
+- Los dos comandos son el mismo y admiten ambos tipos; sin extensión, `\pyfile{x}` busca `x.py` y `\pynotebook{x}` busca `x.ipynb`.
+- Ruta: primero relativa al documento principal (como `\input`), luego a la carpeta del capítulo.
+- No escriben nada en el PDF: desde ese punto, `\py{}`, `\pyif` y las celdas ven las variables del archivo (también funciones, que se llevan lo que usan).
+- **No se vuelven a ejecutar**: los valores vienen, por orden, del kernel de Jupyter abierto (VS Code, JupyterLab), de los valores guardados, o de ejecutar el archivo una vez. Si el código cambió con Jupyter cerrado, solo se ejecutan las celdas modificadas y las que dependen de ellas.
+- Con «compilar al escribir», Pyx vigila esos archivos y los datos que leen: guardar en VS Code actualiza el PDF.
+- Un `.py` con separadores `# %%` se ejecuta por bloques.
+- Varios archivos con la misma variable: cada `\py{}` usa la del archivo **más próximo por encima**.
+- Las figuras del cuaderno no se traen: se guardan como archivo y se colocan con `\includegraphics`.
+
+## Excel y CSV sin Python: `\hoja` y `\celda`
+
+```latex
+\hoja[Mediciones]{datos/obra.xlsx}
+El presupuesto total es de \celda{E8} euros.
+\begin{tabular}{llrrr}\toprule \celda{A1:E1} \\ \midrule \celda{A2:E7} \bottomrule\end{tabular}
+```
+
+- `\hoja[Hoja]{libro.xlsx}` (o `.xlsm`, `.csv`) vincula libro y hoja hasta el siguiente `\hoja`; puede ir en el preámbulo. Un capítulo sin `\hoja` propio usa el del documento principal.
+- `\celda{E4}`, rango `\celda{E4:E8}` (fila → `a & b`, columna → filas de tabla, bloque → cuerpo de tabla), transpuesto `\celda[T]{…}`, otra hoja `\celda{Resumen!B2}`, nombres definidos `\celda{Caudal}`.
+- **Formato por defecto = el de la celda en Excel** (2.4): una hora sale `9:59` (no `0.4159…`), `0.000` da tres decimales, `0%` porcentaje, fechas `dd/mm/yyyy`, miles, moneda, texto literal del formato (`#,##0.00 "kN"` → `12.50 kN`).
+- Formato propio (manda sobre el de Excel), estilo Python y en cualquier orden: `.3f`, `,.2f`, `.1%`, `.3e`, `+.0f`, `abs`, `coma` (coma decimal), plantilla `{:.2f}\,kN`, `cmd=\textbf`, `color=red`, `math`.
+- Cualquier LaTeX alrededor funciona; alrededor de un rango se aplica a cada celda.
+- El valor se ve en gris junto al comando en el editor; Ctrl+clic abre Excel en esa celda.
+- Se lee lo que Excel **guardó** (Ctrl+S en Excel); fórmulas sin resultado guardado se calculan si son habituales (SUM, AVERAGE, ROUND, IF…). Celdas combinadas se leen en cualquiera de sus celdas. `.xls` antiguo no se lee.
+- CSV: separador `;` y coma decimal del Excel español entendidos.
+
+## Notas al margen (todonotes)
+
+- `\usepackage{todonotes}` + `\todo{texto}`: Pyx ensancha **solo las páginas con una nota al margen**, hacia la derecha y lo justo para que quepa (notas de 4–5 cm); el papel, los márgenes, la cabecera y el pie no se mueven. Una línea punteada marca el borde real. `\missingfigure` y `\todo[inline]` no ensanchan.
+- Configuración → Visor PDF → «Notas \todo»: **Página más ancha** o **En el margen** (la página no cambia y las notas se estrechan para caber).
+- El botón de notas del visor las oculta (Pyx carga `todonotes` con `disable`); el PDF se imprime tal como se ve.
+- En el visor, las páginas ensanchadas se alinean por la izquierda con las demás.
+- Con `babel` en español, `\listoftodos` se titula «Por hacer».
+
+## Panel «Por hacer» (barra lateral → Índice)
+
+Lista con clic (lleva a la línea en el código y al sitio en el PDF):
+- `\todo{…}` y `\missingfigure{…}`;
+- comentarios `% TODO …`, `% FIXME …`, `% POR HACER …`, `% NOTA …` — también al final de una línea con `\py{…}` o `\celda{…}` para anotar un valor;
+- `# TODO …` dentro de las celdas de Python.
+En un documento comparado, la sección **Cambios** lista cada añadido y borrado.
+
+## Comparar versiones (latexdiff integrado)
+
+Archivo → Revisar → «Comparar versiones», sin instalar nada:
+- versión anterior: otro `.tex`/`.pltx` o lo último guardado en disco;
+- estilos UNDERLINE (azul subrayado / rojo tachado), CFONT, CCHANGEBAR (barra en el margen), BOLD;
+- «Varios archivos» = `--flatten` (expande `\input`, `\include`, `\subfile`);
+- cambios dentro de títulos, pies y notas (el índice muestra el título limpio); tablas, figuras y fórmulas cambiadas aparecen enteras con la etiqueta `[-- table]` / `[+ table]`;
+- al final, los cambios de las celdas de Python;
+- escribe `<nombre>-diff.tex` junto al documento, lo abre y lo compila; el botón ± del visor muestra u oculta las correcciones.
+- Para comparar con Git: `git show HEAD:informe.tex > informe-anterior.tex` y elegirlo.
+
+## Motor de LaTeX
+
+Prioridad: motor elegido para el documento (Configuración → Compilación) › línea `% !TeX program = pdflatex` › lo que el documento pide (`\pdfgentounicode`, `\input glyphtounicode` → pdfLaTeX; `fontspec`, `unicode-math`, `polyglossia` → XeLaTeX; `\directlua` → LuaLaTeX) › motor por defecto. Un motor no instalado se sustituye y se avisa; las órdenes de pdfTeX no detienen a XeLaTeX/LuaLaTeX. La barra de estado muestra el motor usado.
+
+## Velocidad de compilación
+
+- Una pasada normalmente; otra solo si TeX la pide o cambia un índice. Pasadas intermedias sin PDF.
+- XeLaTeX: el PDF (xdvipdfmx) se genera **una sola vez** al final; «Tiempos de Pyx» muestra su tiempo aparte.
+- Preámbulo ya cargado: un motor queda en pausa con el preámbulo leído para la siguiente compilación.
+- Configuración → Compilación → «Vista previa rápida»: en vivo, imágenes y PDFs como recuadros (como «Fast [draft]» de Overleaf).
+- Diagnóstico: Registro → Salida → «===== Tiempos de Pyx =====» (celdas, pasadas, bibliografía, PDF, preparación). La barra de estado muestra, al pasar el ratón, el tiempo transcurrido.
+
+## Visor de PDF
+
+- Modos: continuo, **una página a la vez**, **dos páginas** (botón de páginas de la barra o Configuración → Visor).
+- Ctrl+clic → código (SyncTeX); con el visor ampliado, el editor vuelve para mostrar el sitio.
+- Botón derecho o rueda pulsada arrastran; con el derecho pulsado, la rueda hace zoom. Doble clic = lupa; la rueda cambia su aumento. Modo noche (también en la lupa).
+- Anotar: resaltar/subrayar/tachar texto, lápiz, rotulador, líneas, flechas, formas, cuadros de texto, comentarios, borrador, láser; guardar PDF con anotaciones; copiar lista de correcciones.
+- **Reglas** (en la barra de anotación): regla recta, escuadra con transportador y transportador circular, en mm, cm, in, pt o px y ángulos en grados, radianes o gon, a escala real del papel. Arrastrar mueve; el círculo o la rueda giran (Mayús 15°, Alt 0,1°; imán a 15° salvo con Alt); clic en el ángulo lo pone a 0; clic derecho la quita. Con lápiz, rotulador, línea o flecha, un trazo que empieza junto a un borde lo sigue (rectas con cualquier ángulo; arcos en el borde del transportador).
+
+## Editor
+
+- Comandos de símbolo dibujados: `\textordfeminine` → ª, `\S` → §, `\textdegree` → °… (vuelven al tocarlos; Configuración → Editor).
+- «Mis símbolos» (panel Σ): comandos propios y **símbolos desde un SVG** (se convierten en un comando dibujado con TikZ, del tamaño y color del texto; Pyx lo define al compilar).
+- Ortografía: «Añadir al diccionario» guarda en `diccionario.txt`.
+- Explorador (Abrir carpeta): arrastrar archivos a una carpeta los mueve; F2 renombra; Supr a la papelera; Mayús+Alt+C copia la ruta, Ctrl+Mayús+Alt+C la relativa.
+- Pegar con clic derecho no pide permiso (Pyx lee el portapapeles).
+- Las pestañas abiertas vuelven al reabrir Pyx (Configuración → General → Restaurar la sesión).
+
+## Archivos de configuración
+
+Carpeta `config` junto al ejecutable (instalación de Windows) y, siempre, una copia en `%APPDATA%\Pyx` (macOS `~/Library/Application Support/Pyx`, Linux `~/.config/Pyx`). Se sincronizan por fecha al arrancar y antes de instalar una actualización, así que nada se pierde al actualizar:
+`config.json`, `theme.css`, `templates/tables|figures|files/*.tex`, `macros.json`, `symbols.json`, `diccionario.txt`.
+
+## Actualizaciones
+
+Pyx busca nuevas versiones en GitHub, las descarga y comprueba su SHA-256 en segundo plano y las instala al cerrar (o «Reiniciar para actualizar»). En Windows el instalador se descarga en `%LOCALAPPDATA%\Pyx\update`; si un antivirus lo bloquea («Acceso denegado», error 5), Pyx reintenta, prueba por el shell y, si no, ofrece la página de descargas.
+
+## Estructura interna (para diagnosticar)
+
+- Código: Tauri 2 (Rust, `src-tauri/src`) + SolidJS (`js/`). Compilación: `js/compile/compiler.js` (orquesta celdas, copias `.build.tex`, guardas) y `src-tauri/src/latex.rs` (motor, pasadas, motor en pausa, vigilante). Visor: `js/pdf/preview.js`; anotaciones `js/pdf/annotate.js`; reglas `js/pdf/rulers*.js(x)`. Excel: `src-tauri/src/sheets.rs` + `js/compile/sheets.js` + `js/compile/excel-format.js`. Comparar: `js/compile/latex-diff.js`.
+- Carpeta de trabajo de cada proyecto: `%LOCALAPPDATA%\Pyx\build\<nombre>-<huella>\` (PDF, log, aux, SyncTeX, `.build.tex`, `pyx-mapas.json`). Nunca se editan los `.build.tex`.
+- Guardas inyectadas antes de `\begin{document}`: paquetes que faltan, `\py` vacío, archivos que no existen → recuadro «No encontrado», PDFs ilegibles → recuadro, `\FloatBarrier` antes de cada sección, notas al margen, símbolos SVG.
+
+
+<!-- ===== referencia/app.md ===== -->
+
+# Cómo funciona Pyx
+
+## Archivos
+
+| Tipo | Qué es | Regla |
+|---|---|---|
+| `.pltx` | **Contenedor ZIP** (como un `.docx`): `source.tex` (el código), `outputs.json` (resultados de las celdas) y `build/` (la carpeta de trabajo: `.aux`, `.toc`, SyncTeX, PDF…). Se empaqueta solo al **guardar** (Ctrl+S). | **Siempre** se procesa: celdas, `\py{}`, `\pyif{}`. |
+| `.tex` | LaTeX plano. | **LaTeX puro** salvo que contenga celdas `%#python`: sin celdas, sus `\py{}` no se evalúan (no imprimen nada). |
+| `.sty`, imágenes, PDFs | Fuentes del usuario. | Se quedan en la carpeta del proyecto; Pyx nunca escribe junto a ellas. |
+
+Un `.pltx` no se puede abrir con un editor de texto (es un zip): se edita en Pyx.
+Al abrir un `.pltx` se ven al instante su PDF y los resultados guardados de las celdas, **sin
+ejecutar nada**. Si el código de una celda cambió desde que se calculó, su salida aparece
+marcada **«desactualizado»**.
+
+## Proyecto multiarchivo y documento raíz
+
+Estructura habitual del usuario:
+
+```
+Proyecto/
+  1. Main/
+    _Preámbulo.pltx      ← raíz: \documentclass{report} \usepackage{memoria} … \input{./documento_1.pltx}
+    documento_1.pltx     ← capítulo (sin \documentclass)
+    memoria.sty          ← su plantilla (carga los paquetes)
+    portada.pdf
+  999. Recursos/
+    1. Logos/ …   2. Imagenes/ …   4. Calculos/ …   999. Planos/1.pdf
+```
+
+- Compilar un capítulo **compila su raíz**. La raíz se encuentra por: `% !TEX root = …` en el
+  capítulo; si no, un documento abierto con `\documentclass` que lo incluya; si no, un `.tex`/
+  `.pltx` de su carpeta o de la carpeta padre que lo `\input`/`\include`.
+- `\input{./capitulo.pltx}` y `\input{capitulo}` (prueba `.tex` y luego `.pltx`) funcionan.
+- El **directorio de trabajo del kernel y del motor es la carpeta de la RAÍZ**: todas las rutas
+  relativas (Python y LaTeX) parten de ahí, aunque la celda viva en un capítulo.
+- Lo que está abierto en el editor se compila **tal y como está en pantalla**, aunque no se
+  haya guardado; lo que no está abierto, desde el disco.
+- Un `.pltx` sin `\documentclass` ni `\begin{document}` y sin raíz es un documento **solo de
+  Python**: compilar = ejecutar las celdas (no hay PDF).
+
+## La compilación, paso a paso
+
+1. Se reúne el árbol de `\input` (hasta 3 niveles) y se analiza cada archivo una vez.
+2. Se ejecutan las celdas en orden de documento (ver «modos» abajo).
+3. Se evalúan todas las `\py{}` y condiciones de `\pyif{}` contra el estado final.
+4. Se escribe una copia limpia `<nombre>.build.tex` de cada archivo procesado: sin celdas, con
+   los valores sustituidos, los bloques de handcalcs en su sitio y unas **guardas** en el
+   preámbulo de la raíz (ver abajo). Estas copias viven en la **carpeta de trabajo**, nunca en el
+   proyecto, y no se editan.
+5. Se ejecuta el motor (xelatex por defecto) **desde la carpeta de la raíz**, con
+   `-output-directory` = carpeta de trabajo. Repite pasada solo si TeX lo pide («Rerun…») o si
+   cambió un índice/lista (`.toc`, `.lof`, `.tocA` de tocloft…).
+6. Se carga el PDF. El registro termina con «===== Tiempos de Pyx =====» (celdas, motor, total).
+
+**Carpeta de trabajo**: `%LOCALAPPDATA%\Pyx\build\<nombre>-<huella>\` (en Linux `~/.cache/Pyx`,
+en macOS `~/Library/Caches/Pyx`). Ahí están el PDF, el `.log`, el `.aux`, el SyncTeX, los
+`.build.tex` y `pyx-mapas.json`. Se empaqueta dentro del `.pltx` al guardar. Para exportar el
+PDF hay una acción explícita (copia).
+
+### Modos
+
+| Modo | Cuándo | Qué hace |
+|---|---|---|
+| **Compilar y ver** (Ctrl+Mayús+B, botón) | Petición explícita | Ejecuta lo necesario y abre el visor. Las pasadas intermedias van sin PDF (`-no-pdf`/`-draftmode`); con XeLaTeX el PDF se genera **una sola vez** al final con xdvipdfmx. |
+| **Recompilar desde cero** | Botón «Recompilar desde cero» | Kernel nuevo, todas las celdas desde un espacio de nombres limpio, sin `.aux` ni SyncTeX previos (dos pasadas). |
+| **En vivo** | Al dejar de escribir (~1,1 s, adaptativo) | Incremental: solo re-ejecuta celdas desde la primera que cambió; omite el motor si nada de lo que lee cambió (incluye `.tex` sin celdas, `.sty`, imágenes y `.bib` vía `-recorder`). Se suspende si la última compilación tardó >40 s. Los documentos solo-Python no compilan en vivo. |
+| **Al guardar** | Ctrl+S | Como en vivo. |
+
+Ejecución incremental (registro del kernel): se saltan las celdas iniciales que el kernel ya
+ejecutó **exactamente así** y en el mismo orden. Cualquier divergencia, otra carpeta, un error o
+una interrupción → reinicio y ejecución completa. Si una celda saltada **leyó un archivo** de
+datos (CSV, Excel, `open()`…) que ha cambiado desde entonces, también se reinicia todo.
+
+Una solicitud que llega mientras se compila **se encola** y se ejecuta al terminar con el texto
+del momento; no se pierde.
+
+### Estados de la barra
+
+- verde «correcto»; **ámbar «Compilado con errores»** (hay PDF, LaTeX se recuperó de errores);
+  rojo «sin PDF».
+- El panel «Problemas» lista los errores del log (con archivo y línea reales) y el bloque
+  «===== Avisos de Pyx =====» (celdas que fallaron, `\py{}`/`\pyif{}` fallidos, celdas sin
+  `%#end`, archivos ilegibles).
+
+## Guardas que Pyx inyecta (para que nada roto llegue a la página ni cuelgue la compilación)
+
+Se añaden antes de `\begin{document}` de la raíz, solo si hacen falta, sin pisar lo existente:
+- `graphicx` y `amsmath` si se usan (`\includegraphics`, bloques de handcalcs).
+- Definición de entornos verbatim usados pero no cargados (`lstlisting`…), y de estilos
+  `lstlisting` nombrados.
+- `\py`, `\py*`, `\pyif` como macros que no imprimen nada (por si alguno sobrevive).
+- **Archivos que faltan** en `\input`, `\include`, `\includegraphics`, `\includepdf`,
+  `\lstinputlisting`, `\verbatiminput` → recuadro «No encontrado: ruta» + aviso; el resto
+  compila.
+- **PDFs ilegibles** (vacíos, truncados, a medio escribir por AutoCAD, bloqueados) en
+  `\includepdf`/`\includegraphics` → recuadro «PDF ilegible o incompleto: ruta». Sin esto,
+  xelatex con `\includepdf[pages=-]` entraba en un bucle infinito.
+
+## Vigilante del motor
+
+Una pasada de LaTeX nunca puede colgar la app: Pyx la detiene si el mismo error se repite
+cientos de veces en la misma línea (bucle), si lleva 120 s sin dar señal, o si supera 20 min.
+El registro explica la causa («===== Pyx: compilación detenida =====») y las últimas líneas.
+El motor y su dvipdfmx van en un *Job Object* de Windows: si Pyx se cierra, mueren con él.
+Tras una pasada abortada, la siguiente empieza limpia (sin `.aux` a medias).
+
+## Vista previa en vivo de `\py{}`
+
+Junto a cada `\py{…}` del editor aparece su valor en gris («= 78.54»), calculado con el estado
+actual del kernel, sin compilar. Las expresiones con efectos secundarios (`lst.pop()`,
+`next(it)`, `random…`) no se previsualizan (se calculan al compilar). Se desactiva en
+Configuración (`pyGhost`).
+
+## SyncTeX
+
+- **Ctrl+clic en el PDF** → abre el archivo fuente (`.pltx`/`.tex`) en la línea y palabra.
+- **Ctrl+clic en el código** o **Ctrl+Alt+F** → salta a ese punto del PDF y lo resalta.
+- Las líneas se traducen a través del mapa `.build.tex` ↔ fuente (las celdas quitadas desplazan
+  líneas). Un bloque handcalcs apunta a la cabecera de su celda.
+- Limitación actual: justo tras abrir un proyecto, antes de compilarlo en la sesión, el Ctrl+clic
+  puede abrir el `.build.tex` interno o no encontrar nada. Solución: compilar una vez
+  (Ctrl+Mayús+B). Nunca edites un `.build.tex`: se regenera.
+
+## Atajos (por defecto, reconfigurables en Configuración → Atajos)
+
+| Atajo | Acción |
+|---|---|
+| Ctrl+Enter | Ejecutar la celda actual |
+| Mayús+Enter | Ejecutar la celda y avanzar |
+| Ctrl+Alt+C | Nueva celda Python |
+| Ctrl+Alt+Enter | Ejecutar todas las celdas |
+| Ctrl+Alt+R | Reiniciar el kernel |
+| Ctrl+Mayús+B | Compilar y ver (desde cero) |
+| Ctrl+Alt+F | Búsqueda directa (código → PDF) |
+| Ctrl+Alt+P | Mostrar/ocultar visor PDF |
+| Ctrl+Alt+T | Terminal integrada (para `pip install …`) |
+| Ctrl+Alt+D | Dividir el editor |
+| Ctrl+Alt+Z | Modo zen |
+| Ctrl+S / Ctrl+N / Ctrl+O / Ctrl+W | Guardar / Nuevo / Abrir / Cerrar pestaña |
+| Ctrl+F | Buscar (editor o PDF según el foco) |
+
+## Requisitos
+
+Python 3 en el PATH (o elegido en Configuración → Python; la detección automática prefiere uno
+con numpy) y una distribución LaTeX con xelatex (MiKTeX en Windows). Paquetes habituales:
+`pip install numpy scipy matplotlib pandas sympy pint handcalcs openpyxl jinja2`.
+
+
+<!-- ===== referencia/kernel.md ===== -->
+
+# El kernel Python de Pyx
+
+Un proceso Python persistente (`src-tauri/python/kernel.py`), lanzado por la app con el
+intérprete elegido, que habla con ella por JSON. Se comporta como un kernel de Jupyter, con
+algunas garantías extra pensadas para memorias de cálculo.
+
+## Igual que Jupyter
+
+- Espacio de nombres **vacío** al empezar y común a todas las celdas. Las celdas se ejecutan en
+  `__main__` (`if __name__ == "__main__":` funciona; `pickle`, `joblib.dump`, `enum`,
+  `typing.get_type_hints` con clases de celda funcionan).
+- La última expresión de la celda se muestra (`x;` con punto y coma la silencia). `_`, `__`,
+  `___`, `Out`, `In`, `_i` existen.
+- Salidas ricas en el editor: DataFrames como tabla, matplotlib (figuras capturadas solas;
+  `plt.show()` muestra cada figura en su sitio), sympy y cualquier `_repr_latex_` con KaTeX,
+  plotly/bokeh/altair/vega dentro de la app (necesitan conexión: usan CDN), `display()`,
+  `IPython.display` (`HTML`, `Math`, `Latex`, `Markdown`, `Image`, `display_id`/`update`,
+  `clear_output`), colores ANSI y barras de progreso (`tqdm`).
+- `get_ipython()` real cuando IPython está instalado; magias (`%time`, `%timeit`, `%pip`, `!cmd`,
+  `%load_ext autoreload`, `%%writefile`…). `await` de nivel superior.
+- Interrupción suave (botón de parar de la celda): `KeyboardInterrupt` en la celda; **las
+  variables ya calculadas siguen en memoria**. Si no surte efecto (código C que no cede), una
+  segunda pulsación ofrece la parada forzada (mata el proceso y se pierde la sesión).
+- Reiniciar el kernel: Ctrl+Alt+R (proceso nuevo).
+
+## Propio de Pyx
+
+- **Directorio actual = carpeta del documento raíz**, y esa carpeta va primera en `sys.path`:
+  `import helper` encuentra un `helper.py` junto al documento. Los módulos del proyecto se
+  **recargan desde el código fuente** en cada compilación completa (editar `helper.py` siempre
+  se nota; no deja `__pycache__` en tu carpeta). `os.chdir` en una celda persiste a la siguiente.
+- **Cada compilación desde cero empieza limpia de verdad**: además de vaciar variables,
+  restaura lo que las celdas cambian en el proceso: opciones de handcalcs, `rcParams` y backend
+  de matplotlib, opciones de pandas/numpy (`set_printoptions`, `seterr`), sympy
+  (`init_printing`, `evaluate`), `mpmath.mp.dps`, `decimal`, semillas aleatorias, filtros de
+  `warnings`, `logging`, `locale`, `os.environ`, `sys.path`, `builtins`…
+- **Si una celda modifica una librería** (`math.pi = 3.14`, `scipy.constants.g = 10`,
+  `Fraction.__str__ = …`), eso no se puede deshacer dentro del proceso: en el siguiente reinicio
+  la app arranca **un Python nuevo**. El registro lo indica: «Python : proceso nuevo: el
+  documento modificaba math.pi».
+- **Archivos leídos**: el kernel anota los archivos de datos que abre cada celda (`open`, pandas,
+  openpyxl, numpy, PIL, pathlib, csv, json); si cambian, la compilación vuelve a ejecutar desde
+  el principio. No ve lecturas hechas en C puro (h5py, netCDF4…): ahí, «Compilar» (desde cero).
+- **Precalentamiento**: al abrir un documento, el kernel importa en segundo plano las librerías
+  que usan sus celdas (solo las instaladas en Python, nunca módulos del proyecto), para que la
+  primera compilación no espere a scipy o matplotlib.
+- La salida a nivel de sistema (`os.system`, `subprocess`, printf de C, solvers como HiGHS) llega
+  a la salida de la celda; nunca rompe la comunicación con la app.
+
+## Qué no funciona (por diseño) y alternativa
+
+| No funciona | Por qué | Alternativa |
+|---|---|---|
+| `input()`, `getpass()`, `msvcrt.getch()` | No hay consola | Asigna el valor en el código |
+| `multiprocessing`/`ProcessPoolExecutor` con funciones definidas en una celda | Los procesos hijos no pueden importar `__main__` de Pyx (Jupyter en Windows se cuelga igual; Pyx da un error claro) | Mueve la función a un `.py` junto al documento e impórtala, o usa `joblib.Parallel` |
+| `signal.signal(...)` | Las celdas corren en un hilo secundario | Evitarlo; usar temporizadores en hilos |
+| Ventanas (Tk, Qt, `plt` interactivo) | Kernel sin pantalla (`MPLBACKEND=Agg`) | Salidas en línea; `%matplotlib inline` se acepta y no hace nada |
+| `from __future__ import …` que afecte a celdas siguientes | Se aplica solo a su celda | Ponlo en cada celda que lo necesite |
+| Un hilo que una celda dejó corriendo | Sobrevive al reinicio de compilación | Reiniciar el kernel (Ctrl+Alt+R) |
+
+## Instalar librerías
+
+- En una celda: `%pip install paquete` — usa **exactamente** el Python del kernel.
+- En la terminal integrada (Ctrl+Alt+T): `python -m pip install paquete`, comprobando que
+  `python` es el mismo intérprete que muestra la barra de estado de Pyx (si hay varios Python
+  instalados, `pip` a secas puede instalar en otro).
+- Tras instalar, reinicia el kernel (Ctrl+Alt+R) si la librería ya se había intentado importar.
+
+
+<!-- ===== referencia/problemas.md ===== -->
+
+# Diagnóstico de problemas en Pyx
+
+## Método
+
+1. **Reproducir y leer antes de cambiar nada.** Fuentes, de más a menos directa:
+   - la salida de la celda (traza coloreada con la línea del documento);
+   - el bloque **«===== Avisos de Pyx =====»** al principio del registro (celdas fallidas,
+     `\py{}`/`\pyif{}` que fallaron con su línea, celdas sin `%#end`, archivos ilegibles);
+   - el panel **Problemas** (errores de LaTeX con archivo y línea reales);
+   - el **registro completo** del motor y el final **«===== Tiempos de Pyx =====»**
+     (ms en celdas, ms en el motor, nº de pasadas, «proceso nuevo» si lo hubo);
+   - la carpeta de trabajo `%LOCALAPPDATA%\Pyx\build\<nombre>-<huella>\` (`<nombre>.log`,
+     `.build.tex`, `pyx-mapas.json`);
+   - registros de MiKTeX: `%LOCALAPPDATA%\MiKTeX\miktex\log\xelatex.log`,
+     `miktex-dvipdfmx.log` (con hora: muestran qué compilación arrancó y si terminó).
+2. **Separar de quién es el fallo**: del documento/plantilla (error en `memoria.sty`, macro mal
+   escrita), del entorno (falta un paquete de Python o LaTeX, un PDF a medio escribir) o de Pyx.
+   Para demostrar que es de Pyx, reproduce con un documento mínimo y compáralo con la misma
+   ejecución en Jupyter/TeXstudio.
+3. Probar siempre **sobre copias** (nunca sobre el proyecto real).
+
+## El PDF no se actualiza
+
+| Causa | Cómo reconocerla | Solución |
+|---|---|---|
+| Una compilación anterior se quedó colgada y las nuevas esperan en cola | Barra «Compilando…» fija; en el Administrador de tareas hay `xelatex`/`miktex-dvipdfmx` consumiendo CPU | Versiones con vigilante: se detiene sola (≤120 s) y lo explica. Si quedaron procesos huérfanos de una versión antigua: terminarlos y recompilar. |
+| La compilación terminó sin PDF nuevo | Barra roja «sin PDF»; error fatal en el log | Corregir el error que señala el log |
+| PDF con errores recuperados | Barra ámbar «Compilado con errores» | El PDF sí es nuevo; revisa Problemas |
+| `\py{x}` muestra el último valor de `x`, no el de ese punto | La variable se reasigna en un capítulo posterior | Nombres únicos (`x_c1`) o diccionarios |
+| Cambió un archivo externo (Excel, CSV, imagen generada fuera, `.sty`) | El código no cambió | **Compilar** (Ctrl+Mayús+B: desde cero). Las versiones actuales detectan solas los archivos leídos y los que lee el motor. |
+| Un capítulo editado en pantalla no se tenía en cuenta | `\input{./capitulo.pltx}` con versiones antiguas (la ruta con `./` no se reconocía como el archivo abierto) | Guardar el capítulo antes de compilar o actualizar Pyx (corregido) |
+| El visor muestra el PDF de otro documento | Aviso de «PDF de otro documento» | Compilar el documento activo |
+
+Último recurso, con la app cerrada: borrar la carpeta de trabajo del proyecto en
+`%LOCALAPPDATA%\Pyx\build\` (es una caché: se regenera; el `.pltx` conserva su copia).
+
+## `\py{}` no imprime nada o imprime algo raro
+
+- **Nada**: mira «Avisos de Pyx». Causas: `NameError` (la celda que la define no se ejecutó o
+  falló antes; una celda que falla detiene las siguientes), resultado `NaN`/`Inf`, un array de
+  numpy (usa `tex(arr)`), llaves desequilibradas, el archivo es un `.tex` **sin celdas** (sus
+  `\py{}` no se evalúan: conviértelo en `.pltx` o añade una celda), o está dentro de un entorno
+  verbatim/`\verb`.
+- **Error de LaTeX en esa línea**: la cadena insertada tiene caracteres especiales (`_ & # $ ~ ^`)
+  → `texesc(s)`; o se escribió sin `r""` y contiene `\t`, `\f`, `\b`, `\n` reales.
+- **Número con demasiados o pocos decimales**: redondea en la expresión (`round(x, 2)`,
+  `f"{x:.2f}"`) o usa siunitx (`\num{\py{x}}`).
+- **`\num{\py{F}}` falla con pint**: `\py{F}` ya sale tipografiado; pasa la magnitud
+  `\py{F.to('kN').m}`.
+- **Un `%` se come el resto de la línea**: solo pasa con cadenas multilínea (las de una línea
+  se escapan solas) → `\%` en la cadena.
+
+## Figuras
+
+| Síntoma | Causa | Solución |
+|---|---|---|
+| Imagen **en blanco** en el PDF | `\py{figtex("x")}` o `\includegraphics{\py{figure("x")}}` escritos en el texto: se evalúan al final, cuando las figuras ya se cerraron | Llamar `fig_x = figtex(...)` / `p = figure(...)` **en la celda que dibuja** y poner `\py{fig_x}` / `\py{p}` |
+| La figura de otra celda | `figure()` sin figura abierta usa la última que mostró `plt.show()` | Igual: llamarla en la celda que dibuja, o pasar `fig=` |
+| «No encontrado: xref/…» | La celda que guarda la figura falló o no se ejecutó | Revisar la celda; Compilar |
+| Figura vieja | Visor con caché o compilación sin re-ejecutar la celda | Compilar (desde cero) |
+
+## handcalcs
+
+| Síntoma | Causa | Solución |
+|---|---|---|
+| `MagicNotRegistered` | Falta `import handcalcs.render` en esta sesión | Ponlo antes (celda previa o líneas previas de la misma celda) |
+| `a` y `= 2` en líneas distintas / «Extra alignment tab» | Un `set_option("math_environment_start", "gathered")` activo | Quitarlo o fijar `"aligned"`; recompilar desde cero (las opciones se reinician) |
+| El bloque no aparece en el PDF | La celda no tiene `%%render`/`%%tex` en su propia línea, o falló | Revisar la celda; Compilar desde cero |
+| No compone un bucle o una función | handcalcs solo compone asignaciones de una línea y condicionales de una línea por rama | Calcula en una celda normal y compón solo el resultado |
+| Error al componer con un número de línea | handcalcs no sabe tipografiar esa línea (Pyx la señala) | Simplificarla o sacarla del `%%render` |
+| Unidades pint feas | Formato por defecto | `handcalcs.set_option("preferred_string_formatter", "~L")` |
+
+## El kernel
+
+| Síntoma | Solución |
+|---|---|
+| No arranca / «Python no encontrado» | Configuración → Python: elegir el intérprete; la detección automática prefiere uno con numpy |
+| `ModuleNotFoundError` | `%pip install paquete` en una celda (mismo Python que el kernel) y reiniciar el kernel |
+| Una celda no termina | Botón parar (KeyboardInterrupt, conserva variables); si no surte efecto, la parada forzada que ofrece la app; o Ctrl+Alt+R |
+| Las variables «desaparecen» al compilar | Normal: Compilar empieza desde cero y re-ejecuta todo |
+| Log: «Python : proceso nuevo: el documento modificaba …» | Una celda modificó una librería (`math.pi = …`): por seguridad se usa un Python nuevo. Evitar parchear librerías |
+| `input()`/`getpass()` fallan | No hay consola: asignar los valores en el código |
+| `PicklingError … está definido en una celda` con multiprocessing | Mover la función a un `.py` junto al documento, o `joblib.Parallel` |
+| Valores de otro documento | Todos los documentos abiertos comparten UN kernel; la compilación de cada uno parte de cero |
+
+## La compilación tarda mucho
+
+Lee «Tiempos de Pyx» para saber dónde se va el tiempo.
+- **Motor** (lo habitual): el preámbulo de `memoria.sty` carga ~116 paquetes (tikz, pgfplots,
+  tcolorbox, minted, breqn, fontspec…) y cuesta ~2 s por pasada antes de tipografiar nada.
+  Reducirlo es la mayor ganancia: quitar de la plantilla lo que no se usa (pedir permiso antes
+  de tocarla). Más pasadas = índices o referencias que cambiaron (normal la primera vez).
+  PDFs de planos enormes en `\includepdf` cuestan en el motor y en el visor.
+- **Celdas**: las compilaciones en vivo/al guardar son incrementales; Compilar re-ejecuta todo
+  desde cero. Para iterar sobre el texto, usa la compilación en vivo; cachea cálculos largos
+  (`joblib.Memory`, guardar resultados en disco).
+- **Primera compilación tras abrir**: importar librerías; el precalentamiento lo adelanta al
+  abrir el documento.
+
+## Se queda compilando o «Pyx detuvo el motor»
+
+El vigilante detiene una pasada en bucle y lo explica al final del registro
+(«===== Pyx: compilación detenida =====» + últimas líneas). Causas reales encontradas:
+- `\includepdf[pages=-]{plano.pdf}` mientras AutoCAD aún escribía el PDF (pdfpages cuenta 0
+  páginas y xelatex itera sin fin). Hoy la guarda lo sustituye por «PDF ilegible o incompleto».
+  Espera a que termine de trazar y recompila.
+- Una macro que se llama a sí misma o un `\loop` sin salida en la plantilla o el documento.
+
+## Recuadros en el PDF
+
+- **«No encontrado: ruta»** — la ruta es relativa a la carpeta de la **raíz** (no a la del
+  capítulo); revisa mayúsculas (en Linux importan), extensión y `\graphicspath`.
+- **«PDF ilegible o incompleto: ruta»** — el PDF está vacío, truncado, a medio escribir o
+  bloqueado por otro programa: vuelve a exportarlo/ciérralo y recompila.
+
+## SyncTeX (Ctrl+clic)
+
+- **Abre un `.build.tex`** o no encuentra nada justo tras abrir el proyecto → compila una vez
+  (Ctrl+Mayús+B) en la sesión. Nunca edites un `.build.tex`.
+- **Ctrl+clic en el código no salta** → la línea no produce nada en el PDF (celda, comentario,
+  preámbulo): haz clic en una línea de texto cercana. Si nada funciona: el índice SyncTeX
+  (`<nombre>.synctex.gz`) falta porque la última pasada se abortó → recompila.
+
+## Errores que no son de Pyx
+
+- Errores dentro de `memoria.sty` u otro `.sty` (el log muestra el archivo): son de la
+  plantilla. Señálalos con su línea y pide permiso antes de editarla.
+- `runsystem(latexminted …)…disabled`: minted necesita *shell-escape*, que Pyx no activa. Para
+  mostrar código usa `listings` (o `verbatim`).
+- Fuentes de `fontspec` que no existen en el sistema: instalar la fuente o cambiarla en la
+  plantilla.
+
+
+<!-- ===== referencia/ejemplos.md ===== -->
+
+# Recetas Pyx
+
+Todas las recetas son **código principal** (celdas + cuerpo): se pegan dentro del documento,
+sin preámbulo. Están compiladas juntas en un mismo documento con el kernel y el motor reales
+(por eso cada una usa **nombres con sufijo propio**: comparten espacio de nombres sin pisarse).
+Paquetes LaTeX que usan, por si la plantilla no los carga: `siunitx` (`\qty`, `\num`),
+`booktabs` (`\toprule`), `xcolor` (`\textcolor`), `amsmath` (`bmatrix`, `\text`), `pdfpages`
+(`\includepdf`), `graphicx`. Se mencionan en una línea, nunca se escriben en la respuesta.
+
+Índice: 1 cálculo básico · 2 CUMPLE/NO CUMPLE · 3 varias ramas · 4 handcalcs · 5 pint ·
+6 tabla desde DataFrame · 7 tabla a mano · 8 figura · 9 Excel/CSV · 10 cálculo iterativo ·
+11 matrices · 12 sympy · 13 capítulos · 14 planos en PDF.
+
+---
+
+## 1. Cálculo básico con valores en el texto
+
+```latex
+%#python
+# Viga biapoyada con carga uniforme
+L_v = 6.0                  # luz (m)
+q_v = 12.5                 # carga uniforme (kN/m)
+M_v = q_v * L_v**2 / 8     # momento máximo (kN·m)
+V_v = q_v * L_v / 2        # cortante máximo (kN)
+%#end
+
+Para una luz de \qty{\py{L_v}}{\metre} y una carga de \qty{\py{q_v}}{\kilo\newton\per\metre},
+el momento máximo en el centro del vano es
+\[
+  M_{\max} = \frac{q L^2}{8} = \qty{\py{f"{M_v:.2f}"}}{\kilo\newton\metre}
+\]
+y el cortante en los apoyos, $V_{\max} = \py{f"{V_v:.1f}"}$~kN.
+```
+
+- `\py{L_v}` imprime `6` (sin ceros sobrantes); `\py{f"{M_v:.2f}"}` fija **2 decimales**
+  (`56.25`). `round(x, 2)` redondea pero no fuerza ceros (`37.5`, no `37.50`).
+- Coma decimal o separador de miles: lo decide la configuración de siunitx de la plantilla;
+  no añadas `\sisetup` en la respuesta.
+
+## 2. Comprobación CUMPLE / NO CUMPLE
+
+```latex
+%#python
+# Flexión en una viga de madera C24
+b_m = 0.15                 # ancho (m)
+h_m = 0.30                 # canto (m)
+M_ed_m = 20.0              # momento de cálculo (kN·m)
+f_mk = 24.0                # resistencia característica a flexión (MPa)
+k_mod = 0.8                # factor de modificación
+gamma_M = 1.3              # coeficiente parcial del material
+f_md = k_mod * f_mk / gamma_M          # resistencia de cálculo (MPa)
+W_m = b_m * h_m**2 / 6                 # módulo resistente (m³)
+sigma_md = M_ed_m / W_m / 1000         # tensión de cálculo (kN/m² → MPa)
+eta_m = sigma_md / f_md                # aprovechamiento (-)
+%#end
+
+La tensión de flexión es $\sigma_{m,d} = \py{f"{sigma_md:.2f}"}$~MPa frente a una
+resistencia de cálculo $f_{m,d} = \py{f"{f_md:.2f}"}$~MPa (aprovechamiento del
+\py{f"{eta_m:.1%}"}), por lo que la sección
+\pyif{eta_m <= 1}{\textbf{CUMPLE}}{\textbf{\textcolor{red}{NO CUMPLE}}}.
+```
+
+- `f"{eta_m:.1%}"` da `60.2%`; Pyx escapa solo el `%` en cadenas de una línea → `60.2\%`.
+- La condición se evalúa con el valor final de `eta_m`: si se cambia un dato, el texto cambia
+  solo al recompilar.
+
+## 3. Texto con varias ramas (`\pyif` anidado)
+
+```latex
+%#python
+import math
+g_fr = 9.81                            # gravedad (m/s²)
+Q_fr = 3.2                             # caudal (m³/s)
+b_fr = 2.0                             # ancho del canal rectangular (m)
+y_fr = 0.65                            # calado (m)
+v_fr = Q_fr / (b_fr * y_fr)            # velocidad media (m/s)
+Fr = v_fr / math.sqrt(g_fr * y_fr)     # número de Froude (-)
+%#end
+
+Con $v = \py{f"{v_fr:.2f}"}$~m/s el número de Froude vale $\mathrm{Fr} = \py{f"{Fr:.2f}"}$,
+de modo que el régimen es
+\pyif{Fr < 0.95}{subcrítico (lento)}{\pyif{Fr <= 1.05}{crítico, una situación inestable que
+conviene evitar}{supercrítico (rápido)}}.
+```
+
+## 4. handcalcs: el desarrollo del cálculo en el PDF
+
+```latex
+%#python
+import handcalcs.render
+%#end
+
+Datos de la sección:
+
+%#python
+%%render params
+b_hc = 0.30    # ancho, m
+h_hc = 0.50    # canto, m
+%#end
+
+Propiedades geométricas:
+
+%#python
+%%render 4
+A_hc = b_hc * h_hc
+I_hc = b_hc * h_hc**3 / 12
+W_hc = I_hc / (h_hc / 2)
+%#end
+
+El módulo resistente es $W = \py{round(W_hc, 5)}$~m$^3$.
+```
+
+- Cada celda `%%render` se sustituye en el PDF por su bloque `aligned` (fórmula, sustitución y
+  resultado). El `import handcalcs.render` va antes (aquí, en su propia celda).
+- `params` pone los datos en columnas; `%%render 4` = 4 cifras decimales.
+- Una asignación por línea; nada de bucles ni funciones de varias líneas dentro del `%%render`.
+- Los nombres con `_` salen con subíndice (`b_hc` → $b_{hc}$): elige nombres que se lean bien.
+- handcalcs pone el comentario entre paréntesis: escribe `# ancho, m`, no `# ancho (m)` (saldría
+  «(ancho (m))»).
+
+## 5. Unidades con pint
+
+```latex
+%#python
+import pint
+ureg = pint.UnitRegistry()             # UN solo registro en todo el documento
+Q_ = ureg.Quantity
+rho_w = Q_(1000, "kg/m**3")            # densidad del agua
+g_w = Q_(9.81, "m/s**2")               # gravedad
+h_w = Q_(3.5, "m")                     # altura de agua
+b_w = Q_(1.0, "m")                     # ancho de cálculo
+E_w = (0.5 * rho_w * g_w * h_w**2 * b_w).to("kN")   # empuje hidrostático
+z_w = (h_w / 3).to("m")                              # punto de aplicación desde la base
+%#end
+
+El empuje hidrostático por metro de muro es $E = \py{round(E_w, 2)}$, aplicado a
+\qty{\py{round(z_w.m, 3)}}{\metre} de la base. Con siunitx:
+\qty{\py{round(E_w.m, 2)}}{\kilo\newton}.
+```
+
+- `\py{cantidad}` ya sale tipografiada (`60.09 kN`). Dentro de `\qty{}`/`\num{}` pasa la
+  magnitud pura: `.m` (o `.to("kN").m`).
+- No mezcles cantidades de dos `UnitRegistry` distintos (error de pint): créalo una vez.
+
+## 6. Tabla desde un DataFrame
+
+```latex
+%#python
+import pandas as pd
+df_cg = pd.DataFrame({
+    "Planta": ["Baja", "Primera", "Cubierta"],
+    "Superficie (m$^2$)": [120.0, 118.5, 118.5],
+    "Carga (kN/m$^2$)": [7.5, 6.0, 4.2],
+})
+df_cg["Total (kN)"] = df_cg["Superficie (m$^2$)"] * df_cg["Carga (kN/m$^2$)"]
+total_cg = df_cg["Total (kN)"].sum()
+# tabular con booktabs: 1 decimal en todos los números y columnas numéricas a la derecha
+tabla_cg = df_cg.to_latex(index=False, float_format="%.1f", column_format="lrrr")
+%#end
+
+\begin{table}[htbp]
+  \centering
+  \caption{Cargas por planta}
+  \label{tab:cargas}
+  \py{tabla_cg}
+\end{table}
+
+La carga total transmitida a la cimentación es \qty{\py{round(total_cg, 1)}}{\kilo\newton}
+(tabla~\ref{tab:cargas}).
+```
+
+- pandas **no escapa** los nombres de columna: escríbelos ya en LaTeX (`m$^2$`) y evita `_`,
+  `%`, `&` sin escapar.
+- Sin `float_format` pandas imprime 6 decimales (`120.000000`). Decimales distintos por
+  columna: `formatters={"Total (kN)": "{:.0f}".format}`.
+- Atajo: `from pyx import tabletex` y `tabla = tabletex(df, caption=…, label=…)` en la celda
+  genera el `table` entero, pero no permite alinear columnas y su `prec` son **cifras
+  significativas**, no decimales.
+
+## 7. Tabla construida a mano (control total)
+
+```latex
+%#python
+# Comprobación de momentos por tramo
+tramos_t = [("A-B", 4.50, 38.2, 45.0), ("B-C", 6.00, 51.7, 45.0), ("C-D", 3.20, 22.9, 45.0)]
+filas_t = []
+for nombre_t, L_t, Med_t, Mrd_t in tramos_t:     # variables de bucle con sufijo: no pisan L, M…
+    estado_t = (r"\textcolor{green!50!black}{Cumple}" if Med_t <= Mrd_t
+                else r"\textcolor{red}{No cumple}")
+    filas_t.append(rf"{nombre_t} & {L_t:.2f} & {Med_t:.1f} & {Mrd_t:.1f} & {estado_t} \\")
+tabla_tramos = "\n".join([
+    r"\begin{tabular}{lrrrl}",
+    r"\toprule",
+    r"Tramo & $L$ (m) & $M_{Ed}$ (kN$\cdot$m) & $M_{Rd}$ (kN$\cdot$m) & Estado \\",
+    r"\midrule",
+    *filas_t,
+    r"\bottomrule",
+    r"\end{tabular}",
+])
+n_fallos_t = sum(1 for t in tramos_t if t[2] > t[3])
+%#end
+
+\begin{table}[htbp]
+  \centering
+  \caption{Comprobación de momentos por tramo}
+  \label{tab:tramos}
+  \py{tabla_tramos}
+\end{table}
+
+\pyif{n_fallos_t == 0}{Todos los tramos cumplen.}{Hay \py{n_fallos_t} tramo(s) que no
+cumplen y deben redimensionarse.}
+```
+
+- Cadenas LaTeX siempre `r"…"`/`rf"…"`. En `rf"…"` las llaves de LaTeX se duplican
+  (`rf"\textbf{{{x}}}"`); `\\` al final de fila funciona tal cual en una cadena *raw*.
+- Una cadena **multilínea** se inserta cruda: un `%` dentro comentaría el resto de la línea
+  (escribe `\%`).
+
+## 8. Figura con matplotlib
+
+```latex
+%#python
+import numpy as np
+import matplotlib.pyplot as plt
+from pyx import figtex
+L_f = 6.0                              # luz (m)
+q_f = 12.5                             # carga (kN/m)
+x_f = np.linspace(0, L_f, 200)
+M_f = q_f * x_f * (L_f - x_f) / 2      # ley de momentos (kN·m)
+fig_f, ax_f = plt.subplots(figsize=(6, 2.8))
+ax_f.plot(x_f, M_f, color="C0")
+ax_f.fill_between(x_f, M_f, alpha=0.15)
+ax_f.invert_yaxis()                    # momentos positivos hacia abajo
+ax_f.set_xlabel("x (m)")
+ax_f.set_ylabel("M (kN·m)")
+ax_f.grid(alpha=0.3)
+fig_momentos = figtex("ley_momentos", caption="Ley de momentos flectores",
+                      label="fig:momentos", width=0.75)
+%#end
+
+La figura~\ref{fig:momentos} muestra la ley de momentos, con un máximo de
+\py{f"{M_f.max():.2f}"}~kN$\cdot$m en el centro del vano.
+
+\py{fig_momentos}
+```
+
+- `figtex`/`figure` se llaman **en la celda que dibuja** y su resultado se guarda en una
+  variable. `\py{figtex(...)}` en el texto da una imagen **en blanco** (al evaluarse ya no hay
+  figura abierta).
+- Variante con control del entorno: `ruta_f = figure("ley_momentos", dpi=200)` en la celda y
+  `\includegraphics[width=0.6\linewidth]{\py{ruta_f}}` en el texto.
+- Las imágenes van a `xref/` junto al documento raíz. `plt.show()` no hace falta (la figura se
+  ve igualmente en la salida de la celda).
+
+## 9. Datos de Excel o CSV de la carpeta de recursos
+
+```latex
+%#python
+import math
+import pandas as pd
+# Ruta relativa a la carpeta del documento RAÍZ (1. Main): ".." sube a la del proyecto
+ruta_q = "../999. Recursos/4. Calculos/caudales.xlsx"
+df_q = pd.read_excel(ruta_q)                     # columnas: Año, Qmax (m3/s)
+serie_q = df_q["Qmax (m3/s)"]
+n_q = len(serie_q)
+Q_medio = serie_q.mean()
+Q_reg = serie_q.max()
+anio_reg = int(df_q.loc[serie_q.idxmax(), "Año"])
+# Ajuste de Gumbel por momentos y caudal de periodo de retorno T
+alfa_g = math.sqrt(6) * serie_q.std() / math.pi
+u_g = Q_medio - 0.5772 * alfa_g
+T_g = 100                                         # periodo de retorno (años)
+Q_T = u_g - alfa_g * math.log(-math.log(1 - 1 / T_g))
+%#end
+
+La serie contiene \py{n_q} años de caudales máximos anuales, con una media de
+\qty{\py{f"{Q_medio:.1f}"}}{\cubic\metre\per\second} y un máximo registrado de
+\qty{\py{f"{Q_reg:.1f}"}}{\cubic\metre\per\second} en \py{anio_reg}. El ajuste de Gumbel da un
+caudal de periodo de retorno de \py{T_g}~años de
+\qty{\py{f"{Q_T:.1f}"}}{\cubic\metre\per\second}.
+```
+
+- Las rutas parten **siempre** de la carpeta del documento raíz, aunque la celda esté en un
+  capítulo de otra carpeta.
+- CSV exportado desde Excel en español: `pd.read_csv(ruta, sep=";", decimal=",")`.
+- Pyx detecta que la celda leyó ese archivo: si cambias el Excel, la siguiente compilación lo
+  vuelve a leer.
+
+## 10. Cálculo iterativo (scipy)
+
+```latex
+%#python
+import math
+from scipy.optimize import brentq
+# Calado normal en un canal rectangular (Manning)
+Q_n = 5.0          # caudal (m³/s)
+b_n = 3.0          # ancho (m)
+S_n = 0.002        # pendiente longitudinal (m/m)
+n_n = 0.015        # rugosidad de Manning (s/m^(1/3))
+
+def caudal_manning(y):
+    A = b_n * y
+    R = A / (b_n + 2 * y)
+    return A * R**(2 / 3) * math.sqrt(S_n) / n_n
+
+y_n = brentq(lambda y: caudal_manning(y) - Q_n, 1e-4, 20)    # calado normal (m)
+y_cr = (Q_n**2 / (9.81 * b_n**2))**(1 / 3)                    # calado crítico (m)
+%#end
+
+El calado normal es $y_n = \py{f"{y_n:.3f}"}$~m y el crítico $y_c = \py{f"{y_cr:.3f}"}$~m:
+la pendiente es \pyif{y_n > y_cr}{suave ($y_n > y_c$)}{fuerte ($y_n < y_c$)}.
+```
+
+- Las variables locales de una función (`A`, `R`) no ensucian el espacio de nombres.
+
+## 11. Matrices (numpy + `tex`)
+
+```latex
+%#python
+import numpy as np
+from pyx import tex
+# Matriz de rigidez local de una barra articulada
+E_b = 210e6        # módulo de elasticidad (kN/m²)
+A_b = 2.5e-3       # área (m²)
+L_b = 4.0          # longitud (m)
+k_b = E_b * A_b / L_b                       # rigidez axial (kN/m)
+K_b = k_b * np.array([[1, -1], [-1, 1]])
+%#end
+
+\[
+  \mathbf{K} = \frac{EA}{L}\begin{bmatrix} 1 & -1 \\ -1 & 1 \end{bmatrix}
+  = \py{tex(K_b / 1e3, prec=6)} \cdot 10^{3}~\text{kN/m}
+\]
+```
+
+- Un array en `\py{}` directamente es un error: siempre `tex(arr)` (dentro de modo matemático).
+- En arrays, `prec` son **cifras significativas**; `env="pmatrix"` cambia los corchetes.
+
+## 12. Cálculo simbólico (sympy)
+
+```latex
+%#python
+import sympy as sp
+x_s, L_s, q_s = sp.symbols("x L q", positive=True)
+M_s = q_s * x_s * (L_s - x_s) / 2              # ley de momentos
+V_s = sp.diff(M_s, x_s)                         # cortante: V = dM/dx
+x_Mmax = sp.solve(sp.Eq(V_s, 0), x_s)[0]        # sección de momento máximo
+M_smax = sp.factor(M_s.subs(x_s, x_Mmax))
+%#end
+
+\[
+  M(x) = \py{tex(M_s)} \qquad V(x) = \frac{dM}{dx} = \py{tex(sp.expand(V_s))}
+\]
+El momento máximo se da en $x = \py{tex(x_Mmax)}$ y vale $M_{\max} = \py{tex(M_smax)}$.
+```
+
+- `\py{expr}` con un objeto sympy también funciona (sale envuelto en `\ensuremath`); `tex()` da
+  el LaTeX desnudo para usarlo dentro de `$…$` o `\[…\]`.
+- Los símbolos se crean con nombres de Python con sufijo (`x_s`) pero se muestran como
+  `"x"`, `"L"`: el texto queda limpio sin pisar variables numéricas.
+
+## 13. Proyecto con capítulos
+
+En la raíz (`_Preámbulo.pltx`), después del preámbulo, solo los `\input`:
+
+```latex
+\input{./documento_1.pltx}
+\input{./documento_2.pltx}
+```
+
+Cada capítulo (`documento_1.pltx`) empieza con la directiva de raíz:
+
+```latex
+% !TEX root = _Preámbulo.pltx
+\chapter{Muro de contención}
+
+%#python
+H_muro = 4.0       # altura del muro (m)
+%#end
+
+La altura del muro es \qty{\py{H_muro}}{\metre}.
+```
+
+- Las celdas de todos los capítulos se ejecutan en el orden del documento raíz y comparten
+  variables: el capítulo 2 puede usar `H_muro`.
+- Como `\py{}` se evalúa con el estado final, **cada capítulo usa nombres propios** (sufijo
+  `_muro`, `_c2`…) o un diccionario (`res_muro["E"]`).
+- Compilar desde un capítulo compila la raíz. Las rutas son relativas a la carpeta de la raíz.
+
+## 14. Planos en PDF
+
+Un plano concreto (requiere `pdfpages`):
+
+```latex
+\includepdf[pages=-, fitpaper=true]{../999. Recursos/999. Planos/1.pdf}
+```
+
+Todos los planos de la carpeta, en orden natural (1, 2, …, 10):
+
+```latex
+%#python
+import re
+from pathlib import Path
+carpeta_planos = Path("../999. Recursos/999. Planos")
+orden_natural = lambda p: [int(t) if t.isdigit() else t.lower() for t in re.split(r"(\d+)", p.stem)]
+planos = sorted(carpeta_planos.glob("*.pdf"), key=orden_natural)
+anexo_planos = "\n".join(rf"\includepdf[pages=-, fitpaper=true]{{{p.as_posix()}}}" for p in planos)
+%#end
+
+\py{anexo_planos}
+```
+
+- Si un plano falta o está a medio escribir (AutoCAD aún trazando), Pyx pone un recuadro
+  «No encontrado» / «PDF ilegible o incompleto» en su lugar y el resto compila.
+- Planos muy pesados ralentizan el motor y el visor: exporta los PDF con resolución razonable.
+
+
+<!-- ===== referencia/desarrollo.md ===== -->
+
+# Trabajar en el código fuente de Pyx
+
+Repositorio: GitHub `LorGIOO/Pyx` (licencia MIT, autor Lorgio).
+Versión en `package.json`, `src-tauri/tauri.conf.json` y `src-tauri/Cargo.toml` (las tres a la
+vez al publicar).
+
+## Restricciones del usuario (siempre)
+
+- **Él es el único autor**: nunca añadas `Co-Authored-By` ni firmas de IA en commits o PRs.
+- No hagas `commit`, `push` ni publiques una versión sin que lo pida.
+- Nunca toques sus proyectos reales: solo lectura si los menciona; las pruebas, sobre
+  copias en el scratchpad.
+- No instales nada en su Python: para herramientas usa un *venv* aislado en el scratchpad.
+  No abras la ventana de la app desde las pruebas.
+- Nada de `rm -rf` ni borrados fuera de carpetas temporales propias; verifica la ruta antes.
+- Cambios visibles para el usuario → entrada en `CHANGELOG.md`, sección `## [Sin publicar]`
+  (formato Keep a Changelog, en español, explicando el síntoma que se corrige).
+- Interfaz y mensajes en **español**; comentarios del código en inglés, explicando el *porqué*
+  (sigue la densidad de comentarios del archivo que tocas).
+
+## Mapa del repositorio
+
+```
+js/main.jsx                 arranque del frontend, eventos entre ventanas (synctex:open…)
+js/compile/compiler.js      orquesta la compilación: árbol de \input, raíz, celdas (ledger
+                            incremental), \py/\pyif, copias .build.tex, motor, cola, cancelación
+js/compile/latex-bridge.js  transformaciones puras: findPyExprs, resolvePyIf, resolvePyText,
+                            neutralizeCells (quita celdas / pone handcalcs + mapa de líneas),
+                            safetyPreamble (guardas), injectPreamble, findPyxLeaks
+js/compile/build-maps.js    mapas .build.tex ↔ fuente (pyx-mapas.json), ensureBuildMaps,
+                            sourceOfBuild
+js/compile/log-parser.js    errores del log de LaTeX → panel Problemas (archivo/línea reales)
+js/compile/py-imports.js    imports de las celdas para el precalentamiento
+js/core/platform.js         ÚNICA puerta a Tauri (invoke): compileLatex, kernelExec, fs…
+js/core/paths.js            normalizePath, samePath, dirOf, joinPath (comparar rutas SIEMPRE así)
+js/editor/cell-parse.js     parseo de celdas (%#python/%#end, ids, verbatim)
+js/editor/cells.js          decoraciones, barra de la celda, salidas, ejecutar celda
+js/editor/cell-runner.js    envío al kernel, caché de renders de handcalcs, nsRecord
+js/editor/ns-ledger.js      registro de lo que el kernel ya ejecutó (+ archivos leídos)
+js/editor/py-ghost.js       vista previa en gris de \py{}
+js/editor/commands.js       comandos del editor (forwardSearch = SyncTeX código → PDF)
+js/pdf/preview.js           visor PDF.js, Ctrl+clic → synctexJump (PDF → código)
+js/solid/                   interfaz SolidJS: components/ (cinta, pestañas, paneles), stores/
+src-tauri/src/lib.rs        comandos Tauri registrados (generate_handler!)
+src-tauri/src/latex.rs      ejecución del motor: vigilante, Job Object, cancelación,
+                            -recorder, -no-pdf/-draftmode, limpieza, SyncTeX
+src-tauri/src/kernel.rs     proceso Python (kernel.py va INCRUSTADO con include_str!)
+src-tauri/src/pltx.rs       leer/escribir el contenedor .pltx (zip)
+src-tauri/src/workspace.rs  árbol de archivos
+src-tauri/python/kernel.py  el kernel (protocolo JSON por descriptores privados, _fmt de \py,
+                            módulo pyx, handcalcs, restauración de estado, read tracking)
+test/*.test.js              vitest (los de kernel-* lanzan kernel.py real; se saltan sin Python)
+examples/*.tex              documentos de ejemplo (test_simbiosis.tex: patrones correctos)
+```
+
+## Comandos
+
+```bash
+npm run build                                         # frontend (Vite), debe salir sin avisos
+```
+```bash
+npm test                                              # vitest run (incluye kernel real)
+```
+```bash
+cargo test --manifest-path src-tauri/Cargo.toml       # pruebas Rust (latex.rs…)
+```
+```bash
+cargo check --manifest-path src-tauri/Cargo.toml
+```
+```bash
+npm run tauri:build                                   # instalador; solo si lo pide
+```
+
+`node --check archivo.js` para una comprobación rápida de sintaxis. `npm run tauri:dev`
+abre la app (no lo lances en pruebas automáticas).
+
+## Cómo funciona por dentro (lo que hay que respetar)
+
+- **Flujo de una compilación** (`compiler.js`): archivos → celdas en orden de documento →
+  `evals` de todas las `\py{}` y `bool(cond)` de `\pyif` en una sola petición → por archivo:
+  `neutralizeCells` → `resolvePyIf` → `resolvePyText` → guardas con `injectPreamble` →
+  escribir `<nombre>.build.tex` en la carpeta de trabajo → motor (`compile_latex`).
+- **Protocolo del kernel**: una línea JSON por petición/respuesta. Petición de celda
+  `{id, code, cwd, reset}`; de valores `{id, cwd, evals:[…], pure}`; también `prewarm`, `lint`,
+  `interrupt`, `shutdown`. La respuesta trae `ok, stdout, stderr, result, error, displays,
+  images, render` y, si el documento parcheó una librería, `restart`. Toda petición recibe
+  respuesta, pase lo que pase.
+- El kernel vuelve a una carpeta neutra entre peticiones (para no bloquear la carpeta del
+  proyecto en Windows); cada petición fija su `cwd`.
+- Las figuras se cierran al terminar cada celda (semántica de matplotlib-inline); por eso
+  `figure()`/`figtex()` deben llamarse dentro de la celda.
+- **Un número incorrecto en el PDF es el peor fallo posible**: ante la duda, no imprimir y
+  avisar (como hace `_fmt` con NaN/arrays, y la compilación al detenerse en la celda fallida).
+
+## Probar un cambio sin la app
+
+Patrón probado: un script Node en el scratchpad que importa las funciones reales del repo
+(`js/editor/cell-parse.js`, `js/compile/latex-bridge.js`), lanza `python -u kernel.py` con
+`MPLBACKEND=Agg`, ejecuta las celdas y los `evals` por el protocolo, construye el `.build.tex`
+como `compiler.js` y lo compila con `xelatex -output-directory=…` desde una copia del proyecto.
+Para ver el PDF, PyMuPDF (`fitz`) → PNG y leer la imagen.
+
+## Trampas del entorno (Windows)
+
+- **Heredocs de bash estropean las barras invertidas** en algunos casos (`\b` de
+  `\begin` acabó como retroceso). Para scripts con LaTeX o regex, escribe el archivo con la
+  herramienta Write, no con `cat <<EOF`.
+- PowerShell 5.1: no hay `&&`/`||` (usa `; if ($?) {…}`); no redirijas `2>&1` en ejecutables.
+- Python con `-I` ignora `PYTHONIOENCODING`: imprime con `ascii()` o escribe a archivo
+  (la consola es cp1252).
+- Un comando que combina borrados y rutas de `E:` puede ser bloqueado por el filtro de
+  seguridad: separa las operaciones.
+- El scratchpad puede vaciarse entre sesiones: recrea lo que necesites.
+- Pruebas Rust que usan el estado global del motor deben serializarse (mutex `engine_turn`).
+- Al comprobar procesos con PowerShell, excluye el propio PowerShell del recuento.
+- `kernel.py` y el Rust van dentro del binario: el usuario necesita **reconstruir/reinstalar**
+  la app para notar cambios en ellos; el frontend también se empaqueta en el instalador.
+
+## Pendiente conocido (a fecha de esta skill)
+
+- Botón «Detener compilación» en la interfaz: `cancelCompile()` (compiler.js) y
+  `compile_cancel` (Rust) existen, falta conectarlos a un botón.
+- SyncTeX: `preview.js` (`synctexJump`), `commands.js` (`forwardSearch`) y el evento
+  `synctex:open` de `main.jsx` deben pasar por `ensureBuildMaps` + `sourceOfBuild` para no abrir
+  nunca un `.build.tex` (hoy puede pasar antes de la primera compilación de la sesión); en Rust,
+  `synctex_view` necesita un respaldo a la línea más cercana con contenido.
+- `figure()`/`figtex()` del módulo `pyx` guardan una figura vacía si no hay ninguna abierta
+  (p. ej. llamados desde `\py{}`): deberían dar un error claro en vez de una imagen en blanco.

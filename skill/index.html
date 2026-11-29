@@ -32,6 +32,7 @@
     <a href="../ejemplos/">Ejemplos</a>
     <a href="../manual/">Manual</a>
     <a href="../novedades/">Novedades</a>
+    <a href="../skill/">Skill</a>
     <a class="key small primary" href="../#descargar"><svg aria-hidden="true"><use href="#i-down"/></svg>Descargar</a>
   </nav>
   <a class="icon-btn lang-btn" href="../en/ai-skill/" hreflang="en" lang="en" title="View in English" aria-label="View in English">EN</a>
@@ -39,43 +40,89 @@
   <button class="icon-btn" type="button" data-theme-toggle aria-label="Cambiar el tema"><svg aria-hidden="true"><use href="#i-contrast"/></svg></button>
   <button class="icon-btn menu-btn" type="button" aria-label="Menú" aria-expanded="false"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
 </header><header class="page-head">
-  <p class="eyebrow"><span>IA</span><span class="n">Skill para asistentes</span></p>
-  <h1>Pyx explicado a tu <em>IA</em></h1>
-  <p class="lede">Una <em>skill</em>: un paquete de instrucciones y referencias que un asistente de IA lee para trabajar con Pyx como alguien que lo conoce por dentro. Escribe celdas y <code>\py{}</code> que funcionan a la primera, vincula Excel y cuadernos de Jupyter, y diagnostica los errores con la estructura interna de la app.</p>
+  <p class="eyebrow"><span>Skill</span><span class="n">Pyx para asistentes de IA</span></p>
+  <h1>Que tu <em>IA</em> entienda Pyx</h1>
+  <p class="lede">Todo lo que un asistente de IA (Claude, ChatGPT u otro) necesita para trabajar con Pyx: qué es la app, su sintaxis, sus límites, ejemplos probados y cómo diagnosticar errores. Con esto, la IA escribe documentos que compilan a la primera, vincula tus Excel y cuadernos de Jupyter y entiende cómo funciona Pyx por dentro.</p>
 </header>
 
 <div class="doc-layout single">
   <main class="doc-body" id="contenido">
     <div class="summary">
-      <p style="margin:0"><strong><a href="pyx-skill.zip" download>Descargar la skill (pyx-skill.zip)</a></strong> · versión 2.4 · <a href="pyx/SKILL.md">ver SKILL.md</a></p>
+      <p style="margin:0"><strong>Descargas</strong> (versión 2.4):
+        <a href="pyx-skill.zip" download>skill para Claude (pyx-skill.zip)</a> ·
+        <a href="pyx-skill-completa.md" download>todo en un archivo para ChatGPT u otros (pyx-skill-completa.md)</a> ·
+        <a href="pyx/SKILL.md">ver SKILL.md</a></p>
     </div>
 
-    <h2 id="que">Qué sabe</h2>
+    <h2 id="instalar">Cómo usarla</h2>
+    <h3>Claude</h3>
     <ul>
-      <li><strong>Escribir código Pyx</strong>: celdas <code>%#python … %#end</code>, <code>\py{}</code>, <code>\pyif{}</code>, handcalcs, tablas y figuras con el módulo <code>pyx</code>, con una lista de comprobación antes de entregar.</li>
-      <li><strong>Datos externos</strong>: cuadernos y archivos de Python (<code>\pynotebook</code>, <code>\pyfile</code>) y Excel/CSV sin Python (<code>\hoja</code>, <code>\celda</code>, con el formato de la celda de Excel).</li>
-      <li><strong>Toda la app</strong>: compilación y motores, notas <code>\todo</code>, panel «Por hacer», comparar versiones, visor y reglas, atajos, archivos de configuración y actualizaciones.</li>
-      <li><strong>Resolver problemas</strong>: guía síntoma → causa → solución (PDF que no se actualiza, <code>\py</code> vacío, kernel, compilación lenta, SyncTeX…).</li>
-      <li><strong>Estructura interna</strong>: qué hace cada parte del código, la carpeta de trabajo y las guardas que Pyx añade, para saber dónde mirar cuando algo falla.</li>
+      <li><strong>claude.ai o la app de escritorio</strong>: Configuración → Capacidades → Skills → «Subir skill» y elige <code>pyx-skill.zip</code>. Claude la activa solo cuando hablas de Pyx, de un <code>.pltx</code>, de <code>%#python</code> o de <code>\py{}</code>.</li>
+      <li><strong>Claude Code</strong>: descomprime la carpeta <code>pyx</code> en <code>~/.claude/skills/</code> (para todos tus proyectos) o en <code>.claude/skills/</code> de tu proyecto. Claude Code puede entonces crear y editar los archivos de tu proyecto, y tú los abres y compilas en Pyx.</li>
+    </ul>
+    <h3>ChatGPT</h3>
+    <ul>
+      <li><strong>GPT personalizado</strong>: Explorar GPT → Crear → Configurar → Conocimiento → sube <code>pyx-skill-completa.md</code>, y en Instrucciones escribe: «Eres un experto en Pyx. Sigue el archivo de conocimiento; responde con código Pyx listo para pegar».</li>
+      <li><strong>Proyecto de ChatGPT</strong>: añade <code>pyx-skill-completa.md</code> a los archivos del proyecto.</li>
+      <li><strong>Una conversación suelta</strong>: adjunta el archivo y pide «lee esto y ayúdame con Pyx».</li>
+    </ul>
+    <h3>Otros asistentes</h3>
+    <p>Gemini, Copilot, Mistral, un modelo local…: usa <code>pyx-skill-completa.md</code> como instrucciones del sistema o como documento de contexto.</p>
+
+    <h2 id="que-es">Qué es Pyx (lo primero que aprende la IA)</h2>
+    <p>Pyx es un editor de <strong>LaTeX con celdas de Python</strong> al estilo Jupyter, para Windows, macOS y Linux. El cálculo y el documento viven en el mismo archivo (<code>.pltx</code>, o un <code>.tex</code> con celdas): las celdas calculan, <code>\py{}</code> pone los resultados en el texto y al compilar sale un PDF con los números ya calculados. Cambias un dato y todo el informe se recalcula. Se usa sobre todo para memorias de cálculo de ingeniería, informes técnicos y trabajos académicos.</p>
+
+    <h2 id="sintaxis">La sintaxis</h2>
+<pre><code>%#python
+import math
+D = 0.50                      # diámetro (m)
+A = math.pi * (D / 2)**2      # área (m²)
+%#end
+
+El área es \py{round(A, 4)}~m$^2$.
+\pyif{A &gt; 0.15}{\textcolor{red}{Sobredimensionada.}}{Dentro de lo previsto.}
+
+\pynotebook{calculos/oleaje.ipynb}     % variables de un cuaderno de Jupyter
+\hoja[Mediciones]{datos/obra.xlsx}     % un libro de Excel, sin Python
+Total: \celda{E8} €.                   % con el formato de la celda</code></pre>
+    <ul>
+      <li><code>%#python … %#end</code>: una celda (comentarios de LaTeX: el archivo sigue siendo LaTeX válido).</li>
+      <li><code>\py{expr}</code>: el valor de una expresión en el texto; <code>\pyif{cond}{sí}{no}</code>: texto que depende del cálculo.</li>
+      <li><code>%%render</code>: el desarrollo del cálculo con handcalcs, compuesto en el PDF.</li>
+      <li><code>from pyx import figure, figtex, tabletex, tex</code>: figuras y tablas de Python al PDF.</li>
+      <li><code>\pynotebook</code> / <code>\pyfile</code>: cuadernos y archivos <code>.py</code> sin volver a ejecutarlos; <code>\hoja</code> / <code>\celda</code>: Excel y CSV.</li>
     </ul>
 
-    <h2 id="instalar">Cómo instalarla</h2>
+    <h2 id="limites">Límites que la IA tiene en cuenta</h2>
     <ul>
-      <li><strong>Claude (claude.ai o la app)</strong>: Configuración → Capacidades → Skills → «Subir skill» y elige <code>pyx-skill.zip</code>.</li>
-      <li><strong>Claude Code</strong>: descomprime la carpeta <code>pyx</code> en <code>~/.claude/skills/</code> (o en <code>.claude/skills/</code> de tu proyecto).</li>
-      <li><strong>Otros asistentes</strong>: añade el contenido de <code>SKILL.md</code> y de la carpeta <code>referencia</code> a las instrucciones o al conocimiento del asistente.</li>
+      <li>El kernel empieza vacío, como Jupyter: todo <code>import</code> va en las celdas.</li>
+      <li><code>\py{}</code> se evalúa con el estado <strong>final</strong> del kernel: una variable reasignada más adelante cambia también los <code>\py{}</code> anteriores (nombres únicos por apartado).</li>
+      <li>Lo que una celda imprime o dibuja no llega al PDF: solo <code>\py{}</code>, <code>\pyif</code>, handcalcs y las figuras guardadas con <code>figtex</code>/<code>figure</code>.</li>
+      <li>Cadenas LaTeX en Python siempre como <code>r"…"</code>; NaN, Inf y arrays sin convertir son error.</li>
+      <li>Rutas relativas a la carpeta del documento principal; en un <code>.tex</code> sin celdas, <code>\py{}</code> no se evalúa.</li>
+      <li>Un <code>.pltx</code> es un zip: la IA escribe <code>.tex</code> con celdas (que Pyx abre y compila igual) o el código para pegar.</li>
     </ul>
+
+    <h2 id="ejemplos">Qué le puedes pedir</h2>
+    <ul>
+      <li>«Hazme el cálculo de una viga biapoyada con carga uniforme, con el desarrollo en handcalcs y CUMPLE/NO CUMPLE.»</li>
+      <li>«Pon en una tabla las filas 2 a 10 de mi Excel de mediciones, con dos decimales y la última fila en negrita.»</li>
+      <li>«Lee las variables de mi cuaderno <code>oleaje.ipynb</code> y escribe el apartado de resultados.»</li>
+      <li>«Mi PDF no se actualiza / <code>\py</code> sale vacío / la compilación tarda mucho: ¿qué pasa?» (pega el registro y los «Tiempos de Pyx»).</li>
+      <li>«¿Cómo comparo esta versión con la que entregué?» · «¿Cómo mido un ángulo en el PDF?»</li>
+    </ul>
+    <p>La skill trae <a href="pyx/referencia/ejemplos.md">recetas probadas</a>: cálculos con unidades (pint), tablas de pandas, figuras de matplotlib, Excel/CSV, capítulos, condiciones.</p>
 
     <h2 id="contenido-skill">Qué contiene</h2>
     <ul>
-      <li><a href="pyx/SKILL.md"><code>SKILL.md</code></a> — reglas de oro, sintaxis esencial y cómo atender cada tipo de petición.</li>
-      <li><a href="pyx/referencia/sintaxis.md"><code>referencia/sintaxis.md</code></a> — celdas, <code>\py</code>, <code>\pyif</code>, handcalcs, módulo <code>pyx</code>.</li>
-      <li><a href="pyx/referencia/funciones.md"><code>referencia/funciones.md</code></a> — cuadernos, Excel, notas, comparar, motor, visor, configuración, estructura interna.</li>
-      <li><a href="pyx/referencia/app.md"><code>referencia/app.md</code></a> — archivos, proyectos, compilación, SyncTeX, atajos.</li>
-      <li><a href="pyx/referencia/kernel.md"><code>referencia/kernel.md</code></a> — el kernel de Python.</li>
-      <li><a href="pyx/referencia/problemas.md"><code>referencia/problemas.md</code></a> — diagnóstico de errores.</li>
-      <li><a href="pyx/referencia/ejemplos.md"><code>referencia/ejemplos.md</code></a> — recetas probadas.</li>
-      <li><a href="pyx/referencia/desarrollo.md"><code>referencia/desarrollo.md</code></a> — el código fuente de Pyx.</li>
+      <li><a href="pyx/SKILL.md"><code>SKILL.md</code></a> — reglas de oro, sintaxis esencial, cómo atender cada petición y lista de comprobación.</li>
+      <li><a href="pyx/referencia/sintaxis.md"><code>sintaxis.md</code></a> — celdas, <code>\py</code>, <code>\pyif</code>, handcalcs, módulo <code>pyx</code>, formato de los valores.</li>
+      <li><a href="pyx/referencia/funciones.md"><code>funciones.md</code></a> — cuadernos, Excel, notas <code>\todo</code>, «Por hacer», comparar versiones, motor, velocidad, visor y reglas, configuración.</li>
+      <li><a href="pyx/referencia/app.md"><code>app.md</code></a> — archivos, proyectos de varios archivos, compilación, SyncTeX, atajos.</li>
+      <li><a href="pyx/referencia/kernel.md"><code>kernel.md</code></a> — el kernel de Python.</li>
+      <li><a href="pyx/referencia/problemas.md"><code>problemas.md</code></a> — diagnóstico síntoma → causa → solución.</li>
+      <li><a href="pyx/referencia/ejemplos.md"><code>ejemplos.md</code></a> — recetas probadas.</li>
+      <li><a href="pyx/referencia/desarrollo.md"><code>desarrollo.md</code></a> — el código fuente de Pyx, para quien quiera modificarlo.</li>
     </ul>
   </main>
 </div>v>

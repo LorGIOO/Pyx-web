@@ -7,7 +7,7 @@ links re-pointed; the page body is each tool's business.
 import re
 
 # Spanish page folder -> English page folder (inside en/)
-PAGES = {"ejemplos": "examples", "novedades": "news", "privacidad": "privacy", "firma": "signing", "manual": "manual"}
+PAGES = {"ejemplos": "examples", "novedades": "news", "privacidad": "privacy", "firma": "signing", "manual": "manual", "skill": "ai-skill"}
 
 CHROME = [
     ('<html lang="es">', '<html lang="en">'),
