@@ -85,11 +85,13 @@
 
 ## `\celda` / Excel
 
-- **Sale `#¡VALOR!`, `#¡REF!`, `#N/A`** en el PDF: es el valor de la celda (o una fórmula que Pyx no sabe calcular, como BUSCARV). El aviso del registro dice cuál y por qué. Abre el libro en Excel y guárdalo (Ctrl+S): Pyx usa el resultado guardado. La compilación sigue igualmente.
-- **Desaparece la fila siguiente de una tabla** con columnas `S`/`P` de siunitx: un texto literal en esa columna debe ir entre llaves, `{muy bien}`. Los textos que trae `\celda` ya van entre llaves.
-- **Los decimales no son los de Excel**: por defecto el número sale tal cual; usa `\celda[.2f]{…}` o `\celda[excel]{…}`.
+- **Sale en naranja `#¡VALOR!`, `#¡REF!`, `#N/A` o ∅**: es el valor de la celda (o vacía, o una fórmula que Pyx no sabe calcular, como BUSCARV). El aviso del registro dice cuál y por qué. Abre el libro en Excel y guárdalo (Ctrl+S). La compilación sigue igualmente.
+- **Los decimales no son los que quiero**: se cambian en Excel (formato de celda / Aumentar-Disminuir decimales) y se guarda. Pyx ya no tiene `[.2f]`, `[coma]`… (retirados en 2.5: se ignoran con aviso).
+- **Sale punto y quiero coma (o al revés)**: depende del idioma del documento (`\usepackage[spanish]{babel}` → coma).
+- **Tabla desalineada o fila que desaparece**: usa columnas normales (`l`, `c`, `r`) en vez de `S`/`P{…}{…}`/`Q{…}{…}` de siunitx; con las de siunitx, un texto escrito a mano en esa columna debe ir entre llaves `{muy bien}`.
+- **Un rango fuera de una tabla da «Misplaced alignment tab»**: un rango escribe `&` entre celdas; úsalo dentro de un `tabular`, o pide celdas sueltas.
 - **`\cell{…}` no hace nada**: sin `\hoja`/`\sheet` en vigor ni `[libro=…]`, el alias inglés se deja intacto (por si es de otro paquete). Añade el libro.
-- **Otra hoja u otro libro para una sola celda**: `\celda[hoja=Datos]{E4}`, `\celda[libro=otro.xlsx]{B2}`, `\celda{Datos!E4}`.
+- **Una imagen sale como un recuadro con su ruta**: era la «vista previa rápida» de 2.4 (retirada en 2.5). Actualiza Pyx.
 
 ## La compilación tarda mucho
 

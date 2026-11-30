@@ -13,6 +13,69 @@
    ========================================================================== */
 window.PYX_NOVEDADES = [
   {
+    version: "2.5.0",
+    fecha: "2026-11-30",
+    titulo: "Excel tal como se ve, imágenes siempre presentes y la selección dentro del comando",
+    destacada: true,
+    grupos: [
+      {
+        nombre: "Excel",
+        cambios: [
+          "`\\celda` escribe **lo que ves en Excel**: decimales, miles, `%`, fechas y unidades del formato de cada celda. «Aumentar decimales» en Excel → un decimal más en el PDF. Sin columnas especiales: `l`, `c`, `r` de siempre.",
+          "La tipografía la decides tú: `$\\celda{E4}$` como fórmula, `\\celda{E4}` como texto. La coma decimal sigue el idioma del documento.",
+          "**Errores y celdas vacías en naranja** (`#¡REF!`, `#¡DIV/0!`, ∅): se ven en el PDF y nunca paran la compilación ni el índice.",
+          "Retirados los formatos propios de `\\celda` (`[.3f]`, `[coma]`…): el formato se decide en Excel.",
+        ],
+      },
+      {
+        nombre: "Editor",
+        cambios: [
+          "Como en TeXstudio: con texto seleccionado, elegir `\\textbf` en el autocompletado lo deja **dentro de las llaves**.",
+          "Sugerencias de ortografía con **la palabra correcta primero** (tildes, c/s/z, b/v, h, dos errores).",
+          "Sin subrayado azul sobre `\\cell`, `\\celda` ni otros comandos.",
+          "Explorador: **arrastrar para mover** funciona en Windows; «Nuevo archivo» y «Nueva carpeta» crean en la carpeta seleccionada.",
+        ],
+      },
+      {
+        nombre: "Compilar",
+        cambios: [
+          "**Las imágenes ya no desaparecen** al compilar en vivo: retirada la vista previa que las dibujaba como recuadros; y si el PDF fuera a salir sin una imagen, Pyx repite el paso.",
+          "Manual de usuario 2.5 con el capítulo de Excel reescrito.",
+        ],
+      },
+    ],
+    en: {
+      titulo: "Excel as it looks, images always there and the selection inside the command",
+      grupos: [
+        {
+          nombre: "Excel",
+          cambios: [
+            "`\\cell` writes **what you see in Excel**: the decimals, thousands, `%`, dates and units of each cell's format. «Increase Decimal» in Excel → one more decimal in the PDF. No special columns: the usual `l`, `c`, `r`.",
+            "You choose the typography: `$\\cell{E4}$` as a formula, `\\cell{E4}` as text. The decimal mark follows the document's language.",
+            "**Errors and empty cells in orange** (`#REF!`, `#DIV/0!`, ∅): seen in the PDF, and they never stop the compile or the TOC.",
+            "The own formats of `\\cell` (`[.3f]`, `[coma]`…) are gone: the format is decided in Excel.",
+          ],
+        },
+        {
+          nombre: "Editor",
+          cambios: [
+            "As in TeXstudio: with text selected, picking `\\textbf` from the completion list puts it **inside the braces**.",
+            "Spelling suggestions with **the right word first** (accents, sound slips, two typos).",
+            "No blue underline on `\\cell`, `\\celda` or other commands.",
+            "Explorer: **drag to move** works on Windows; «New file» and «New folder» create in the selected folder.",
+          ],
+        },
+        {
+          nombre: "Compiling",
+          cambios: [
+            "**Images no longer vanish** while compiling live: the preview that drew them as boxes is gone; and if the PDF were to miss an image, Pyx redoes the step.",
+            "User manual 2.5 with the Excel chapter rewritten.",
+          ],
+        },
+      ],
+    },
+  },
+  {
     version: "2.4.1",
     fecha: "2026-11-29",
     titulo: "Excel celda a celda, cierre automático y una página de verdad",

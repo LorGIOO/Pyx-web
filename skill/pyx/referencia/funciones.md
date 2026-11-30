@@ -1,4 +1,4 @@
-# Todo lo demás que hace Pyx (2.4.1)
+# Todo lo demás que hace Pyx (2.5)
 
 Referencia de las funciones que no son celdas ni `\py{}`: datos externos,
 notas, revisión, visor, configuración y estructura interna. Úsala para
@@ -25,23 +25,23 @@ La altura de ola de diseño es $H_s = \py{Hs}$~m.
 
 ```latex
 \hoja[Mediciones]{datos/obra.xlsx}
-El presupuesto total es de \celda{E8} euros.
-\begin{tabular}{llrrr}\toprule \celda{A1:E1} \\ \midrule \celda{A2:E7} \bottomrule\end{tabular}
+El presupuesto total es de \celda{E8} euros, $x = \celda{E9}$.
+\begin{tabular}{lrrr}\toprule \celda{A1:D1} \\ \midrule \celda{A2:D7} \bottomrule\end{tabular}
 ```
 
 - `\hoja[Hoja]{libro.xlsx}` (o `.xlsm`, `.csv`) vincula libro y hoja hasta el siguiente `\hoja`; puede ir en el preámbulo. Un capítulo sin `\hoja` propio usa el del documento principal.
-- **Alias en inglés** (idénticos): `\sheet` = `\hoja`, `\cell` = `\celda`, `\cellif` = `\celdaif`. Un `\cell`/`\cellif` sin ningún libro en vigor se deja intacto (puede ser de otro paquete); `\celda` sin libro avisa.
+- **Alias en inglés** (idénticos): `\sheet` = `\hoja`, `\cell` = `\celda`, `\cellif` = `\celdaif`. Un `\cell`/`\cellif` sin libro en vigor se deja intacto (puede ser de otro paquete).
 - `\celda{E4}`, rango `\celda{E4:E8}` (fila → `a & b`, columna → filas de tabla, bloque → cuerpo de tabla), transpuesto `\celda[T]{…}`, otra hoja `\celda{Resumen!B2}`, nombres definidos `\celda{Caudal}`.
-- **Libro u hoja por celda** (sin cambiar el `\hoja` en vigor): `\celda[hoja=Datos]{E4}`, `\celda[libro=otro.xlsx]{B2}` (también `book=`, `file=`, `archivo=`, `sheet=`), o atajo: una palabra suelta es la hoja (`\celda[sedimentos]{E4}`) y una palabra con extensión es el libro (`\celda[otro.xlsx]{B2}`).
-- **Condicional**: `\celdaif{A1}{>0.35}{texto sí}{texto no}` (el `{no}` es opcional). Pruebas: `>`, `<`, `>=`, `<=`, `=`, `<>` con número o texto (`="muy bien"`, sin distinguir mayúsculas), `vacía`/`empty`, `no vacía`. Las ramas pueden llevar más `\celda`. Admite `[hoja=…]`/`[libro=…]`.
-- **Formato por defecto = el número tal cual** (sin cambiar sus decimales según el tipo de celda), para que valga en `\num`, `\SI`, siunitx o pgfplots; horas y fechas sí salen como en Excel (`9:59`, `dd/mm/yyyy`). `\celda[excel]{…}` lo muestra tal cual en Excel (decimales del formato, miles, porcentajes, moneda, `#,##0.00 "kN"` → `12.50 kN`).
-- Formato propio (manda sobre el de Excel), estilo Python y en cualquier orden: `.3f`, `,.2f`, `.1%`, `.3e`, `+.0f`, `abs`, `coma` (coma decimal), plantilla `{:.2f}\,kN`, `cmd=\textbf`, `color=red`, `math`.
-- **Tipografía según el sitio**: dentro de `$…$` la notación científica sale como fórmula (`1.2\times10^{3}`); fuera, como texto (`1.2×10³` con `\textsuperscript`). Igual para `\py{}` con números y unidades pint.
-- El texto de una celda va entre llaves `{muy bien}`, así una columna `S`/`P` de siunitx no lo intenta leer como número (eso hacía desaparecer la fila siguiente).
-- Cualquier LaTeX alrededor funciona; alrededor de un rango se aplica a cada celda.
-- El valor se ve en gris junto al comando en el editor (en `\celdaif`, «valor prueba → sí/no»); Ctrl+clic abre Excel en esa celda. Sin subrayado azul.
-- Se lee lo que Excel **guardó** (Ctrl+S en Excel). Fórmulas sin resultado guardado (generadas por otro programa, arrastradas/compartidas) **se calculan**: aritmética, comparaciones y `&`, SI/IF anidados con texto, IFS, Y/O/NO, SI.ERROR/IFERROR, SUMA, PROMEDIO, MIN, MAX, CONTAR(A), CONTAR.SI, SUMAR.SI, PROMEDIO.SI, SUMAPRODUCTO, MEDIANA, PERCENTIL, CUARTIL, DESVEST, VAR, REDONDEAR(.MAS/.MENOS), TRUNCAR, MULTIPLO, ABS, RAIZ, POTENCIA, RESIDUO, EXP, LN, LOG, trigonométricas, LARGO, VALOR, CONCATENAR/TEXTJOIN, MAYUSC/MINUSC, ESPACIOS, IZQUIERDA/DERECHA/EXTRAE, TEXTO, ESBLANCO/ESNUMERO/ESTEXTO, ELEGIR, INDICE, COINCIDIR (en el archivo están en inglés: SUM, IF…). Celdas combinadas se leen en cualquiera de sus celdas. `.xls` antiguo no se lee.
-- **Errores visibles, sin romper nada**: una celda con error (`#¡REF!`, `#¡VALOR!`, `#N/A`, `#¡DIV/0!`) o una fórmula que Pyx no sabe calcular (BUSCARV/VLOOKUP…) escribe el código de error en el PDF y deja un aviso con el motivo; la compilación y el índice siguen.
+- **Libro u hoja por celda**: `\celda[hoja=Datos]{E4}`, `\celda[libro=otro.xlsx]{B2}` (también `sheet=`, `book=`), o una palabra suelta = hoja (`\celda[sedimentos]{E4}`), con extensión = libro.
+- **Opciones del corchete: solo `T`, la hoja y el libro.** Desde 2.5 **no hay formatos propios** (`[.3f]`, `[coma]`, `[abs]`, plantillas, `cmd=`, `color=`, `[excel]` se retiraron: se ignoran y se avisa en el registro). No los sugieras nunca.
+- **Sale lo que Excel MUESTRA**: decimales del formato de la celda (`0.000` → tres; «Aumentar decimales» en Excel + guardar → uno más en el PDF), miles, `%`, fechas, horas, texto del formato (`0.00 "kN"` → `12.50 kN`). Celda «General»: como Excel, ≤ 10 cifras significativas, sin ruido de coma flotante. Redondeo de Excel (1,005 → 1,01). **Para cambiar decimales: en Excel, no en Pyx.**
+- **Coma o punto decimal = idioma del documento**: babel (`[spanish]`, la última lengua de sus opciones o de las de la clase) o polyglossia (`\setdefaultlanguage`). Español, francés, alemán… → `0{,}5`; inglés o sin idioma → `0.5`. La coma va como `{,}`, válida en texto y en `$…$`.
+- **Tipografía la decide el LaTeX alrededor**: `\celda{E4}` = texto del documento; `$\celda{E4}$` = fórmula; `\textbf{\celda{E4}}` etc. Alrededor de un rango se aplica a cada celda (`\textbf{\celda{A2:G2}}`).
+- **Tablas con columnas normales** (`l`, `c`, `r`, `p{…}`): no hacen falta columnas siunitx `S`/`P{…}{…}`/`Q{…}{…}` para los números. Filas escritas a mano conviven con las de `\celda`. (El texto de una celda va entre llaves `{muy bien}`, inofensivo en cualquier columna.)
+- **Errores y vacías en naranja**: `#¡REF!`, `#¡DIV/0!`, `#N/A`, `#¡VALOR!` (nombres en el idioma del documento) y una celda vacía (∅) salen en naranja vía `\PyxMark{…}` (lo define Pyx; si no hay `xcolor`/`color`, sin color). **Nunca detienen la compilación ni el índice**; el registro dice cuál y por qué.
+- **Condicional**: `\celdaif{A1}{>0.35}{sí}{no}` (`{no}` opcional): `> < >= <= = <>` con número o texto (`="muy bien"`, sin mayúsculas), `vacía`/`empty`, `no vacía`. Las ramas pueden llevar `\celda`.
+- El valor se ve en gris junto al comando en el editor (errores en naranja; en `\celdaif`, «valor prueba → sí/no»); Ctrl+clic abre Excel en esa celda. Sin subrayado azul.
+- Se lee lo que Excel **guardó** (Ctrl+S). Fórmulas sin resultado guardado se **calculan** (aritmética, comparaciones, `&`, SI anidados con texto, IFS, Y/O/NO, SI.ERROR, SUMA, PROMEDIO, MIN, MAX, CONTAR(A), CONTAR.SI, SUMAR.SI, PROMEDIO.SI, SUMAPRODUCTO, MEDIANA, PERCENTIL, CUARTIL, DESVEST, VAR, REDONDEAR…, TRUNCAR, ABS, RAIZ, POTENCIA, RESIDUO, EXP, LN, LOG, trigonométricas, textos, INDICE, COINCIDIR…); si no sabe (BUSCARV), `#¡VALOR!` en naranja + aviso. Celdas combinadas se leen en cualquiera de sus celdas. `.xls` antiguo no se lee.
 - CSV: separador `;` y coma decimal del Excel español entendidos.
 
 ## Notas al margen (todonotes)
@@ -80,14 +80,14 @@ Prioridad: motor elegido para el documento (Configuración → Compilación) ›
 - Una pasada normalmente; otra solo si TeX la pide o cambia un índice. Pasadas intermedias sin PDF.
 - XeLaTeX: el PDF (xdvipdfmx) se genera **una sola vez** al final; «Tiempos de Pyx» muestra su tiempo aparte.
 - Preámbulo ya cargado: un motor queda en pausa con el preámbulo leído para la siguiente compilación.
-- Configuración → Compilación → «Vista previa rápida»: en vivo, imágenes y PDFs como recuadros (como «Fast [draft]» de Overleaf).
+- (La «vista previa rápida» con imágenes como recuadros se retiró en 2.5: las imágenes salen siempre reales. Si xdvipdfmx omitiera una imagen, Pyx repite la pasada con el controlador de XeLaTeX.)
 - Sobrecoste medido frente a xelatex solo (como TeXstudio): documento de 93 páginas con 720 `\py`, recompilar 1,13 s con Pyx frente a 0,98 s de xelatex sin Python. El análisis del texto es lineal: miles de `\py`/`\celda` en líneas o tablas largas cuestan milisegundos.
 - Diagnóstico: Registro → Salida → «===== Tiempos de Pyx =====» (celdas, pasadas, bibliografía, PDF, preparación). La barra de estado muestra, al pasar el ratón, el tiempo transcurrido.
 
 ## Visor de PDF
 
 - Modos: continuo, **una página a la vez**, **dos páginas** (botón de páginas de la barra o Configuración → Visor). En «una página» solo se ve una: la rueda la recorre si está ampliada y pasa de página al final; AvPág/RePág, ← →, Inicio y Fin pasan de página.
-- Las anotaciones se mantienen al hacer zoom mientras se dibuja; la figura de Python (`figure()`) se escribe de forma atómica y solo si cambia, así no desaparece del PDF durante la compilación.
+- Las anotaciones se mantienen al hacer zoom mientras se dibuja; la figura de Python (`figure()`) se escribe de forma atómica y solo si cambia. Una imagen dibujada como **recuadro con su ruta** era la antigua «vista previa rápida» (retirada en 2.5).
 - Ctrl+clic → código (SyncTeX); con el visor ampliado, el editor vuelve para mostrar el sitio.
 - Botón derecho o rueda pulsada arrastran; con el derecho pulsado, la rueda hace zoom. Doble clic = lupa; la rueda cambia su aumento. Modo noche (también en la lupa).
 - Anotar: resaltar/subrayar/tachar texto, lápiz, rotulador, líneas, flechas, formas, cuadros de texto, comentarios, borrador, láser; guardar PDF con anotaciones; copiar lista de correcciones.
@@ -96,12 +96,13 @@ Prioridad: motor elegido para el documento (Configuración → Compilación) ›
 ## Editor
 
 - **Cierre automático siempre**: `(`→`()`, `[`→`[]`, `{`→`{}`, `\[`→`\[ \]`, `\(`→`\( \)`. Escribir el cierre delante del que puso Pyx lo salta; Retroceso entre un par vacío borra ambos.
-- **Envolver la selección**: con texto seleccionado, `(`, `[`, `{` o `$` lo rodean. Y al escribir un comando sobre la selección (`\textbf{`, `\emph{`, `\textcolor{red}{`…) el texto parece borrarse; al cerrar con `}` vuelve **dentro** del comando.
+- **Envolver la selección**: con texto seleccionado, `(`, `[`, `{` o `$` lo rodean. Al escribir un comando sobre la selección el texto queda **dentro de sus llaves** (como TeXstudio): eligiéndolo en el autocompletado (`\textb` → `\textbf{texto}`; en `\textcolor{color}{texto}` va al argumento «texto», si no al primero) o escribiendo la llave `{` … `}`.
+- **Ortografía**: sugerencias ordenadas con la palabra correcta primero (tildes, c/s/z, b/v, ll/y, g/j, h, dos errores). La revisión gramatical (azul) ignora todo lo que toca un comando o una fórmula.
 - **Botones de tabla** (añadir/quitar filas y columnas) en cualquier entorno con columnas: `tabular`, `tabularx`, `longtable`, `array`, entornos propios (`tablagris`…), columnas `P{1}{3}`, `@{}`, `>{…}`; respeta `\\[2pt]` y las celdas con `\celda`.
 - Comandos de símbolo dibujados: `\textordfeminine` → ª, `\S` → §, `\textdegree` → °… (vuelven al tocarlos; Configuración → Editor).
 - «Mis símbolos» (panel Σ): comandos propios y **símbolos desde un SVG** (se convierten en un comando dibujado con TikZ, del tamaño y color del texto; Pyx lo define al compilar).
 - Ortografía: «Añadir al diccionario» guarda en `diccionario.txt`.
-- Explorador (Abrir carpeta): arrastrar archivos a una carpeta los mueve; F2 renombra; Supr a la papelera; Mayús+Alt+C copia la ruta, Ctrl+Mayús+Alt+C la relativa.
+- Explorador (Abrir carpeta): arrastrar archivos a una carpeta los mueve (con el puntero: funciona en Windows; soltar en el hueco vacío = raíz); «Nuevo archivo/carpeta» de la cabecera crean en la carpeta seleccionada; F2 renombra; Supr a la papelera; Mayús+Alt+C copia la ruta, Ctrl+Mayús+Alt+C la relativa.
 - Pegar con clic derecho no pide permiso (Pyx lee el portapapeles).
 - Las pestañas abiertas vuelven al reabrir Pyx (Configuración → General → Restaurar la sesión).
 
