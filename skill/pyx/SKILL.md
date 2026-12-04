@@ -1,6 +1,6 @@
 ---
 name: pyx
-description: Experto en Pyx, el editor LaTeX con celdas Python tipo Jupyter (documentos .pltx, celdas %#python … %#end, puente \py{} y \pyif{}, handcalcs con %%render, cuadernos con \pynotebook, Excel con \hoja y \celda, sus alias \sheet/\cell y \celdaif). Úsala para escribir código Pyx que funcione a la primera (memorias de cálculo, tablas y figuras generadas con Python, texto que reacciona al cálculo), para explicar cómo funciona la app y sus singularidades, para diagnosticar y resolver cualquier problema (PDF que no se actualiza, \py vacío, handcalcs, kernel, compilación lenta o colgada, SyncTeX, \includepdf) y para trabajar en el código fuente de Pyx. Actívala siempre que se mencione Pyx, un archivo .pltx, %#python, \py{…}, \pyif o handcalcs dentro de un documento LaTeX.
+description: Experto en Pyx, el editor LaTeX con celdas Python tipo Jupyter (documentos .pltx, celdas %#python … %#end, puente \py{} y \pyif{}, handcalcs con %%render, cuadernos con \pynotebook, Excel con \hoja y \celda, sus alias \sheet/\cell y \celdaif, gráficos y ábacos .tikz consultables con grafico(), servidor MCP para asistentes de IA). Úsala para escribir código Pyx que funcione a la primera (memorias de cálculo, tablas y figuras generadas con Python, texto que reacciona al cálculo), para explicar cómo funciona la app y sus singularidades, para diagnosticar y resolver cualquier problema (PDF que no se actualiza, \py vacío, handcalcs, kernel, compilación lenta o colgada, SyncTeX, \includepdf) y para trabajar en el código fuente de Pyx. Actívala siempre que se mencione Pyx, un archivo .pltx, %#python, \py{…}, \pyif, \celda, un gráfico .tikz de Pyx o handcalcs dentro de un documento LaTeX.
 ---
 
 # Pyx
@@ -77,6 +77,9 @@ de la celda en el editor. Para llevar algo al PDF:
 - un número o texto → `\py{…}`;
 - una tabla o bloque LaTeX → construye la cadena en la celda y ponla con `\py{tabla}`
   (las cadenas multilínea se insertan crudas) o usa `tabletex(df, …)`;
+- un gráfico editable (función, datos, ábaco) → mejor un **gráfico de Pyx**: un archivo `.tikz`
+  (pgfplots) que se pone con `\input{graficos/x.tikz}` dentro de un `figure` y se consulta desde
+  Python con `from pyx import grafico` (ver `referencia/funciones.md`, «Gráficos»);
 - una figura → **en la celda que dibuja**: `fig_x = figtex("nombre", caption=…, label=…)` y en
   el texto `\py{fig_x}`; o `p = figure("nombre")` en la celda + `\includegraphics[…]{\py{p}}`
   (se guarda en `xref/` junto a la raíz). **Nunca** `\py{figtex(…)}` directamente en el texto:
@@ -136,5 +139,6 @@ de suponer: no inventes macros que la plantilla no define.
   handcalcs, pint, Excel/CSV, capítulos).
 - `referencia/desarrollo.md` — arquitectura del código de Pyx y cómo modificarlo con seguridad.
 - `referencia/funciones.md` — cuadernos y `.py` (`\pynotebook`, `\pyfile`), Excel/CSV (`\hoja`, `\celda`
-  con el formato de Excel), notas `\todo`, panel «Por hacer», comparar versiones, motor, velocidad,
+  con el formato de Excel, celdas vacías o con error, referencias que siguen a su celda), gráficos `.tikz`
+  y `grafico()`, servidor MCP para conectar una IA, carteles al pasar el ratón, notas `\todo`, panel «Por hacer», comparar versiones, motor, velocidad,
   visor (modos, reglas), editor, archivos de configuración, actualizaciones y estructura interna.

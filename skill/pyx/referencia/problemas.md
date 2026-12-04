@@ -85,7 +85,8 @@
 
 ## `\celda` / Excel
 
-- **Sale en naranja `#¡VALOR!`, `#¡REF!`, `#N/A` o ∅**: es el valor de la celda (o vacía, o una fórmula que Pyx no sabe calcular, como BUSCARV). El aviso del registro dice cuál y por qué. Abre el libro en Excel y guárdalo (Ctrl+S). La compilación sigue igualmente.
+- **Una `\celda` no escribe nada en el PDF** (desde 2.6): la celda está vacía o tiene un error de Excel (`#¡VALOR!`, `#¡REF!`, `#N/A`, `#¡DIV/0!`, o una fórmula sin resultado guardado que Pyx no sabe calcular, como BUSCARV). No sale ningún símbolo; el aviso está en el editor (texto naranja junto al comando: «E44 está vacía — no sale en el PDF»), en el cartel del ratón y en Problemas. Abre el libro en Excel, corrige y guarda (Ctrl+S). La compilación sigue igualmente. (Hasta 2.5 salía ∅ o el error en naranja en el PDF.)
+- **Pyx ha cambiado `\celda{E44}` por `\celda{E45}`**: es el anclado de 2.6. Se insertó una fila en Excel y Pyx corrige la referencia para que siga al mismo dato (como las fórmulas de Excel). Si no se quiere, Ctrl+Z en el editor tras compilar. Si se cambian muchos valores y a la vez se mueven filas, solo corrige lo seguro y el registro lo dice.
 - **Los decimales no son los que quiero**: se cambian en Excel (formato de celda / Aumentar-Disminuir decimales) y se guarda. Pyx ya no tiene `[.2f]`, `[coma]`… (retirados en 2.5: se ignoran con aviso).
 - **Sale punto y quiero coma (o al revés)**: depende del idioma del documento (`\usepackage[spanish]{babel}` → coma).
 - **Tabla desalineada o fila que desaparece**: usa columnas normales (`l`, `c`, `r`) en vez de `S`/`P{…}{…}`/`Q{…}{…}` de siunitx; con las de siunitx, un texto escrito a mano en esa columna debe ir entre llaves `{muy bien}`.

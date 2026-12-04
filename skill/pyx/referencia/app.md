@@ -131,7 +131,18 @@ Configuración (`pyGhost`).
 | Ctrl+Alt+C | Nueva celda Python |
 | Ctrl+Alt+Enter | Ejecutar todas las celdas |
 | Ctrl+Alt+R | Reiniciar el kernel |
-| Ctrl+Mayús+B | Compilar y ver (desde cero) |
+| Ctrl+Mayús+P | **Paleta de comandos**: todas las acciones, con su atajo (2.6) |
+| Ctrl+Mayús+B | Compilar y ver |
+| Ctrl+Alt+Mayús+B | Recompilar desde cero (kernel nuevo, sin auxiliares) |
+| Ctrl+Alt+G | Nuevo gráfico `.tikz` |
+| Ctrl+Alt+M | Conectar una IA (servidor MCP) |
+| Alt+Mayús+F | Alinear la tabla del código (fuera de una tabla: todas) |
+| Ctrl+Alt+B | Mostrar/ocultar la barra lateral |
+| Ctrl+Alt+L | Mostrar/ocultar el registro |
+| Ctrl+Alt+I | Interrumpir la ejecución |
+| Ctrl+Mayús+E / O / U / Y | Paneles Explorador / Estructura / Índice / Símbolos |
+| Ctrl+F1 | Mostrar/ocultar la cinta |
+| Ctrl+Alt+Mayús+T / G / A | Insertar tabla / imagen / archivo |
 | Ctrl+Alt+F | Búsqueda directa (código → PDF) |
 | Ctrl+Alt+P | Mostrar/ocultar visor PDF |
 | Ctrl+Alt+T | Terminal integrada (para `pip install …`) |
@@ -139,6 +150,11 @@ Configuración (`pyGhost`).
 | Ctrl+Alt+Z | Modo zen |
 | Ctrl+S / Ctrl+N / Ctrl+O / Ctrl+W | Guardar / Nuevo / Abrir / Cerrar pestaña |
 | Ctrl+F | Buscar (editor o PDF según el foco) |
+| Ctrl+R / Ctrl+Mayús+F | Reemplazar / Buscar en todo el proyecto |
+| Ctrl+Alt+S / Ctrl+Alt+O | Guardar todo / Abrir carpeta de proyecto |
+| Ctrl+, | Configuración |
+
+Cada acción de la app tiene atajo editable en Configuración → Atajos (2.6); la paleta los muestra todos.
 
 ## Requisitos
 

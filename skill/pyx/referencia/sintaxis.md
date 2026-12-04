@@ -138,6 +138,7 @@ W = b * h**2 / 6
 ```python
 from pyx import figure, figtex, tabletex, tex, texesc
 from pyx import display, HTML, Markdown, Image, Audio, Video
+from pyx import grafico          # 2.6: leer un gráfico/ábaco .tikz de Pyx
 ```
 
 | Función | Uso |
@@ -148,6 +149,7 @@ from pyx import display, HTML, Markdown, Image, Audio, Video
 | `tex(obj, prec=None, env="bmatrix", index=False)` | LaTeX de un objeto: sympy → `sympy.latex` (modo matemático); pint → `{:~L}` (modo matemático); array numpy → `\begin{bmatrix}…` (modo matemático, amsmath); DataFrame/Series → `tabular`; float + `prec` → redondeado. |
 | `texesc(s)` | Escapa `\ & % $ # _ { } ~ ^` para insertar texto arbitrario. |
 | `display(…)`, `HTML`, `Markdown`, `Image`, `Audio`, `Video` | Salidas ricas **en el editor** (no en el PDF). |
+| `grafico(ruta)` | Abre un gráfico `.tikz` de Pyx (ruta relativa a la carpeta del documento) y devuelve un objeto con `g.curvas`, `g.y(x)` → `{curva: y}`, `g.y(x, "curva")`, `g.y(x, p=125)` (ábaco: interpola la familia en un parámetro no dibujado), `g.valor(x, p=…)` → `(y, incertidumbre)`, `g.x(y, "curva")` → lista de x, `g(x, 125)` = `g.y(x, p=125)`. Mismos números que la app; Python puro (sin numpy); no extrapola: un parámetro fuera de las curvas dibujadas lanza `ValueError` (salvo `extrapolar=True`) y un `x` fuera del tramo de una curva da `nan` (contrólalo con `math.isnan` o `\pyif`). |
 
 **`prec` no significa lo mismo en todos los casos**: con un `float` son **decimales**
 (`%.{prec}f`); con arrays de numpy y DataFrames son **cifras significativas** (`%.{prec}g`:

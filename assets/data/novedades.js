@@ -13,6 +13,95 @@
    ========================================================================== */
 window.PYX_NOVEDADES = [
   {
+    version: "2.6.0",
+    fecha: "2026-12-04",
+    titulo: "Gráficos y ábacos, tu IA dentro de Pyx y un editor que no se interpone",
+    destacada: true,
+    grupos: [
+      {
+        nombre: "Gráficos",
+        cambios: [
+          "**Un gráfico es un archivo `.tikz`** con pgfplots normal: se pone con `\\input{graficos/abaco.tikz}` y funciona igual en TeXstudio u Overleaf. Pyx añade `pgfplots` y los estilos de la casa al compilar.",
+          "**Se crea como en GeoGebra**: `f(x) = 2x^2 - 3`, deslizadores, puntos, paramétricas, polares, datos, `Excel(…)`, `py(…)`, ajustes con su R², derivadas, tangentes e integrales. Ejes lineales o logarítmicos.",
+          "**Calca gráficos antiguos** escaneados: calibra con dos puntos por eje (o cuatro esquinas), haz clic en una curva y Pyx la sigue por su color. Cada curva guarda su incertidumbre.",
+          "**Consulta ábacos**: la y de cada curva en un x, todos los x de una y, y el valor para un parámetro que no está dibujado, interpolando entre curvas y sin extrapolar.",
+          "**Desde Python**: `from pyx import grafico` → `g.y(B, p=H)` con los mismos números que la aplicación.",
+        ],
+      },
+      {
+        nombre: "Con tu IA",
+        cambios: [
+          "**Servidor MCP integrado** (Inicio → Conectar IA, `Ctrl+Alt+M`): Claude, ChatGPT/Codex, Cursor o VS Code leen y editan tus documentos, compilan, ejecutan Python, ven el PDF y crean o calcan gráficos. Claude Desktop se configura con un botón.",
+          "Solo escucha en tu ordenador y pide una clave. Lo que hace la IA se ve al momento y se deshace con `Ctrl+Z`.",
+        ],
+      },
+      {
+        nombre: "Excel y actualizaciones",
+        cambios: [
+          "**Una celda vacía o con error no escribe nada en el PDF**: el aviso queda en el editor, en naranja junto al comando, y en Problemas.",
+          "**Las celdas siguen a su sitio**: si insertas filas o columnas en Excel, `\\celda{E44}` pasa sola a `\\celda{E45}` al compilar, también en los capítulos cerrados.",
+          "**Actualización automática** con una casilla: la versión nueva se instala sola cuando todo está guardado y no estás escribiendo.",
+          "Manual de usuario 2.6 con dos capítulos nuevos: Gráficos y Conectar una IA.",
+        ],
+      },
+      {
+        nombre: "Editor",
+        cambios: [
+          "**Los carteles al pasar el ratón ya no estorban**: no salen mientras escribes, una tecla los cierra y se abren al lado contrario de la línea en la que escribes. Errores y fórmulas en un solo cartel. Se pueden poner «solo con Ctrl» o quitar (Configuración → Editor).",
+          "Sobre `\\celda{}` y `\\py{}`, el cartel muestra **lo que se imprimirá**.",
+          "**Listas de opciones** en los argumentos: entornos, rutas de `\\input` e imágenes, hojas del libro, etiquetas de `\\ref`, paquetes y colores.",
+          "**Selección en columna** con el botón central del ratón y **alinear tablas** con `Alt+Mayús+F`.",
+          "**Subrayados coherentes**: nada de marcas en llaves, rutas, siglas o código; el clic derecho ofrece la corrección y «No volver a marcar esto».",
+          "**Atajos para todo** y **paleta de comandos** (`Ctrl+Mayús+P`).",
+        ],
+      },
+      
+    ],
+    en: {
+      titulo: "Graphs and abacuses, your AI inside Pyx and an editor that stays out of the way",
+      grupos: [
+        {
+          nombre: "Graphs",
+          cambios: [
+            "**A graph is a `.tikz` file** with plain pgfplots: placed with `\\input{graphs/abacus.tikz}`, it works just the same in TeXstudio or Overleaf. Pyx adds `pgfplots` and the house styles when compiling.",
+            "**Built like in GeoGebra**: `f(x) = 2x^2 - 3`, sliders, points, parametric and polar curves, data, `Excel(…)`, `py(…)`, fits with their R², derivatives, tangents and integrals. Linear or logarithmic axes.",
+            "**Trace old scanned graphs**: calibrate with two points per axis (or four corners), click a curve and Pyx follows it by its colour. Every curve keeps its uncertainty.",
+            "**Query abacuses**: the y of every curve at an x, every x of a y, and the value for a parameter that is not drawn, interpolating between curves and never extrapolating.",
+            "**From Python**: `from pyx import grafico` → `g.y(B, p=H)` with the same numbers as the app.",
+          ],
+        },
+        {
+          nombre: "With your AI",
+          cambios: [
+            "**Built-in MCP server** (Home → Connect AI, `Ctrl+Alt+M`): Claude, ChatGPT/Codex, Cursor or VS Code read and edit your documents, compile, run Python, see the PDF and create or trace graphs. Claude Desktop is set up with one button.",
+            "It only listens on your own computer and asks for a key. What the AI does shows at once and is undone with `Ctrl+Z`.",
+          ],
+        },
+        {
+          nombre: "Excel and updates",
+          cambios: [
+            "**An empty cell or one with an error writes nothing in the PDF**: the warning stays in the editor, in orange beside the command, and in Problems.",
+            "**Cells follow their data**: insert rows or columns in Excel and `\\cell{E44}` becomes `\\cell{E45}` on its own when compiling, closed chapters included.",
+            "**Automatic updates** with one checkbox: the new version installs itself when everything is saved and you're not typing.",
+            "User manual 2.6 with two new chapters: Graphs and Connecting an AI.",
+          ],
+        },
+        {
+          nombre: "Editor",
+          cambios: [
+            "**Hover boxes no longer get in the way**: they don't show while you type, any key closes them and they open on the side away from the line you're writing. Errors and formulas share one box. They can be set to «only with Ctrl» or turned off (Settings → Editor).",
+            "Over `\\cell{}` and `\\py{}`, the box shows **what will be printed**.",
+            "**Option lists** in arguments: environments, `\\input` and image paths, the workbook's sheets, `\\ref` labels, packages and colours.",
+            "**Column selection** with the middle mouse button and **table alignment** with `Alt+Shift+F`.",
+            "**Consistent underlines**: no marks on braces, paths, acronyms or code; right-click offers the fix and «Do not flag this again».",
+            "**Shortcuts for everything** and a **command palette** (`Ctrl+Shift+P`).",
+          ],
+        },
+        
+      ],
+    },
+  },
+  {
     version: "2.5.0",
     fecha: "2026-11-30",
     titulo: "Excel tal como se ve, imágenes siempre presentes y la selección dentro del comando",

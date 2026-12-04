@@ -19,8 +19,8 @@
   <script>try{var t=localStorage.getItem('pyx-tema');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
   <link rel="preload" href="assets/fonts/cmu-serif-500-roman.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/jetbrains-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/base.css?v=20261130a">
-  <link rel="stylesheet" href="assets/css/home.css?v=20261130a">
+  <link rel="stylesheet" href="assets/css/base.css?v=20261204a">
+  <link rel="stylesheet" href="assets/css/home.css?v=20261204a">
   <link rel="alternate" hreflang="es" href="https://lorgioo.github.io/Pyx-web/">
   <link rel="alternate" hreflang="en" href="https://lorgioo.github.io/Pyx-web/en/">
 </head>
@@ -71,7 +71,7 @@
   <div class="hero-stage">
     <div class="hero-copy">
       <div class="hero-step is-on" data-step="0">
-        <p class="eyebrow"><span>v2.5.0</span><span class="n">Windows · macOS · Linux · Libre (MIT)</span></p>
+        <p class="eyebrow"><span>v2.6.0</span><span class="n">Windows · macOS · Linux · Libre (MIT)</span></p>
         <h1 class="hero-title">
           <span class="glyphs" aria-hidden="true"><i class="g-cursor"></i><svg class="g-int" viewBox="10 -4 62 106"><path d="M67.2 16.93C67.2-1.91 41.1-1.91 41.1 23.21V73.46C41.1 98.59 15 98.59 15 79.74"/></svg><i class="g-run"></i></span>
           <span class="word">Pyx</span>
@@ -212,7 +212,7 @@
       </div>
       <div class="gest-visual" aria-hidden="true">
         <div class="win">
-          <div class="win-bar"><span></span><span></span><span></span><b>informe.pltx — Pyx 2.5.0</b></div>
+          <div class="win-bar"><span></span><span></span><span></span><b>informe.pltx — Pyx 2.6.0</b></div>
           <div class="win-body">
             <div class="win-editor">
               <div class="wl"><em>14</em><span class="tk-cmd">\section</span>{Datos de partida}</div>
@@ -592,14 +592,15 @@
     </header>
   </div>
   <div class="gallery" tabindex="0" aria-label="Capturas de Pyx, desliza en horizontal">
-    <figure><button class="shot-zoom" type="button"><img src="assets/img/interfaz-anotada.webp" alt="La ventana de Pyx con sus ocho zonas numeradas" loading="lazy" decoding="async" width="1280" height="820"></button><figcaption class="caption"><b>Figura 10.1</b> La ventana: cinta, pestañas, panel lateral, editor, celda, visor y barra de estado.</figcaption></figure>
-    <figure><button class="shot-zoom" type="button"><img src="assets/img/tema-oscuro.webp" alt="Pyx con el tema oscuro" loading="lazy" decoding="async" width="1280" height="820"></button><figcaption class="caption"><b>Figura 10.2</b> El tema oscuro. También hay uno claro y uno azul.</figcaption></figure>
-    <figure><button class="shot-zoom" type="button"><img src="assets/img/m-tabla.webp" alt="El asistente de tabla con filas pegadas desde Excel" loading="lazy" decoding="async" width="1264" height="765"></button><figcaption class="caption"><b>Figura 10.3</b> El asistente de tabla, con filas pegadas desde Excel y el código que va a insertar.</figcaption></figure>
-    <figure><button class="shot-zoom" type="button"><img src="assets/img/desactualizadas.webp" alt="Celdas marcadas como desactualizadas tras cambiar un dato" loading="lazy" decoding="async" width="617" height="528"></button><figcaption class="caption"><b>Figura 10.4</b> Cambias la luz en la primera celda: las que dependen de ella se marcan como desactualizadas.</figcaption></figure>
-    <figure><button class="shot-zoom" type="button"><img src="assets/img/m-figura.webp" alt="El asistente de figura" loading="lazy" decoding="async" width="1264" height="765"></button><figcaption class="caption"><b>Figura 10.5</b> El asistente de figura: la ruta queda relativa al documento principal.</figcaption></figure>
-    <figure><button class="shot-zoom" type="button"><img src="assets/img/registro.webp" alt="El registro de compilación" loading="lazy" decoding="async" width="1280" height="820"></button><figcaption class="caption"><b>Figura 10.6</b> El registro dice de dónde salió cada valor y cuánto tardó cada parte.</figcaption></figure>
-    <figure><button class="shot-zoom" type="button"><img src="assets/img/m-config.webp" alt="La ventana de configuración" loading="lazy" decoding="async" width="1264" height="765"></button><figcaption class="caption"><b>Figura 10.7</b> Configuración, con búsqueda y el botón de actualizar.</figcaption></figure>
-    <figure><button class="shot-zoom" type="button"><img src="assets/img/visor-marcadores.webp" alt="Los marcadores del PDF en el visor" loading="lazy" decoding="async" width="619" height="613"></button><figcaption class="caption"><b>Figura 10.8</b> Los marcadores del PDF, con el apartado que lees resaltado.</figcaption></figure>
+    <figure><button class="shot-zoom" type="button"><img src="assets/img/grafico.webp" alt="Un ábaco en el espacio de trabajo de gráficos de Pyx, con la lectura para H = 125" loading="lazy" decoding="async" width="1280" height="729"></button><figcaption class="caption"><b>Figura 10.1</b> Nuevo en 2.6: un ábaco como archivo <code>.tikz</code>. Código a la izquierda, espacio de trabajo a la derecha y la lectura para <i>H</i>&nbsp;=&nbsp;125, que no está dibujada.</figcaption></figure>
+    <figure><button class="shot-zoom" type="button"><img src="assets/img/interfaz-anotada.webp" alt="La ventana de Pyx con sus ocho zonas numeradas" loading="lazy" decoding="async" width="1280" height="820"></button><figcaption class="caption"><b>Figura 10.2</b> La ventana: cinta, pestañas, panel lateral, editor, celda, visor y barra de estado.</figcaption></figure>
+    <figure><button class="shot-zoom" type="button"><img src="assets/img/tema-oscuro.webp" alt="Pyx con el tema oscuro" loading="lazy" decoding="async" width="1280" height="820"></button><figcaption class="caption"><b>Figura 10.3</b> El tema oscuro. También hay uno claro y uno azul.</figcaption></figure>
+    <figure><button class="shot-zoom" type="button"><img src="assets/img/m-tabla.webp" alt="El asistente de tabla con filas pegadas desde Excel" loading="lazy" decoding="async" width="1264" height="765"></button><figcaption class="caption"><b>Figura 10.4</b> El asistente de tabla, con filas pegadas desde Excel y el código que va a insertar.</figcaption></figure>
+    <figure><button class="shot-zoom" type="button"><img src="assets/img/desactualizadas.webp" alt="Celdas marcadas como desactualizadas tras cambiar un dato" loading="lazy" decoding="async" width="617" height="528"></button><figcaption class="caption"><b>Figura 10.5</b> Cambias la luz en la primera celda: las que dependen de ella se marcan como desactualizadas.</figcaption></figure>
+    <figure><button class="shot-zoom" type="button"><img src="assets/img/m-figura.webp" alt="El asistente de figura" loading="lazy" decoding="async" width="1264" height="765"></button><figcaption class="caption"><b>Figura 10.6</b> El asistente de figura: la ruta queda relativa al documento principal.</figcaption></figure>
+    <figure><button class="shot-zoom" type="button"><img src="assets/img/registro.webp" alt="El registro de compilación" loading="lazy" decoding="async" width="1280" height="820"></button><figcaption class="caption"><b>Figura 10.7</b> El registro dice de dónde salió cada valor y cuánto tardó cada parte.</figcaption></figure>
+    <figure><button class="shot-zoom" type="button"><img src="assets/img/m-config.webp" alt="La ventana de configuración" loading="lazy" decoding="async" width="1264" height="765"></button><figcaption class="caption"><b>Figura 10.8</b> Configuración, con búsqueda y el botón de actualizar.</figcaption></figure>
+    <figure><button class="shot-zoom" type="button"><img src="assets/img/visor-marcadores.webp" alt="Los marcadores del PDF en el visor" loading="lazy" decoding="async" width="619" height="613"></button><figcaption class="caption"><b>Figura 10.9</b> Los marcadores del PDF, con el apartado que lees resaltado.</figcaption></figure>
   </div>
 </section>
 
@@ -670,8 +671,8 @@
   <div class="endmark"><span>© <span data-year>2026</span> Pyx · Software libre</span><span>∎</span></div>
 </footer>
 
-<script src="assets/data/novedades.js?v=20261130a"></script>
-<script src="assets/js/common.js?v=20261130a"></script>
-<script src="assets/js/home.js?v=20261130a"></script>
+<script src="assets/data/novedades.js?v=20261204a"></script>
+<script src="assets/js/common.js?v=20261204a"></script>
+<script src="assets/js/home.js?v=20261204a"></script>
 </body>
 </html>

@@ -36,6 +36,66 @@
   "accion": "Cerrar la pestaña"
  },
  {
+  "grupo": "Archivo",
+  "teclas": [
+   "Ctrl",
+   "Mayús",
+   "S"
+  ],
+  "texto": "Ctrl+Mayús+S",
+  "accion": "Guardar como"
+ },
+ {
+  "grupo": "Archivo",
+  "teclas": [
+   "Ctrl",
+   "Alt",
+   "S"
+  ],
+  "texto": "Ctrl+Alt+S",
+  "accion": "Guardar todo"
+ },
+ {
+  "grupo": "Archivo",
+  "teclas": [
+   "Ctrl",
+   "Alt",
+   "O"
+  ],
+  "texto": "Ctrl+Alt+O",
+  "accion": "Abrir una carpeta de proyecto"
+ },
+ {
+  "grupo": "Archivo",
+  "teclas": [
+   "Ctrl",
+   "Alt",
+   "G"
+  ],
+  "texto": "Ctrl+Alt+G",
+  "accion": "Nuevo gráfico"
+ },
+ {
+  "grupo": "Archivo",
+  "teclas": [
+   "Ctrl",
+   ","
+  ],
+  "texto": "Ctrl+,",
+  "accion": "Configuración"
+ },
+ {
+  "grupo": "Archivo",
+  "teclas": [
+   "Ctrl",
+   "AvPág",
+   "Ctrl",
+   "RePág"
+  ],
+  "texto": "Ctrl+AvPág / Ctrl+RePág",
+  "accion": "Pestaña siguiente / anterior"
+ },
+ {
   "grupo": "Edición",
   "teclas": [
    "Ctrl",
@@ -73,6 +133,56 @@
   ],
   "texto": "Ctrl+Mayús+F",
   "accion": "Buscar en todo el proyecto"
+ },
+ {
+  "grupo": "Edición",
+  "teclas": [
+   "Ctrl",
+   "Mayús",
+   "P"
+  ],
+  "texto": "Ctrl+Mayús+P",
+  "accion": "Paleta de comandos (todas las acciones)"
+ },
+ {
+  "grupo": "Edición",
+  "teclas": [
+   "Alt",
+   "Mayús",
+   "F"
+  ],
+  "texto": "Alt+Mayús+F",
+  "accion": "Alinear la tabla en el código (fuera de una, todas)"
+ },
+ {
+  "grupo": "Edición",
+  "teclas": [],
+  "texto": "Botón central + arrastrar",
+  "accion": "Selección en columna (también Alt+Mayús+arrastrar)"
+ },
+ {
+  "grupo": "Edición",
+  "teclas": [
+   "Ctrl",
+   "Alt",
+   "↑",
+   "↓"
+  ],
+  "texto": "Ctrl+Alt+↑ / ↓",
+  "accion": "Añadir un cursor arriba / abajo"
+ },
+ {
+  "grupo": "Edición",
+  "teclas": [
+   "Ctrl",
+   "Alt",
+   "Mayús",
+   "T",
+   "G",
+   "A"
+  ],
+  "texto": "Ctrl+Alt+Mayús+T / G / A",
+  "accion": "Insertar tabla / imagen / archivo"
  },
  {
   "grupo": "Edición",
@@ -233,6 +343,16 @@
  {
   "grupo": "Python",
   "teclas": [
+   "Ctrl",
+   "Alt",
+   "I"
+  ],
+  "texto": "Ctrl+Alt+I",
+  "accion": "Interrumpir la ejecución"
+ },
+ {
+  "grupo": "Python",
+  "teclas": [
    "Esc"
   ],
   "texto": "Esc",
@@ -331,6 +451,64 @@
   "grupo": "Vista",
   "teclas": [
    "Ctrl",
+   "Alt",
+   "B"
+  ],
+  "texto": "Ctrl+Alt+B",
+  "accion": "Mostrar u ocultar la barra lateral"
+ },
+ {
+  "grupo": "Vista",
+  "teclas": [
+   "Ctrl",
+   "F1"
+  ],
+  "texto": "Ctrl+F1",
+  "accion": "Mostrar u ocultar la cinta"
+ },
+ {
+  "grupo": "Vista",
+  "teclas": [
+   "Ctrl",
+   "Mayús",
+   "E",
+   "O",
+   "U",
+   "Y"
+  ],
+  "texto": "Ctrl+Mayús+E / O / U / Y",
+  "accion": "Panel Explorador / Estructura / Índice / Símbolos"
+ },
+ {
+  "grupo": "Vista",
+  "teclas": [
+   "Ctrl",
+   "Alt",
+   "M"
+  ],
+  "texto": "Ctrl+Alt+M",
+  "accion": "Conectar una IA (MCP)"
+ },
+ {
+  "grupo": "Vista",
+  "teclas": [
+   "F1"
+  ],
+  "texto": "F1",
+  "accion": "Este manual"
+ },
+ {
+  "grupo": "Vista",
+  "teclas": [
+   "Ctrl"
+  ],
+  "texto": "Ctrl (mantener)",
+  "accion": "Cartel de lo que hay bajo el ratón (modo «solo con Ctrl»)"
+ },
+ {
+  "grupo": "Vista",
+  "teclas": [
+   "Ctrl",
    "V"
   ],
   "texto": "Ctrl+V con una imagen",
@@ -383,6 +561,54 @@
  {
   "grupo": "",
   "teclas": [],
+  "texto": "Guardar como",
+  "accion": "Ctrl+Mayús+S"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Guardar todo",
+  "accion": "Ctrl+Alt+S"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Abrir carpeta de proyecto",
+  "accion": "Ctrl+Alt+O"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Nuevo gráfico",
+  "accion": "Ctrl+Alt+G"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Comparar versiones",
+  "accion": ""
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Configuración",
+  "accion": "Ctrl+,"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Pestaña siguiente",
+  "accion": "Ctrl+PageDown"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Pestaña anterior",
+  "accion": "Ctrl+PageUp"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
   "texto": "Buscar (editor o PDF, según el foco)",
   "accion": "Ctrl+F"
  },
@@ -397,6 +623,36 @@
   "teclas": [],
   "texto": "Buscar en todo el proyecto",
   "accion": "Ctrl+Mayús+F"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Paleta de comandos (todas las acciones)",
+  "accion": "Ctrl+Mayús+P"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Alinear la tabla en el código (todas, fuera de una)",
+  "accion": "Alt+Mayús+F"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Insertar tabla (asistente)",
+  "accion": "Ctrl+Alt+Mayús+T"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Insertar imagen / figura",
+  "accion": "Ctrl+Alt+Mayús+G"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Insertar archivo (Excel, cuaderno, PDF)",
+  "accion": "Ctrl+Alt+Mayús+A"
  },
  {
   "grupo": "",
@@ -427,6 +683,12 @@
   "teclas": [],
   "texto": "Reiniciar el kernel",
   "accion": "Ctrl+Alt+R"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Interrumpir la ejecución",
+  "accion": "Ctrl+Alt+I"
  },
  {
   "grupo": "",
@@ -487,5 +749,65 @@
   "teclas": [],
   "texto": "Dividir el editor",
   "accion": "Ctrl+Alt+D"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Mostrar/ocultar la barra lateral",
+  "accion": "Ctrl+Alt+B"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Mostrar/ocultar la cinta de herramientas",
+  "accion": "Ctrl+F1"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Panel: Explorador",
+  "accion": "Ctrl+Mayús+E"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Panel: Estructura",
+  "accion": "Ctrl+Mayús+O"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Panel: Índice (TOC)",
+  "accion": "Ctrl+Mayús+U"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Panel: Símbolos",
+  "accion": "Ctrl+Mayús+Y"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Visor: continuo → una página → dos páginas",
+  "accion": ""
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Visor: modo noche",
+  "accion": ""
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Conectar con una IA (MCP)",
+  "accion": "Ctrl+Alt+M"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Manual de usuario",
+  "accion": "F1"
  }
 ]

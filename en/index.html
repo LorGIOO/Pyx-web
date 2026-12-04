@@ -19,8 +19,8 @@
   <script>try{var t=localStorage.getItem('pyx-tema');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
   <link rel="preload" href="../assets/fonts/cmu-serif-500-roman.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/jetbrains-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/css/base.css?v=20261130a">
-  <link rel="stylesheet" href="../assets/css/home.css?v=20261130a">
+  <link rel="stylesheet" href="../assets/css/base.css?v=20261204a">
+  <link rel="stylesheet" href="../assets/css/home.css?v=20261204a">
   <link rel="alternate" hreflang="es" href="https://lorgioo.github.io/Pyx-web/">
   <link rel="alternate" hreflang="en" href="https://lorgioo.github.io/Pyx-web/en/">
 </head>
@@ -71,7 +71,7 @@
   <div class="hero-stage">
     <div class="hero-copy">
       <div class="hero-step is-on" data-step="0">
-        <p class="eyebrow"><span>v2.5.0</span><span class="n">Windows · macOS · Linux · Free (MIT)</span></p>
+        <p class="eyebrow"><span>v2.6.0</span><span class="n">Windows · macOS · Linux · Free (MIT)</span></p>
         <h1 class="hero-title">
           <span class="glyphs" aria-hidden="true"><i class="g-cursor"></i><svg class="g-int" viewBox="10 -4 62 106"><path d="M67.2 16.93C67.2-1.91 41.1-1.91 41.1 23.21V73.46C41.1 98.59 15 98.59 15 79.74"/></svg><i class="g-run"></i></span>
           <span class="word">Pyx</span>
@@ -212,7 +212,7 @@
       </div>
       <div class="gest-visual" aria-hidden="true">
         <div class="win">
-          <div class="win-bar"><span></span><span></span><span></span><b>report.pltx — Pyx 2.5.0</b></div>
+          <div class="win-bar"><span></span><span></span><span></span><b>report.pltx — Pyx 2.6.0</b></div>
           <div class="win-body">
             <div class="win-editor">
               <div class="wl"><em>14</em><span class="tk-cmd">\section</span>{Input data}</div>
@@ -592,14 +592,15 @@
     </header>
   </div>
   <div class="gallery" tabindex="0" aria-label="Pyx screenshots, scroll horizontally">
-    <figure><button class="shot-zoom" type="button"><img src="../assets/img/interfaz-anotada.webp" alt="Pyx’s window with its eight numbered areas" loading="lazy" decoding="async" width="1280" height="820"></button><figcaption class="caption"><b>Figure 10.1</b> The window: ribbon, tabs, side panel, editor, cell, viewer and status bar.</figcaption></figure>
-    <figure><button class="shot-zoom" type="button"><img src="../assets/img/tema-oscuro.webp" alt="Pyx with the dark theme" loading="lazy" decoding="async" width="1280" height="820"></button><figcaption class="caption"><b>Figure 10.2</b> The dark theme. There is also a light one and a blue one.</figcaption></figure>
-    <figure><button class="shot-zoom" type="button"><img src="../assets/img/m-tabla.webp" alt="The table wizard with rows pasted from Excel" loading="lazy" decoding="async" width="1264" height="765"></button><figcaption class="caption"><b>Figure 10.3</b> The table wizard, with rows pasted from Excel and the code it will insert.</figcaption></figure>
-    <figure><button class="shot-zoom" type="button"><img src="../assets/img/desactualizadas.webp" alt="Cells marked out of date after changing a datum" loading="lazy" decoding="async" width="617" height="528"></button><figcaption class="caption"><b>Figure 10.4</b> You change the span in the first cell: those depending on it are marked out of date.</figcaption></figure>
-    <figure><button class="shot-zoom" type="button"><img src="../assets/img/m-figura.webp" alt="The figure wizard" loading="lazy" decoding="async" width="1264" height="765"></button><figcaption class="caption"><b>Figure 10.5</b> The figure wizard: the path stays relative to the main document.</figcaption></figure>
-    <figure><button class="shot-zoom" type="button"><img src="../assets/img/registro.webp" alt="The compile log" loading="lazy" decoding="async" width="1280" height="820"></button><figcaption class="caption"><b>Figure 10.6</b> The log says where each value came from and how long each part took.</figcaption></figure>
-    <figure><button class="shot-zoom" type="button"><img src="../assets/img/m-config.webp" alt="The settings window" loading="lazy" decoding="async" width="1264" height="765"></button><figcaption class="caption"><b>Figure 10.7</b> Settings, with search and the update button.</figcaption></figure>
-    <figure><button class="shot-zoom" type="button"><img src="../assets/img/visor-marcadores.webp" alt="The PDF’s bookmarks in the viewer" loading="lazy" decoding="async" width="619" height="613"></button><figcaption class="caption"><b>Figure 10.8</b> The PDF’s bookmarks, with the section you are reading highlighted.</figcaption></figure>
+    <figure><button class="shot-zoom" type="button"><img src="../assets/img/grafico-en.webp" alt="An abacus in Pyx’s graph workspace, with the reading for H = 125" loading="lazy" decoding="async" width="1280" height="729"></button><figcaption class="caption"><b>Figure 10.1</b> New in 2.6: an abacus as a <code>.tikz</code> file. Code on the left, workspace on the right and the reading for <i>H</i>&nbsp;=&nbsp;125, which is not drawn.</figcaption></figure>
+    <figure><button class="shot-zoom" type="button"><img src="../assets/img/interfaz-anotada.webp" alt="Pyx’s window with its eight numbered areas" loading="lazy" decoding="async" width="1280" height="820"></button><figcaption class="caption"><b>Figure 10.2</b> The window: ribbon, tabs, side panel, editor, cell, viewer and status bar.</figcaption></figure>
+    <figure><button class="shot-zoom" type="button"><img src="../assets/img/tema-oscuro.webp" alt="Pyx with the dark theme" loading="lazy" decoding="async" width="1280" height="820"></button><figcaption class="caption"><b>Figure 10.3</b> The dark theme. There is also a light one and a blue one.</figcaption></figure>
+    <figure><button class="shot-zoom" type="button"><img src="../assets/img/m-tabla.webp" alt="The table wizard with rows pasted from Excel" loading="lazy" decoding="async" width="1264" height="765"></button><figcaption class="caption"><b>Figure 10.4</b> The table wizard, with rows pasted from Excel and the code it will insert.</figcaption></figure>
+    <figure><button class="shot-zoom" type="button"><img src="../assets/img/desactualizadas.webp" alt="Cells marked out of date after changing a datum" loading="lazy" decoding="async" width="617" height="528"></button><figcaption class="caption"><b>Figure 10.5</b> You change the span in the first cell: those depending on it are marked out of date.</figcaption></figure>
+    <figure><button class="shot-zoom" type="button"><img src="../assets/img/m-figura.webp" alt="The figure wizard" loading="lazy" decoding="async" width="1264" height="765"></button><figcaption class="caption"><b>Figure 10.6</b> The figure wizard: the path stays relative to the main document.</figcaption></figure>
+    <figure><button class="shot-zoom" type="button"><img src="../assets/img/registro.webp" alt="The compile log" loading="lazy" decoding="async" width="1280" height="820"></button><figcaption class="caption"><b>Figure 10.7</b> The log says where each value came from and how long each part took.</figcaption></figure>
+    <figure><button class="shot-zoom" type="button"><img src="../assets/img/m-config.webp" alt="The settings window" loading="lazy" decoding="async" width="1264" height="765"></button><figcaption class="caption"><b>Figure 10.8</b> Settings, with search and the update button.</figcaption></figure>
+    <figure><button class="shot-zoom" type="button"><img src="../assets/img/visor-marcadores.webp" alt="The PDF’s bookmarks in the viewer" loading="lazy" decoding="async" width="619" height="613"></button><figcaption class="caption"><b>Figure 10.9</b> The PDF’s bookmarks, with the section you are reading highlighted.</figcaption></figure>
   </div>
 </section>
 
@@ -670,8 +671,8 @@
   <div class="endmark"><span>© <span data-year>2026</span> Pyx · Free software</span><span>∎</span></div>
 </footer>
 
-<script src="../assets/data/novedades.js?v=20261130a"></script>
-<script src="../assets/js/common.js?v=20261130a"></script>
-<script src="../assets/js/home.js?v=20261130a"></script>
+<script src="../assets/data/novedades.js?v=20261204a"></script>
+<script src="../assets/js/common.js?v=20261204a"></script>
+<script src="../assets/js/home.js?v=20261204a"></script>
 </body>
 </html>

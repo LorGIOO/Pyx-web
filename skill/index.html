@@ -10,8 +10,8 @@
   <link rel="icon" href="../assets/img/logo.svg" type="image/svg+xml">
   <link rel="icon" href="../assets/img/favicon-32.png" sizes="32x32" type="image/png">
   <script>try{var t=localStorage.getItem('pyx-tema');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-  <link rel="stylesheet" href="../assets/css/base.css?v=20261130a">
-  <link rel="stylesheet" href="../assets/css/doc.css?v=20261130a">
+  <link rel="stylesheet" href="../assets/css/base.css?v=20261204a">
+  <link rel="stylesheet" href="../assets/css/doc.css?v=20261204a">
   <link rel="alternate" hreflang="es" href="https://lorgioo.github.io/Pyx-web/skill/">
   <link rel="alternate" hreflang="en" href="https://lorgioo.github.io/Pyx-web/en/ai-skill/">
 </head>
@@ -48,7 +48,7 @@
 <div class="doc-layout single">
   <main class="doc-body" id="contenido">
     <div class="summary">
-      <p style="margin:0"><strong>Descargas</strong> (versión 2.5):
+      <p style="margin:0"><strong>Descargas</strong> (versión 2.6):
         <a href="pyx-skill.zip" download>skill para Claude (pyx-skill.zip)</a> ·
         <a href="pyx-skill-completa.md" download>todo en un archivo para ChatGPT u otros (pyx-skill-completa.md)</a> ·
         <a href="pyx/SKILL.md">ver SKILL.md</a></p>
@@ -68,6 +68,9 @@
     </ul>
     <h3>Otros asistentes</h3>
     <p>Gemini, Copilot, Mistral, un modelo local…: usa <code>pyx-skill-completa.md</code> como instrucciones del sistema o como documento de contexto.</p>
+
+    <h3>Además: que la IA trabaje dentro de Pyx (MCP, desde la 2.6)</h3>
+    <p>La skill enseña a la IA <em>cómo</em> es Pyx. El servidor MCP de Pyx le deja <em>usarlo</em>: leer y editar tus documentos abiertos, compilar y leer los errores, ejecutar Python en el kernel, ver una página del PDF y crear, calcar o consultar gráficos. En Pyx, <strong>Inicio → Conectar IA</strong> (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>M</kbd>), marca la casilla del servidor y copia lo que indica la ventana: Claude Desktop se configura con un botón; Claude Code, Codex (ChatGPT), Cursor y VS Code, con una línea. Solo escucha en tu ordenador y pide una clave; todo lo que hace la IA se deshace con <kbd>Ctrl</kbd>+<kbd>Z</kbd>. Lo mejor es usar las dos cosas juntas. Detalles en el <a href="../manual/#cap-conectar-una-ia-mcp">manual</a>.</p>
 
     <h2 id="que-es">Qué es Pyx (lo primero que aprende la IA)</h2>
     <p>Pyx es un editor de <strong>LaTeX con celdas de Python</strong> al estilo Jupyter, para Windows, macOS y Linux. El cálculo y el documento viven en el mismo archivo (<code>.pltx</code>, o un <code>.tex</code> con celdas): las celdas calculan, <code>\py{}</code> pone los resultados en el texto y al compilar sale un PDF con los números ya calculados. Cambias un dato y todo el informe se recalcula. Se usa sobre todo para memorias de cálculo de ingeniería, informes técnicos y trabajos académicos.</p>
@@ -140,6 +143,6 @@ Total: \celda{E8} €.                   % con el formato de la celda</code></pr
   </div>
   <div class="endmark"><span>© <span data-year>2026</span> Pyx · Software libre</span><span>∎</span></div>
 </footer>
-<script src="../assets/js/common.js?v=20261130a"></script>
+<script src="../assets/js/common.js?v=20261204a"></script>
 </body>
 </html>
