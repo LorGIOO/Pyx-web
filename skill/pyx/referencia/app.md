@@ -134,8 +134,10 @@ Configuración (`pyGhost`).
 | Ctrl+Mayús+P | **Paleta de comandos**: todas las acciones, con su atajo (2.6) |
 | Ctrl+Mayús+B | Compilar y ver |
 | Ctrl+Alt+Mayús+B | Recompilar desde cero (kernel nuevo, sin auxiliares) |
-| Ctrl+Alt+G | Nuevo gráfico `.tikz` |
-| Ctrl+Alt+M | Conectar una IA (servidor MCP) |
+| Ctrl+Alt+M | Conectar una IA (Claude, ChatGPT/Codex, local…) |
+| Ctrl+Alt+A | Chat con IA (panel lateral) |
+| Ctrl+Alt+J | Ir a donde está editando la IA |
+| Ctrl+Alt+K | Ver u ocultar los cambios de la IA |
 | Alt+Mayús+F | Alinear la tabla del código (fuera de una tabla: todas) |
 | Ctrl+Alt+B | Mostrar/ocultar la barra lateral |
 | Ctrl+Alt+L | Mostrar/ocultar el registro |

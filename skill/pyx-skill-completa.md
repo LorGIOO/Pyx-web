@@ -1,12 +1,12 @@
 # Pyx — conocimiento completo para asistentes de IA (Claude, ChatGPT…)
-Este archivo reúne la skill de Pyx en un solo documento: súbelo como «conocimiento» de un GPT personalizado o de un proyecto, o pégalo como instrucciones. Versión 2.6. Web: https://lorgioo.github.io/Pyx-web/ · Código: https://github.com/LorGIOO/Pyx
+Este archivo reúne la skill de Pyx en un solo documento: súbelo como «conocimiento» de un GPT personalizado o de un proyecto, o pégalo como instrucciones. Versión 2.7. Web: https://lorgioo.github.io/Pyx-web/ · Código: https://github.com/LorGIOO/Pyx
 
 
 <!-- ===== SKILL.md ===== -->
 
 ---
 name: pyx
-description: Experto en Pyx, el editor LaTeX con celdas Python tipo Jupyter (documentos .pltx, celdas %#python … %#end, puente \py{} y \pyif{}, handcalcs con %%render, cuadernos con \pynotebook, Excel con \hoja y \celda, sus alias \sheet/\cell y \celdaif, gráficos y ábacos .tikz consultables con grafico(), servidor MCP para asistentes de IA). Úsala para escribir código Pyx que funcione a la primera (memorias de cálculo, tablas y figuras generadas con Python, texto que reacciona al cálculo), para explicar cómo funciona la app y sus singularidades, para diagnosticar y resolver cualquier problema (PDF que no se actualiza, \py vacío, handcalcs, kernel, compilación lenta o colgada, SyncTeX, \includepdf) y para trabajar en el código fuente de Pyx. Actívala siempre que se mencione Pyx, un archivo .pltx, %#python, \py{…}, \pyif, \celda, un gráfico .tikz de Pyx o handcalcs dentro de un documento LaTeX.
+description: Experto en Pyx, el editor LaTeX con celdas Python tipo Jupyter (documentos .pltx, celdas %#python … %#end, puente \py{} y \pyif{}, handcalcs con %%render, cuadernos con \pynotebook, Excel con \hoja y \celda, sus alias \sheet/\cell y \celdaif, conector de IA con un botón (Claude, ChatGPT/Codex, modelos locales) que edita a la vez que el usuario). Úsala para escribir código Pyx que funcione a la primera (memorias de cálculo, tablas y figuras generadas con Python, texto que reacciona al cálculo), para explicar cómo funciona la app y sus singularidades, para diagnosticar y resolver cualquier problema (PDF que no se actualiza, \py vacío, handcalcs, kernel, compilación lenta o colgada, SyncTeX, \includepdf) y para trabajar en el código fuente de Pyx. Actívala siempre que se mencione Pyx, un archivo .pltx, %#python, \py{…}, \pyif, \celda o handcalcs dentro de un documento LaTeX.
 ---
 
 # Pyx
@@ -83,9 +83,6 @@ de la celda en el editor. Para llevar algo al PDF:
 - un número o texto → `\py{…}`;
 - una tabla o bloque LaTeX → construye la cadena en la celda y ponla con `\py{tabla}`
   (las cadenas multilínea se insertan crudas) o usa `tabletex(df, …)`;
-- un gráfico editable (función, datos, ábaco) → mejor un **gráfico de Pyx**: un archivo `.tikz`
-  (pgfplots) que se pone con `\input{graficos/x.tikz}` dentro de un `figure` y se consulta desde
-  Python con `from pyx import grafico` (ver `referencia/funciones.md`, «Gráficos»);
 - una figura → **en la celda que dibuja**: `fig_x = figtex("nombre", caption=…, label=…)` y en
   el texto `\py{fig_x}`; o `p = figure("nombre")` en la celda + `\includegraphics[…]{\py{p}}`
   (se guarda en `xref/` junto a la raíz). **Nunca** `\py{figtex(…)}` directamente en el texto:
@@ -145,9 +142,10 @@ de suponer: no inventes macros que la plantilla no define.
   handcalcs, pint, Excel/CSV, capítulos).
 - `referencia/desarrollo.md` — arquitectura del código de Pyx y cómo modificarlo con seguridad.
 - `referencia/funciones.md` — cuadernos y `.py` (`\pynotebook`, `\pyfile`), Excel/CSV (`\hoja`, `\celda`
-  con el formato de Excel, celdas vacías o con error, referencias que siguen a su celda), gráficos `.tikz`
-  y `grafico()`, servidor MCP para conectar una IA, carteles al pasar el ratón, notas `\todo`, panel «Por hacer», comparar versiones, motor, velocidad,
+  con el formato de Excel, celdas vacías o con error, referencias que siguen a su celda), conector de IA
+  (MCP, chat local, cursor y marcas de la IA), carteles al pasar el ratón, notas `\todo`, panel «Por hacer», comparar versiones, motor, velocidad,
   visor (modos, reglas), editor, archivos de configuración, actualizaciones y estructura interna.
+
 
 <!-- ===== referencia/sintaxis.md ===== -->
 
@@ -291,7 +289,6 @@ W = b * h**2 / 6
 ```python
 from pyx import figure, figtex, tabletex, tex, texesc
 from pyx import display, HTML, Markdown, Image, Audio, Video
-from pyx import grafico          # 2.6: leer un gráfico/ábaco .tikz de Pyx
 ```
 
 | Función | Uso |
@@ -302,7 +299,6 @@ from pyx import grafico          # 2.6: leer un gráfico/ábaco .tikz de Pyx
 | `tex(obj, prec=None, env="bmatrix", index=False)` | LaTeX de un objeto: sympy → `sympy.latex` (modo matemático); pint → `{:~L}` (modo matemático); array numpy → `\begin{bmatrix}…` (modo matemático, amsmath); DataFrame/Series → `tabular`; float + `prec` → redondeado. |
 | `texesc(s)` | Escapa `\ & % $ # _ { } ~ ^` para insertar texto arbitrario. |
 | `display(…)`, `HTML`, `Markdown`, `Image`, `Audio`, `Video` | Salidas ricas **en el editor** (no en el PDF). |
-| `grafico(ruta)` | Abre un gráfico `.tikz` de Pyx (ruta relativa a la carpeta del documento) y devuelve un objeto con `g.curvas`, `g.y(x)` → `{curva: y}`, `g.y(x, "curva")`, `g.y(x, p=125)` (ábaco: interpola la familia en un parámetro no dibujado), `g.valor(x, p=…)` → `(y, incertidumbre)`, `g.x(y, "curva")` → lista de x, `g(x, 125)` = `g.y(x, p=125)`. Mismos números que la app; Python puro (sin numpy); no extrapola: un parámetro fuera de las curvas dibujadas lanza `ValueError` (salvo `extrapolar=True`) y un `x` fuera del tramo de una curva da `nan` (contrólalo con `math.isnan` o `\pyif`). |
 
 **`prec` no significa lo mismo en todos los casos**: con un `float` son **decimales**
 (`%.{prec}f`); con arrays de numpy y DataFrames son **cifras significativas** (`%.{prec}g`:
@@ -337,9 +333,10 @@ significativas).
 - `% !TeX program = pdflatex` (o `xelatex`, `lualatex`) — motor del documento (por defecto
   xelatex; el ajuste por documento en Configuración tiene prioridad).
 
+
 <!-- ===== referencia/funciones.md ===== -->
 
-# Todo lo demás que hace Pyx (2.6)
+# Todo lo demás que hace Pyx (2.7)
 
 Referencia de las funciones que no son celdas ni `\py{}`: datos externos,
 notas, revisión, visor, configuración y estructura interna. Úsala para
@@ -387,48 +384,19 @@ El presupuesto total es de \celda{E8} euros, $x = \celda{E9}$.
 - Se lee lo que Excel **guardó** (Ctrl+S). Fórmulas sin resultado guardado se **calculan** (aritmética, comparaciones, `&`, SI anidados con texto, IFS, Y/O/NO, SI.ERROR, SUMA, PROMEDIO, MIN, MAX, CONTAR(A), CONTAR.SI, SUMAR.SI, PROMEDIO.SI, SUMAPRODUCTO, MEDIANA, PERCENTIL, CUARTIL, DESVEST, VAR, REDONDEAR…, TRUNCAR, ABS, RAIZ, POTENCIA, RESIDUO, EXP, LN, LOG, trigonométricas, textos, INDICE, COINCIDIR…); si no sabe (BUSCARV), `#¡VALOR!` en naranja + aviso. Celdas combinadas se leen en cualquiera de sus celdas. `.xls` antiguo no se lee.
 - CSV: separador `;` y coma decimal del Excel español entendidos.
 
-## Gráficos y ábacos: archivos `.tikz` (2.6)
+## Trabajar con una IA: conector y chat (2.7)
 
-Un gráfico de Pyx es **un solo archivo `.tikz` con pgfplots normal**, válido en TeXstudio, Overleaf o la línea de órdenes (allí solo hace falta `\usepackage{pgfplots}`). Se crea con Inicio → Gráfico (Ctrl+Alt+G) y se coloca así:
+Inicio → IA → **Conectar IA** (Ctrl+Alt+M): una tarjeta por asistente (Claude, ChatGPT · Codex, Claude Code, Gemini CLI, Cursor, VS Code · Copilot, Windsurf, LM Studio, Jan, AnythingLLM) con su estado (instalado, conectado). **«Conectar y abrir»** escribe Pyx en la configuración de esa app como servidor MCP por stdio (`Pyx --mcp-stdio`, copia de seguridad `*.antes-de-pyx`) y la abre; Claude Desktop se reinicia si estaba abierto (pregunta antes). La app de ChatGPT no admite servidores MCP locales: con la cuenta de ChatGPT se usa **Codex**, en una terminal en la carpeta del proyecto. Si la IA llama con Pyx cerrado, el puente abre Pyx y espera. «Desconectar» quita a Pyx de esa configuración. «Avanzado»: interruptor del servidor (HTTP en `127.0.0.1` con token), JSON para otras apps MCP, cambiar el token.
 
-```latex
-\begin{figure}[htbp]
-  \centering
-  \input{graficos/abaco.tikz}
-  \caption{Ábaco de dimensionado.}\label{fig:abaco}
-\end{figure}
-```
+**Chat local** (Inicio → IA → Chat, Ctrl+Alt+A; pestaña «Chat con IA» del panel lateral): Pyx detecta Ollama (11434), LM Studio (1234), Jan (1337), GPT4All, KoboldCpp, text-generation-webui, vLLM, llama.cpp/LocalAI (8080), LiteLLM, Msty, e inicia Ollama o LM Studio si están instalados y parados. Vale cualquier endpoint compatible con OpenAI (`…/v1`), también `https://` con clave. El modelo usa las mismas herramientas por *tool calling*; uno sin herramientas solo responde (Pyx lo avisa). Recomendados: qwen2.5, llama3.1, mistral-nemo, gpt-oss.
 
-- **Dentro del archivo**: el dibujo (`tikzpicture`/`axis`, un `\addplot` por objeto, comentado), un estilo de reserva `pyx base` (solo se usa si el documento no lo define) y el **modelo editable** en líneas de comentario `%#pyxgraph …` (y `%#pyximage …` con la imagen de un gráfico calcado). En el editor esas líneas se pliegan en «datos del gráfico»; **no las edites a mano ni las borres** (sin ellas el gráfico deja de ser editable en Pyx, aunque sigue compilando). El pgfplots propio escrito entre las marcas «código propio» se conserva.
-- Al compilar un documento con gráficos, Pyx añade `pgfplots` (compat 1.18) si falta y los estilos de la casa (Configuración, `graficos/estilos.json`; un estilo puede heredar de otro). Cambiar un estilo cambia todos los gráficos.
-- **Espacio de trabajo** (sustituye al visor con un `.tikz` activo; el código sigue a la izquierda y los cambios van en los dos sentidos, con Ctrl+Z): pestañas Crear, Consultar, Calcar y Estilo. Rueda = zoom (Ctrl solo x, Mayús solo y); «Vista fiel» compila con LaTeX; «PNG» exporta.
-- **Crear, como en GeoGebra**: `f(x) = 2x^2 - 3` (multiplicación implícita), `f(x) = sqrt(x) [0, 4]` (dominio), deslizadores `m = 2 [0, 5]`, puntos `A = (1, f(1))`, rectas `x = 3`, paramétricas `c(t) = (cos(t), sin(t))`, polares `r = 1 + cos(θ)`, datos `{(1,2), (2,3.9)}`, `Excel("ensayo.xlsx", "Hoja1!A2:B20")`, `py("df[['x','y']].values")`, `Ajuste(datos, lineal|cuadratica|exponencial|logaritmica|potencial|spline)` (ecuación y R²), `Derivada(f)`, `Tangente(f, 2)`, `Integral(f, 0, 3)`, `Texto("Zona A", 1, 2)`. Ejes lineales o logarítmicos.
-- **Familias (ábacos)**: cada curva lleva el valor de su parámetro (H = 50, 100…); el nombre del parámetro y si se interpola en log se eligen en los ejes.
-- **Calcar** un gráfico escaneado: cargar imagen (archivo, página de PDF o portapapeles), recortar, calibrar con 2 puntos por eje (o 4 esquinas si está torcido; dice el error en píxeles), clic en una curva → la sigue por su color saltando etiquetas (los huecos se marcan, no se inventan), «Comprobar desviación». Cada curva calcada guarda su **incertidumbre** (calibración, píxel, grosor del trazo). **Antes de calcar, busca los datos o la ecuación originales** (norma, artículo): siempre más precisos.
-- **Consultar**: `x =` → y de cada curva; `y =` → todos los x donde cada curva la alcanza; `H =` (el parámetro) → valor en un parámetro no dibujado (2 curvas: recta; 3+: spline not-a-knot), **sin extrapolar** salvo que se pida, con incertidumbre; análisis (raíces, máx/mín, inflexiones, cortes); por lotes pegando una columna de Excel.
-- **Desde Python** (mismos números que la app):
+**Edición simultánea**: la persona sigue escribiendo mientras la IA edita. La IA tiene **cursor con su nombre y color**; lo que añade se resalta, lo que quita sale tachado y hay una barra en el margen. Un documento cerrado se abre en una pestaña al fondo (no cambia la pestaña activa). Los cambios de la IA **no entran en el Ctrl+Z** de la persona: se **aceptan** o **revierten** uno a uno (clic derecho sobre el cambio) o todos (barra de estado «Claude · N cambios», panel de chat, paleta). Ctrl+Alt+J localiza a la IA, Ctrl+Alt+K oculta/muestra las marcas. `write_document` solo marca las líneas que cambian.
 
-```python
-%#python
-from pyx import grafico
-g = grafico("graficos/abaco.tikz")   # relativo a la carpeta del documento
-q_adm = g.y(B, p=H)                  # ábaco: curva de la familia en H (no dibujada)
-q_val, q_inc = g.valor(B, p=H)       # valor e incertidumbre
-%#end
-La carga admisible es \py{round(q_adm, 1)}~kN/m$^2$ ($\pm$\py{round(q_inc, 1)}).
-```
+Herramientas (12): `pyx_state`, `list_files`, `read_document`, `edit_document`, `write_document`, `save_document`, `open_document`, `compile`, `get_problems`, `run_python`, `read_excel`, `pdf_page` (página del PDF como imagen). **Si eres un asistente conectado**: empieza por `pyx_state`; lee con `read_document` justo antes de editar (la persona puede haber escrito entretanto); `edit_document` con el texto EXACTO y cambios pequeños; compila y revisa `get_problems`; no guardes salvo que te lo pidan.
 
-- **Limitaciones honestas**: los datos de Excel o Python de un gráfico se refrescan con el botón ⟳ del espacio de trabajo, **no automáticamente al compilar**; no hay externalización/caché de TikZ (gráficos muy densos alargan la compilación).
+Configuración → General → **«Mostrar el conector de IA»**: desactivado, desaparecen el grupo IA, el panel de chat, sus atajos y comandos, y el servidor se apaga.
 
-## Conectar una IA: servidor MCP (2.6)
-
-Pyx incluye un servidor MCP (Model Context Protocol). Inicio → Conectar IA (Ctrl+Alt+M) → casilla del servidor. Escucha solo en `127.0.0.1` con una clave (token) que genera Pyx («Cambiar el token» la invalida). Conexión:
-- **Claude Desktop**: botón «Añadir Pyx a Claude Desktop» (guarda copia de la configuración anterior) y reiniciar Claude Desktop.
-- **Claude Code**: la línea `claude mcp add …` que muestra la ventana.
-- **Codex (ChatGPT)**: unas líneas para su `config.toml`. La app de ChatGPT solo admite servidores remotos HTTPS: con ChatGPT, usar Codex.
-- **Cursor, VS Code, Windsurf…**: la dirección HTTP con su clave, o `Pyx --mcp-stdio` (con Pyx abierto).
-
-Herramientas (21): `pyx_state`, `list_files`, `read_document`, `edit_document`, `write_document`, `save_document`, `open_document`, `compile`, `get_problems`, `run_python`, `read_excel`, `pdf_page` (página del PDF como imagen) y gráficos `graph_create`, `graph_read`, `graph_add`, `graph_add_curve`, `graph_view`, `graph_load_image`, `graph_original`, `graph_calibrate`, `graph_query`. Las ediciones se ven al momento en el editor y se deshacen con Ctrl+Z; la barra de estado muestra «✦ IA: …» mientras trabaja. Si eres un asistente conectado por MCP: lee con `pyx_state`/`read_document` antes de editar, compila y revisa `get_problems` después, y antes de calcar un gráfico busca sus datos originales.
+**El módulo de gráficos `.tikz` y `grafico()` de la 2.6 se retiraron en la 2.7**: un `.tikz` sigue siendo pgfplots normal y compila con `\input`; `from pyx import grafico` ya no existe.
 
 ## Notas al margen (todonotes)
 
@@ -483,7 +451,7 @@ Prioridad: motor elegido para el documento (Configuración → Compilación) ›
 
 - **Carteles al pasar el ratón (2.6)** sobre `\py{}`, `\celda{}`, una fórmula, una firma de Python o un error: no salen mientras se escribe (1,5 s de calma y un movimiento real del ratón), cualquier tecla los cierra, la rueda también, y se abren **hacia el lado contrario a la línea del cursor** (nunca la tapan). Un solo cartel reúne error + acciones (corregir, «No volver a marcar esto»). Configuración → Editor → «Carteles al pasar el ratón»: automáticos / **solo con Ctrl** / nunca, y el retardo (por defecto 700 ms).
 - **Selección en columna** con el botón central del ratón (como VS Code); **Alt+Mayús+F alinea** las `&` y `\\` de la tabla del código.
-- **Listas de opciones** en los argumentos: entornos de `\begin{`, rutas en `\input{`/`\includegraphics{` (también `.tikz`), hojas en `\hoja`/`\celda[`, etiquetas en `\ref{`, paquetes y clases, colores.
+- **Listas de opciones** en los argumentos: entornos de `\begin{`, rutas en `\input{`/`\includegraphics{`, hojas en `\hoja`/`\celda[`, etiquetas en `\ref{`, paquetes y clases, colores.
 - **Subrayados coherentes**: no se marcan llaves, rutas, siglas ni código; el clic derecho ofrece la corrección y «No volver a marcar esto».
 - **Paleta de comandos** (Ctrl+Mayús+P) con todas las acciones; atajos editables para todo.
 - **Cierre automático siempre**: `(`→`()`, `[`→`[]`, `{`→`{}`, `\[`→`\[ \]`, `\(`→`\( \)`. Escribir el cierre delante del que puso Pyx lo salta; Retroceso entre un par vacío borra ambos.
@@ -511,6 +479,7 @@ Pyx busca nuevas versiones en GitHub (también la **misma versión publicada de 
 - Código: Tauri 2 (Rust, `src-tauri/src`) + SolidJS (`js/`). Compilación: `js/compile/compiler.js` (orquesta celdas, copias `.build.tex`, guardas) y `src-tauri/src/latex.rs` (motor, pasadas, motor en pausa, vigilante). Visor: `js/pdf/preview.js`; anotaciones `js/pdf/annotate.js`; reglas `js/pdf/rulers*.js(x)`. Excel: `src-tauri/src/sheets.rs` + `js/compile/sheets.js` + `js/compile/excel-format.js`. Comparar: `js/compile/latex-diff.js`.
 - Carpeta de trabajo de cada proyecto: `%LOCALAPPDATA%\Pyx\build\<nombre>-<huella>\` (PDF, log, aux, SyncTeX, `.build.tex`, `pyx-mapas.json`). Nunca se editan los `.build.tex`.
 - Guardas inyectadas antes de `\begin{document}`: paquetes que faltan, `\py` vacío, archivos que no existen → recuadro «No encontrado», PDFs ilegibles → recuadro, `\FloatBarrier` antes de cada sección, notas al margen, símbolos SVG.
+
 
 <!-- ===== referencia/app.md ===== -->
 
@@ -650,8 +619,10 @@ Configuración (`pyGhost`).
 | Ctrl+Mayús+P | **Paleta de comandos**: todas las acciones, con su atajo (2.6) |
 | Ctrl+Mayús+B | Compilar y ver |
 | Ctrl+Alt+Mayús+B | Recompilar desde cero (kernel nuevo, sin auxiliares) |
-| Ctrl+Alt+G | Nuevo gráfico `.tikz` |
-| Ctrl+Alt+M | Conectar una IA (servidor MCP) |
+| Ctrl+Alt+M | Conectar una IA (Claude, ChatGPT/Codex, local…) |
+| Ctrl+Alt+A | Chat con IA (panel lateral) |
+| Ctrl+Alt+J | Ir a donde está editando la IA |
+| Ctrl+Alt+K | Ver u ocultar los cambios de la IA |
 | Alt+Mayús+F | Alinear la tabla del código (fuera de una tabla: todas) |
 | Ctrl+Alt+B | Mostrar/ocultar la barra lateral |
 | Ctrl+Alt+L | Mostrar/ocultar el registro |
@@ -677,6 +648,7 @@ Cada acción de la app tiene atajo editable en Configuración → Atajos (2.6); 
 Python 3 en el PATH (o elegido en Configuración → Python; la detección automática prefiere uno
 con numpy) y una distribución LaTeX con xelatex (MiKTeX en Windows). Paquetes habituales:
 `pip install numpy scipy matplotlib pandas sympy pint handcalcs openpyxl jinja2`.
+
 
 <!-- ===== referencia/kernel.md ===== -->
 
@@ -747,6 +719,7 @@ algunas garantías extra pensadas para memorias de cálculo.
   `python` es el mismo intérprete que muestra la barra de estado de Pyx (si hay varios Python
   instalados, `pip` a secas puede instalar en otro).
 - Tras instalar, reinicia el kernel (Ctrl+Alt+R) si la librería ya se había intentado importar.
+
 
 <!-- ===== referencia/problemas.md ===== -->
 
@@ -892,6 +865,7 @@ El vigilante detiene una pasada en bucle y lo explica al final del registro
   mostrar código usa `listings` (o `verbatim`).
 - Fuentes de `fontspec` que no existen en el sistema: instalar la fuente o cambiarla en la
   plantilla.
+
 
 <!-- ===== referencia/ejemplos.md ===== -->
 

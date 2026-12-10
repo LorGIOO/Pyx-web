@@ -10,8 +10,8 @@
   <link rel="icon" href="../../assets/img/logo.svg" type="image/svg+xml">
   <link rel="icon" href="../../assets/img/favicon-32.png" sizes="32x32" type="image/png">
   <script>try{var t=localStorage.getItem('pyx-tema');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-  <link rel="stylesheet" href="../../assets/css/base.css?v=20261204a">
-  <link rel="stylesheet" href="../../assets/css/doc.css?v=20261204a">
+  <link rel="stylesheet" href="../../assets/css/base.css?v=20261210a">
+  <link rel="stylesheet" href="../../assets/css/doc.css?v=20261210a">
   <link rel="alternate" hreflang="es" href="https://lorgioo.github.io/Pyx-web/skill/">
   <link rel="alternate" hreflang="en" href="https://lorgioo.github.io/Pyx-web/en/ai-skill/">
 </head>
@@ -66,8 +66,9 @@
       <li><strong>ChatGPT</strong>: in a custom GPT (Create → Configure → Knowledge) or a ChatGPT project, upload <code>pyx-skill-completa.md</code>; in a single chat, attach it.</li>
       <li><strong>Other assistants</strong> (Gemini, Copilot, local models…): use <code>pyx-skill-completa.md</code> as system instructions or context.</li>
     </ul>
-    <h3>Also: let the AI work inside Pyx (MCP, since 2.6)</h3>
-    <p>The skill teaches the AI <em>what</em> Pyx is. Pyx’s MCP server lets it <em>use</em> Pyx: read and edit your open documents, compile and read the errors, run Python in the kernel, see a PDF page and create, trace or query graphs. In Pyx, <strong>Home → Connect AI</strong> (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>M</kbd>), tick the server box and copy what the window shows: Claude Desktop is set up with one button; Claude Code, Codex (ChatGPT), Cursor and VS Code with one line. It only listens on your own computer and asks for a key; everything the AI does is undone with <kbd>Ctrl</kbd>+<kbd>Z</kbd>. Best of all, use both. Details in the <a href="../manual/#cap-connecting-an-ai-mcp">manual</a>.</p>
+    <h3>Also: let the AI work inside Pyx (connector, since 2.7)</h3>
+    <p>The skill teaches the AI <em>what</em> Pyx is. The AI connector lets it <em>use</em> Pyx: read and edit your documents while you write, compile and read the errors, run Python in the kernel and see a PDF page. In Pyx, <strong>Home → AI → Connect AI</strong> (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>M</kbd>), pick your assistant (Claude, ChatGPT · Codex, Claude Code, Cursor, VS Code, LM Studio…) and press <strong>Connect and open</strong>: Pyx sets itself up in that app and opens it, no file to touch. With Ollama, LM Studio or any local OpenAI-compatible server, you chat inside Pyx (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>A</kbd>). You will see the AI's cursor and its changes marked, to accept or revert them. Best of all, use both. Details in the <a href="../manual/#cap-working-with-an-ai">manual</a>.</p>
+    <figure class="skill-shot"><img src="../../assets/img/ia-conectar-en.webp" alt="Pyx's Connect an AI window, with one button per assistant" loading="lazy" decoding="async" width="1280" height="918" style="max-width:100%;height:auto;border:1px solid var(--line, #ddd);border-radius:6px"></figure>
   </main>
 </div>>
 
@@ -84,6 +85,6 @@
   </div>
   <div class="endmark"><span>© <span data-year>2026</span> Pyx · Free software</span><span>∎</span></div>
 </footer>
-<script src="../../assets/js/common.js?v=20261204a"></script>
+<script src="../../assets/js/common.js?v=20261210a"></script>
 </body>
 </html>

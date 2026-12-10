@@ -49,14 +49,17 @@ src-tauri/src/pltx.rs       leer/escribir el contenedor .pltx (zip)
 src-tauri/src/workspace.rs  árbol de archivos
 src-tauri/python/kernel.py  el kernel (protocolo JSON por descriptores privados, _fmt de \py,
                             módulo pyx, handcalcs, restauración de estado, read tracking)
-js/graph/                   gráficos .tikz: graph-model (modelo), graph-doc (leer/escribir el .tikz),
-                            graph-math (interpolación, ajustes; IDÉNTICA a pyx_graph.py), graph-render
-                            (pgfplots), graph-trace (calcar), graph-styles, GraphView.jsx, mcp-graph
-js/mcp/tools.js             herramientas del servidor MCP (callTool); el servidor es src-tauri/src/mcp.rs
+js/mcp/tools.js             herramientas del servidor MCP (callTool(name, args, quién)); el servidor es
+                            src-tauri/src/mcp.rs (HTTP + puente stdio que abre Pyx si está cerrado)
+src-tauri/src/ai.rs         conector: escribe Pyx en la config de cada app de IA, la abre/cierra,
+                            sondea servidores locales (/v1/models) y hace el streaming HTTP del chat
+js/ai/                      catalog (apps), connector (servidor, conectar y abrir), chat (bucle
+                            OpenAI con tool calling), chat-store, marks-commands, diff (por líneas)
+js/editor/ai-marks.js       cursor y marcas de la IA (StateField: se mapean con las ediciones del
+                            usuario); setup.js: applyAiChanges/acceptAi/revertAi (fuera del historial)
+js/solid/components/AiDialog.jsx, AiChat.jsx   la ventana «Conectar una IA» y el panel de chat
 js/editor/hover-policy.js   cuándo y hacia dónde se abren los carteles del ratón (politeHover)
 js/editor/lint-hover.js     el cartel único de errores (las fuentes de lint usan noLintBox)
-src-tauri/python/pyx_graph.py  grafico() de Python (mismos números que graph-math.js;
-                            test/graph-parity.test.js lo comprueba)
 test/*.test.js              vitest (los de kernel-* lanzan kernel.py real; se saltan sin Python)
 examples/*.tex              documentos de ejemplo (test_simbiosis.tex: patrones correctos)
 ```
@@ -134,5 +137,3 @@ Para ver el PDF, PyMuPDF (`fitz`) → PNG y leer la imagen.
   `synctex_view` necesita un respaldo a la línea más cercana con contenido.
 - `figure()`/`figtex()` del módulo `pyx` guardan una figura vacía si no hay ninguna abierta
   (p. ej. llamados desde `\py{}`): deberían dar un error claro en vez de una imagen en blanco.
-- Gráficos: los datos de Excel/Python de un `.tikz` se refrescan con ⟳ en el espacio de
-  trabajo, no al compilar; no hay externalización ni caché de TikZ.

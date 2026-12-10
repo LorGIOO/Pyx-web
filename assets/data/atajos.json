@@ -69,16 +69,6 @@
   "grupo": "Archivo",
   "teclas": [
    "Ctrl",
-   "Alt",
-   "G"
-  ],
-  "texto": "Ctrl+Alt+G",
-  "accion": "Nuevo gráfico"
- },
- {
-  "grupo": "Archivo",
-  "teclas": [
-   "Ctrl",
    ","
   ],
   "texto": "Ctrl+,",
@@ -487,7 +477,37 @@
    "M"
   ],
   "texto": "Ctrl+Alt+M",
-  "accion": "Conectar una IA (MCP)"
+  "accion": "Conectar una IA"
+ },
+ {
+  "grupo": "Vista",
+  "teclas": [
+   "Ctrl",
+   "Alt",
+   "A"
+  ],
+  "texto": "Ctrl+Alt+A",
+  "accion": "Chat con IA (panel lateral)"
+ },
+ {
+  "grupo": "Vista",
+  "teclas": [
+   "Ctrl",
+   "Alt",
+   "J"
+  ],
+  "texto": "Ctrl+Alt+J",
+  "accion": "Ir a donde está editando la IA"
+ },
+ {
+  "grupo": "Vista",
+  "teclas": [
+   "Ctrl",
+   "Alt",
+   "K"
+  ],
+  "texto": "Ctrl+Alt+K",
+  "accion": "Ver u ocultar los cambios de la IA"
  },
  {
   "grupo": "Vista",
@@ -575,12 +595,6 @@
   "teclas": [],
   "texto": "Abrir carpeta de proyecto",
   "accion": "Ctrl+Alt+O"
- },
- {
-  "grupo": "",
-  "teclas": [],
-  "texto": "Nuevo gráfico",
-  "accion": "Ctrl+Alt+G"
  },
  {
   "grupo": "",
@@ -801,8 +815,38 @@
  {
   "grupo": "",
   "teclas": [],
-  "texto": "Conectar con una IA (MCP)",
+  "texto": "Conectar una IA (Claude, ChatGPT, local…)",
   "accion": "Ctrl+Alt+M"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Chat con IA (panel lateral)",
+  "accion": "Ctrl+Alt+A"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "IA: ir a donde está editando",
+  "accion": "Ctrl+Alt+J"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "IA: ver u ocultar sus cambios",
+  "accion": "Ctrl+Alt+K"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "IA: siguiente cambio / cambio anterior",
+  "accion": "—"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "IA: aceptar / revertir todos sus cambios",
+  "accion": "—"
  },
  {
   "grupo": "",

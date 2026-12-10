@@ -13,6 +13,81 @@
    ========================================================================== */
 window.PYX_NOVEDADES = [
   {
+    version: "2.7.0",
+    fecha: "2026-12-10",
+    titulo: "Tu IA con un botón, y escribiendo a la vez que tú",
+    destacada: true,
+    grupos: [
+      {
+        nombre: "Conectar una IA",
+        cambios: [
+          "**Un botón por asistente** (Inicio → IA → Conectar IA, `Ctrl+Alt+M`): Claude, ChatGPT · Codex, Claude Code, Gemini CLI, Cursor, VS Code · Copilot, Windsurf, LM Studio, Jan y AnythingLLM. **Conectar y abrir** configura Pyx en esa app y la abre: no hay que tocar ningún archivo.",
+          "Cada tarjeta dice si la app está **instalada y conectada**. Claude se reinicia si estaba abierto; si la IA llama con Pyx cerrado, **Pyx se abre solo**.",
+          "Con tu cuenta de ChatGPT se usa **Codex**, su agente, porque la app de ChatGPT no admite conectores locales.",
+        ],
+      },
+      {
+        nombre: "Modelos locales",
+        cambios: [
+          "**Chat dentro de Pyx** (`Ctrl+Alt+A`) con Ollama, LM Studio, Jan, llama.cpp, vLLM, LocalAI, GPT4All, KoboldCpp, LiteLLM o Msty: Pyx los detecta y, si están instalados y parados, los inicia.",
+          "Vale **cualquier servidor compatible con OpenAI**, también remoto con su clave. El modelo edita, compila y ejecuta Python como Claude.",
+        ],
+      },
+      {
+        nombre: "Escribir a la vez",
+        cambios: [
+          "**Sigues escribiendo mientras la IA edita**: ves su cursor con su nombre y su color, lo que añade resaltado y lo que quita tachado.",
+          "Cada cambio se **acepta o se revierte**, uno a uno con el clic derecho o todos desde la barra de estado; sus cambios no se mezclan con tu `Ctrl+Z`.",
+          "**Localizar** (`Ctrl+Alt+J`) te lleva a donde está la IA y `Ctrl+Alt+K` **oculta o muestra** sus marcas. Los documentos que cambia se abren al fondo, sin moverte de pestaña.",
+        ],
+      },
+      {
+        nombre: "Y además",
+        cambios: [
+          "El conector se puede **ocultar** en Configuración → General: desaparecen el grupo IA, el chat y sus atajos, y el servidor se apaga.",
+          "Se retira el módulo de gráficos de la 2.6; los `.tikz` siguen siendo pgfplots normal y compilan con `\\input`.",
+          "Manual de usuario 2.7 con el capítulo «Trabajar con una IA» reescrito.",
+        ],
+      },
+    ],
+    en: {
+      titulo: "Your AI with one button, writing while you do",
+      grupos: [
+        {
+          nombre: "Connect an AI",
+          cambios: [
+            "**One button per assistant** (Home → AI → Connect AI, `Ctrl+Alt+M`): Claude, ChatGPT · Codex, Claude Code, Gemini CLI, Cursor, VS Code · Copilot, Windsurf, LM Studio, Jan and AnythingLLM. **Connect and open** sets Pyx up in that app and opens it: no file to touch.",
+            "Each card says whether the app is **installed and connected**. Claude restarts if it was open; if the AI calls while Pyx is closed, **Pyx opens by itself**.",
+            "With your ChatGPT account **Codex**, its agent, is used, because the ChatGPT app does not take local connectors.",
+          ],
+        },
+        {
+          nombre: "Local models",
+          cambios: [
+            "**Chat inside Pyx** (`Ctrl+Alt+A`) with Ollama, LM Studio, Jan, llama.cpp, vLLM, LocalAI, GPT4All, KoboldCpp, LiteLLM or Msty: Pyx finds them and, if they are installed but stopped, starts them.",
+            "**Any OpenAI-compatible server** works, remote ones too with their key. The model edits, compiles and runs Python as Claude does.",
+          ],
+        },
+        {
+          nombre: "Writing together",
+          cambios: [
+            "**You keep writing while the AI edits**: you see its cursor with its name and colour, what it adds highlighted and what it removes struck out.",
+            "Each change is **accepted or reverted**, one by one with a right click or all from the status bar; its changes never mix with your `Ctrl+Z`.",
+            "**Locate** (`Ctrl+Alt+J`) takes you to where the AI is and `Ctrl+Alt+K` **hides or shows** its marks. Documents it changes open at the back, without moving you from your tab.",
+          ],
+        },
+        {
+          nombre: "And also",
+          cambios: [
+            "The connector can be **hidden** in Settings → General: the AI group, the chat and its shortcuts disappear, and the server is switched off.",
+            "The graphs module of 2.6 is removed; `.tikz` files are still plain pgfplots and compile with `\\input`.",
+            "User manual 2.7 with the chapter “Working with an AI” rewritten.",
+          ],
+        },
+      ],
+    },
+  },
+  {
     version: "2.6.0",
     fecha: "2026-12-04",
     titulo: "Gráficos y ábacos, tu IA dentro de Pyx y un editor que no se interpone",

@@ -10,8 +10,8 @@
   <link rel="icon" href="../assets/img/logo.svg" type="image/svg+xml">
   <link rel="icon" href="../assets/img/favicon-32.png" sizes="32x32" type="image/png">
   <script>try{var t=localStorage.getItem('pyx-tema');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-  <link rel="stylesheet" href="../assets/css/base.css?v=20261204a">
-  <link rel="stylesheet" href="../assets/css/doc.css?v=20261204a">
+  <link rel="stylesheet" href="../assets/css/base.css?v=20261210a">
+  <link rel="stylesheet" href="../assets/css/doc.css?v=20261210a">
   <link rel="alternate" hreflang="es" href="https://lorgioo.github.io/Pyx-web/skill/">
   <link rel="alternate" hreflang="en" href="https://lorgioo.github.io/Pyx-web/en/ai-skill/">
 </head>
@@ -69,8 +69,9 @@
     <h3>Otros asistentes</h3>
     <p>Gemini, Copilot, Mistral, un modelo local…: usa <code>pyx-skill-completa.md</code> como instrucciones del sistema o como documento de contexto.</p>
 
-    <h3>Además: que la IA trabaje dentro de Pyx (MCP, desde la 2.6)</h3>
-    <p>La skill enseña a la IA <em>cómo</em> es Pyx. El servidor MCP de Pyx le deja <em>usarlo</em>: leer y editar tus documentos abiertos, compilar y leer los errores, ejecutar Python en el kernel, ver una página del PDF y crear, calcar o consultar gráficos. En Pyx, <strong>Inicio → Conectar IA</strong> (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>M</kbd>), marca la casilla del servidor y copia lo que indica la ventana: Claude Desktop se configura con un botón; Claude Code, Codex (ChatGPT), Cursor y VS Code, con una línea. Solo escucha en tu ordenador y pide una clave; todo lo que hace la IA se deshace con <kbd>Ctrl</kbd>+<kbd>Z</kbd>. Lo mejor es usar las dos cosas juntas. Detalles en el <a href="../manual/#cap-conectar-una-ia-mcp">manual</a>.</p>
+    <h3>Además: que la IA trabaje dentro de Pyx (conector, desde la 2.7)</h3>
+    <p>La skill enseña a la IA <em>cómo</em> es Pyx. El conector de IA le deja <em>usarlo</em>: leer y editar tus documentos mientras tú escribes, compilar y leer los errores, ejecutar Python en el kernel y ver una página del PDF. En Pyx, <strong>Inicio → IA → Conectar IA</strong> (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>M</kbd>), elige tu asistente (Claude, ChatGPT · Codex, Claude Code, Cursor, VS Code, LM Studio…) y pulsa <strong>Conectar y abrir</strong>: Pyx se configura en esa app y la abre, sin tocar archivos. Con Ollama, LM Studio o cualquier servidor local compatible con OpenAI, chateas dentro de Pyx (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>A</kbd>). Verás el cursor de la IA y sus cambios marcados, para aceptarlos o revertirlos. Lo mejor es usar las dos cosas juntas. Detalles en el <a href="../manual/#cap-trabajar-con-una-ia">manual</a>.</p>
+    <figure class="skill-shot"><img src="../assets/img/ia-conectar.webp" alt="La ventana Conectar una IA de Pyx, con un botón por asistente" loading="lazy" decoding="async" width="1280" height="918" style="max-width:100%;height:auto;border:1px solid var(--line, #ddd);border-radius:6px"></figure>
 
     <h2 id="que-es">Qué es Pyx (lo primero que aprende la IA)</h2>
     <p>Pyx es un editor de <strong>LaTeX con celdas de Python</strong> al estilo Jupyter, para Windows, macOS y Linux. El cálculo y el documento viven en el mismo archivo (<code>.pltx</code>, o un <code>.tex</code> con celdas): las celdas calculan, <code>\py{}</code> pone los resultados en el texto y al compilar sale un PDF con los números ya calculados. Cambias un dato y todo el informe se recalcula. Se usa sobre todo para memorias de cálculo de ingeniería, informes técnicos y trabajos académicos.</p>
@@ -143,6 +144,6 @@ Total: \celda{E8} €.                   % con el formato de la celda</code></pr
   </div>
   <div class="endmark"><span>© <span data-year>2026</span> Pyx · Software libre</span><span>∎</span></div>
 </footer>
-<script src="../assets/js/common.js?v=20261204a"></script>
+<script src="../assets/js/common.js?v=20261210a"></script>
 </body>
 </html>
