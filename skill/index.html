@@ -10,8 +10,8 @@
   <link rel="icon" href="../assets/img/logo.svg" type="image/svg+xml">
   <link rel="icon" href="../assets/img/favicon-32.png" sizes="32x32" type="image/png">
   <script>try{var t=localStorage.getItem('pyx-tema');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-  <link rel="stylesheet" href="../assets/css/base.css?v=20261210a">
-  <link rel="stylesheet" href="../assets/css/doc.css?v=20261210a">
+  <link rel="stylesheet" href="../assets/css/base.css?v=20261210b">
+  <link rel="stylesheet" href="../assets/css/doc.css?v=20261210b">
   <link rel="alternate" hreflang="es" href="https://lorgioo.github.io/Pyx-web/skill/">
   <link rel="alternate" hreflang="en" href="https://lorgioo.github.io/Pyx-web/en/ai-skill/">
 </head>
@@ -48,7 +48,7 @@
 <div class="doc-layout single">
   <main class="doc-body" id="contenido">
     <div class="summary">
-      <p style="margin:0"><strong>Descargas</strong> (versión 2.6):
+      <p style="margin:0"><strong>Descargas</strong> (versión 2.7):
         <a href="pyx-skill.zip" download>skill para Claude (pyx-skill.zip)</a> ·
         <a href="pyx-skill-completa.md" download>todo en un archivo para ChatGPT u otros (pyx-skill-completa.md)</a> ·
         <a href="pyx/SKILL.md">ver SKILL.md</a></p>
@@ -72,6 +72,24 @@
     <h3>Además: que la IA trabaje dentro de Pyx (conector, desde la 2.7)</h3>
     <p>La skill enseña a la IA <em>cómo</em> es Pyx. El conector de IA le deja <em>usarlo</em>: leer y editar tus documentos mientras tú escribes, compilar y leer los errores, ejecutar Python en el kernel y ver una página del PDF. En Pyx, <strong>Inicio → IA → Conectar IA</strong> (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>M</kbd>), elige tu asistente (Claude, ChatGPT · Codex, Claude Code, Cursor, VS Code, LM Studio…) y pulsa <strong>Conectar y abrir</strong>: Pyx se configura en esa app y la abre, sin tocar archivos. Con Ollama, LM Studio o cualquier servidor local compatible con OpenAI, chateas dentro de Pyx (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>A</kbd>). Verás el cursor de la IA y sus cambios marcados, para aceptarlos o revertirlos. Lo mejor es usar las dos cosas juntas. Detalles en el <a href="../manual/#cap-trabajar-con-una-ia">manual</a>.</p>
     <figure class="skill-shot"><img src="../assets/img/ia-conectar.webp" alt="La ventana Conectar una IA de Pyx, con un botón por asistente" loading="lazy" decoding="async" width="1280" height="918" style="max-width:100%;height:auto;border:1px solid var(--line, #ddd);border-radius:6px"></figure>
+
+    <h3 id="conectar">Pasos para conectar tu IA a Pyx</h3>
+    <ol>
+      <li>Abre Pyx y, en <strong>Inicio → IA</strong>, pulsa <strong>Conectar IA</strong> (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>M</kbd>).</li>
+      <li><strong>Claude</strong> (app de escritorio): en su tarjeta, <strong>Conectar y abrir</strong>. Si estaba abierto, Pyx lo reinicia (te pregunta antes). Pyx aparece entre las herramientas de Claude.</li>
+      <li><strong>ChatGPT</strong>: su app no admite servidores locales, así que se usa <strong>Codex</strong> con tu cuenta de ChatGPT: tarjeta «ChatGPT · Codex» → <strong>Conectar y abrir</strong> (si no lo tienes, <strong>Descargar</strong>).</li>
+      <li><strong>Claude Code, Gemini CLI, Cursor, VS Code, Windsurf, LM Studio, Jan, AnythingLLM</strong>: lo mismo, desde su tarjeta.</li>
+      <li><strong>Modelo local</strong> (Ollama, LM Studio, Jan, llama.cpp…): <strong>Inicio → IA → Chat</strong> (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>A</kbd>), elige el modelo detectado y escribe. Mejor uno que sepa usar herramientas: qwen2.5, llama3.1, mistral-nemo, gpt-oss.</li>
+      <li>Para quitarlo, <strong>Desconectar</strong> en la tarjeta; para ocultarlo todo, Configuración → General → «Mostrar el conector de IA».</li>
+    </ol>
+    <h3 id="mcp">Qué puede hacer la IA dentro de Pyx (servidor MCP)</h3>
+    <p>Pyx tiene <strong>18 herramientas</strong> para que la IA entienda el proyecto entero y actúe solo donde se le pide:</p>
+    <ul>
+      <li><strong>Contexto</strong>: <code>pyx_context</code> le dice qué documento tienes abierto, dónde está el cursor, <strong>el texto que has seleccionado</strong>, la celda y la sección donde estás y los últimos errores. «Mejora la redacción de lo seleccionado» o «revisa la celda 3» funcionan sin explicar nada más.</li>
+      <li><strong>Leer y editar</strong>: <code>read_document</code>, <code>edit_document</code> (solo lo pedido, con su cursor y marcado), <code>write_document</code>, <code>save_document</code>, <code>open_document</code>, <code>list_files</code>.</li>
+      <li><strong>Compilar y corregir</strong>: <code>compile</code>, <code>get_problems</code>, <code>get_log</code> (el registro, solo errores si quiere), <code>list_cells</code> (cada celda con su salida o su error), <code>point_at</code> (señala una línea con una nota), <code>run_python</code>, <code>read_excel</code>, <code>pdf_page</code>.</li>
+      <li><strong>La app</strong>: <code>pyx_app</code> (dónde están el manual, los ejemplos y la carpeta de configuración con plantillas, tema y macros, que puede editar si se lo pides) y <code>pyx_guide</code> (esta misma guía, que viene <strong>incluida en la instalación</strong>; el chat local la estudia en su primer mensaje).</li>
+    </ul>
 
     <h2 id="que-es">Qué es Pyx (lo primero que aprende la IA)</h2>
     <p>Pyx es un editor de <strong>LaTeX con celdas de Python</strong> al estilo Jupyter, para Windows, macOS y Linux. El cálculo y el documento viven en el mismo archivo (<code>.pltx</code>, o un <code>.tex</code> con celdas): las celdas calculan, <code>\py{}</code> pone los resultados en el texto y al compilar sale un PDF con los números ya calculados. Cambias un dato y todo el informe se recalcula. Se usa sobre todo para memorias de cálculo de ingeniería, informes técnicos y trabajos académicos.</p>
@@ -144,6 +162,6 @@ Total: \celda{E8} €.                   % con el formato de la celda</code></pr
   </div>
   <div class="endmark"><span>© <span data-year>2026</span> Pyx · Software libre</span><span>∎</span></div>
 </footer>
-<script src="../assets/js/common.js?v=20261210a"></script>
+<script src="../assets/js/common.js?v=20261210b"></script>
 </body>
 </html>

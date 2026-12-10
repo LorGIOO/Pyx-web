@@ -10,8 +10,8 @@
   <link rel="icon" href="../../assets/img/logo.svg" type="image/svg+xml">
   <link rel="icon" href="../../assets/img/favicon-32.png" sizes="32x32" type="image/png">
   <script>try{var t=localStorage.getItem('pyx-tema');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-  <link rel="stylesheet" href="../../assets/css/base.css?v=20261210a">
-  <link rel="stylesheet" href="../../assets/css/doc.css?v=20261210a">
+  <link rel="stylesheet" href="../../assets/css/base.css?v=20261210b">
+  <link rel="stylesheet" href="../../assets/css/doc.css?v=20261210b">
   <link rel="alternate" hreflang="es" href="https://lorgioo.github.io/Pyx-web/skill/">
   <link rel="alternate" hreflang="en" href="https://lorgioo.github.io/Pyx-web/en/ai-skill/">
 </head>
@@ -49,7 +49,7 @@
 <div class="doc-layout single">
   <main class="doc-body" id="contenido">
     <div class="summary">
-      <p style="margin:0"><strong><a href="../../skill/pyx-skill.zip" download>Skill for Claude (pyx-skill.zip)</a> · <a href="../../skill/pyx-skill-completa.md" download>everything in one file for ChatGPT and others</a></strong> · version 2.6 · <a href="../../skill/pyx/SKILL.md">view SKILL.md</a></p>
+      <p style="margin:0"><strong><a href="../../skill/pyx-skill.zip" download>Skill for Claude (pyx-skill.zip)</a> · <a href="../../skill/pyx-skill-completa.md" download>everything in one file for ChatGPT and others</a></strong> · version 2.7 · <a href="../../skill/pyx/SKILL.md">view SKILL.md</a></p>
     </div>
     <h2 id="what">What it knows</h2>
     <ul>
@@ -69,6 +69,23 @@
     <h3>Also: let the AI work inside Pyx (connector, since 2.7)</h3>
     <p>The skill teaches the AI <em>what</em> Pyx is. The AI connector lets it <em>use</em> Pyx: read and edit your documents while you write, compile and read the errors, run Python in the kernel and see a PDF page. In Pyx, <strong>Home → AI → Connect AI</strong> (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>M</kbd>), pick your assistant (Claude, ChatGPT · Codex, Claude Code, Cursor, VS Code, LM Studio…) and press <strong>Connect and open</strong>: Pyx sets itself up in that app and opens it, no file to touch. With Ollama, LM Studio or any local OpenAI-compatible server, you chat inside Pyx (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>A</kbd>). You will see the AI's cursor and its changes marked, to accept or revert them. Best of all, use both. Details in the <a href="../manual/#cap-working-with-an-ai">manual</a>.</p>
     <figure class="skill-shot"><img src="../../assets/img/ia-conectar-en.webp" alt="Pyx's Connect an AI window, with one button per assistant" loading="lazy" decoding="async" width="1280" height="918" style="max-width:100%;height:auto;border:1px solid var(--line, #ddd);border-radius:6px"></figure>
+    <h3 id="connect">Steps to connect your AI to Pyx</h3>
+    <ol>
+      <li>Open Pyx and, in <strong>Home → AI</strong>, click <strong>Connect AI</strong> (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>M</kbd>).</li>
+      <li><strong>Claude</strong> (desktop app): on its card, <strong>Connect and open</strong>. If it was open, Pyx restarts it (it asks first). Pyx shows up among Claude's tools.</li>
+      <li><strong>ChatGPT</strong>: its app does not take local servers, so <strong>Codex</strong> is used with your ChatGPT account: the «ChatGPT · Codex» card → <strong>Connect and open</strong> (<strong>Download</strong> if you do not have it).</li>
+      <li><strong>Claude Code, Gemini CLI, Cursor, VS Code, Windsurf, LM Studio, Jan, AnythingLLM</strong>: the same, from their card.</li>
+      <li><strong>A local model</strong> (Ollama, LM Studio, Jan, llama.cpp…): <strong>Home → AI → Chat</strong> (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>A</kbd>), pick the detected model and type. Better one that can use tools: qwen2.5, llama3.1, mistral-nemo, gpt-oss.</li>
+      <li>To remove it, <strong>Disconnect</strong> on the card; to hide it all, Settings → General → «Show the AI connector».</li>
+    </ol>
+    <h3 id="mcp">What the AI can do inside Pyx (MCP server)</h3>
+    <p>Pyx has <strong>18 tools</strong> so the AI understands the whole project and acts only where asked:</p>
+    <ul>
+      <li><strong>Context</strong>: <code>pyx_context</code> tells it which document you have open, where the cursor is, <strong>the text you selected</strong>, the cell and section you are in and the latest errors. «Improve the wording of the selection» or «check cell 3» work with no more explaining.</li>
+      <li><strong>Read and edit</strong>: <code>read_document</code>, <code>edit_document</code> (only what is asked, with its caret, marked), <code>write_document</code>, <code>save_document</code>, <code>open_document</code>, <code>list_files</code>.</li>
+      <li><strong>Compile and fix</strong>: <code>compile</code>, <code>get_problems</code>, <code>get_log</code> (the log, errors only if it wants), <code>list_cells</code> (each cell with its output or error), <code>point_at</code> (points at a line with a note), <code>run_python</code>, <code>read_excel</code>, <code>pdf_page</code>.</li>
+      <li><strong>The app</strong>: <code>pyx_app</code> (where the manual, the examples and the settings folder with templates, theme and macros are — it can edit them if you ask) and <code>pyx_guide</code> (this very guide, <strong>bundled with the install</strong>; the local chat studies it in its first message).</li>
+    </ul>
   </main>
 </div>>
 
@@ -85,6 +102,6 @@
   </div>
   <div class="endmark"><span>© <span data-year>2026</span> Pyx · Free software</span><span>∎</span></div>
 </footer>
-<script src="../../assets/js/common.js?v=20261210a"></script>
+<script src="../../assets/js/common.js?v=20261210b"></script>
 </body>
 </html>

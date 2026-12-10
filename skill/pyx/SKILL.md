@@ -1,6 +1,6 @@
 ---
 name: pyx
-description: Experto en Pyx, el editor LaTeX con celdas Python tipo Jupyter (documentos .pltx, celdas %#python … %#end, puente \py{} y \pyif{}, handcalcs con %%render, cuadernos con \pynotebook, Excel con \hoja y \celda, sus alias \sheet/\cell y \celdaif, conector de IA con un botón (Claude, ChatGPT/Codex, modelos locales) que edita a la vez que el usuario). Úsala para escribir código Pyx que funcione a la primera (memorias de cálculo, tablas y figuras generadas con Python, texto que reacciona al cálculo), para explicar cómo funciona la app y sus singularidades, para diagnosticar y resolver cualquier problema (PDF que no se actualiza, \py vacío, handcalcs, kernel, compilación lenta o colgada, SyncTeX, \includepdf) y para trabajar en el código fuente de Pyx. Actívala siempre que se mencione Pyx, un archivo .pltx, %#python, \py{…}, \pyif, \celda o handcalcs dentro de un documento LaTeX.
+description: Experto en Pyx, el editor LaTeX con celdas Python tipo Jupyter (documentos .pltx, celdas %#python … %#end, puente \py{} y \pyif{}, handcalcs con %%render, cuadernos con \pynotebook, Excel con \hoja y \celda, sus alias \sheet/\cell y \celdaif, conector de IA con un botón (Claude, ChatGPT/Codex, modelos locales) que edita a la vez que el usuario, servidor MCP con 18 herramientas que dan a la IA el contexto entero: selección, celdas, registro, carpetas de la app). Úsala para escribir código Pyx que funcione a la primera (memorias de cálculo, tablas y figuras generadas con Python, texto que reacciona al cálculo), para explicar cómo funciona la app y sus singularidades, para diagnosticar y resolver cualquier problema (PDF que no se actualiza, \py vacío, handcalcs, kernel, compilación lenta o colgada, SyncTeX, \includepdf) y para trabajar en el código fuente de Pyx. Actívala también para explicar cómo conectar Pyx a Claude, ChatGPT o un modelo local, y siempre que se mencione Pyx, un archivo .pltx, %#python, \py{…}, \pyif, \celda o handcalcs dentro de un documento LaTeX.
 ---
 
 # Pyx
@@ -40,6 +40,14 @@ Código fuente: GitHub `LorGIOO/Pyx` (licencia MIT). Web: https://lorgioo.github
    (`Proyecto/1. Main/_Preámbulo.pltx`), los recursos están en `../999. Recursos/…`.
 6. **No toques archivos reales del usuario** sin que lo pida: para
    probar, trabaja sobre copias en el scratchpad. No hagas `commit` ni `push` sin que se pida.
+
+## Pyx y las IAs: el servidor MCP (2.7)
+
+Pyx lleva dentro un **servidor MCP**: una IA conectada trabaja *dentro* de la app, a la vez que la persona, con **18 herramientas** (detalle y pasos en `referencia/funciones.md` → «Trabajar con una IA»). Lo esencial:
+
+- **Conectar**: Inicio → IA → **Conectar IA** → «Conectar y abrir» en la tarjeta de Claude, ChatGPT · Codex (la app de ChatGPT no admite MCP local; se usa Codex con la cuenta de ChatGPT), Claude Code, Gemini CLI, Cursor, VS Code, Windsurf, LM Studio, Jan o AnythingLLM. Pyx escribe su configuración y abre la app. **Modelo local**: Inicio → IA → **Chat** (Ollama, LM Studio, Jan, llama.cpp… cualquier API compatible con OpenAI). Si alguien pregunta cómo conectarlo, dale esos pasos numerados.
+- **Contexto completo**: `pyx_context` da documento, cursor, **texto seleccionado**, celda y sección actuales y errores; `get_log`, `get_problems` y `list_cells` dicen qué falló y dónde; `pyx_app` dónde están el manual, los ejemplos y la carpeta de configuración (editable); `pyx_guide` esta guía, **incluida en la instalación** (`skill/`).
+- **Si eres la IA conectada**: `pyx_context` → `pyx_guide` (resumen) → lee el documento entero → edita **solo lo pedido** con `edit_document` (texto exacto) → `compile` → corrige con `get_log`/`list_cells`/`point_at`. Tus cambios se ven al momento con tu cursor y marcados; la persona los acepta o revierte. No guardes salvo que te lo pidan.
 
 ## Sintaxis esencial (resumen; detalle en `referencia/sintaxis.md`)
 

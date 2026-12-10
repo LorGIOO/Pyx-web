@@ -6,7 +6,7 @@ Este archivo reúne la skill de Pyx en un solo documento: súbelo como «conocim
 
 ---
 name: pyx
-description: Experto en Pyx, el editor LaTeX con celdas Python tipo Jupyter (documentos .pltx, celdas %#python … %#end, puente \py{} y \pyif{}, handcalcs con %%render, cuadernos con \pynotebook, Excel con \hoja y \celda, sus alias \sheet/\cell y \celdaif, conector de IA con un botón (Claude, ChatGPT/Codex, modelos locales) que edita a la vez que el usuario). Úsala para escribir código Pyx que funcione a la primera (memorias de cálculo, tablas y figuras generadas con Python, texto que reacciona al cálculo), para explicar cómo funciona la app y sus singularidades, para diagnosticar y resolver cualquier problema (PDF que no se actualiza, \py vacío, handcalcs, kernel, compilación lenta o colgada, SyncTeX, \includepdf) y para trabajar en el código fuente de Pyx. Actívala siempre que se mencione Pyx, un archivo .pltx, %#python, \py{…}, \pyif, \celda o handcalcs dentro de un documento LaTeX.
+description: Experto en Pyx, el editor LaTeX con celdas Python tipo Jupyter (documentos .pltx, celdas %#python … %#end, puente \py{} y \pyif{}, handcalcs con %%render, cuadernos con \pynotebook, Excel con \hoja y \celda, sus alias \sheet/\cell y \celdaif, conector de IA con un botón (Claude, ChatGPT/Codex, modelos locales) que edita a la vez que el usuario, servidor MCP con 18 herramientas que dan a la IA el contexto entero: selección, celdas, registro, carpetas de la app). Úsala para escribir código Pyx que funcione a la primera (memorias de cálculo, tablas y figuras generadas con Python, texto que reacciona al cálculo), para explicar cómo funciona la app y sus singularidades, para diagnosticar y resolver cualquier problema (PDF que no se actualiza, \py vacío, handcalcs, kernel, compilación lenta o colgada, SyncTeX, \includepdf) y para trabajar en el código fuente de Pyx. Actívala también para explicar cómo conectar Pyx a Claude, ChatGPT o un modelo local, y siempre que se mencione Pyx, un archivo .pltx, %#python, \py{…}, \pyif, \celda o handcalcs dentro de un documento LaTeX.
 ---
 
 # Pyx
@@ -46,6 +46,14 @@ Código fuente: GitHub `LorGIOO/Pyx` (licencia MIT). Web: https://lorgioo.github
    (`Proyecto/1. Main/_Preámbulo.pltx`), los recursos están en `../999. Recursos/…`.
 6. **No toques archivos reales del usuario** sin que lo pida: para
    probar, trabaja sobre copias en el scratchpad. No hagas `commit` ni `push` sin que se pida.
+
+## Pyx y las IAs: el servidor MCP (2.7)
+
+Pyx lleva dentro un **servidor MCP**: una IA conectada trabaja *dentro* de la app, a la vez que la persona, con **18 herramientas** (detalle y pasos en `referencia/funciones.md` → «Trabajar con una IA»). Lo esencial:
+
+- **Conectar**: Inicio → IA → **Conectar IA** → «Conectar y abrir» en la tarjeta de Claude, ChatGPT · Codex (la app de ChatGPT no admite MCP local; se usa Codex con la cuenta de ChatGPT), Claude Code, Gemini CLI, Cursor, VS Code, Windsurf, LM Studio, Jan o AnythingLLM. Pyx escribe su configuración y abre la app. **Modelo local**: Inicio → IA → **Chat** (Ollama, LM Studio, Jan, llama.cpp… cualquier API compatible con OpenAI). Si alguien pregunta cómo conectarlo, dale esos pasos numerados.
+- **Contexto completo**: `pyx_context` da documento, cursor, **texto seleccionado**, celda y sección actuales y errores; `get_log`, `get_problems` y `list_cells` dicen qué falló y dónde; `pyx_app` dónde están el manual, los ejemplos y la carpeta de configuración (editable); `pyx_guide` esta guía, **incluida en la instalación** (`skill/`).
+- **Si eres la IA conectada**: `pyx_context` → `pyx_guide` (resumen) → lee el documento entero → edita **solo lo pedido** con `edit_document` (texto exacto) → `compile` → corrige con `get_log`/`list_cells`/`point_at`. Tus cambios se ven al momento con tu cursor y marcados; la persona los acepta o revierte. No guardes salvo que te lo pidan.
 
 ## Sintaxis esencial (resumen; detalle en `referencia/sintaxis.md`)
 
@@ -392,7 +400,42 @@ Inicio → IA → **Conectar IA** (Ctrl+Alt+M): una tarjeta por asistente (Claud
 
 **Edición simultánea**: la persona sigue escribiendo mientras la IA edita. La IA tiene **cursor con su nombre y color**; lo que añade se resalta, lo que quita sale tachado y hay una barra en el margen. Un documento cerrado se abre en una pestaña al fondo (no cambia la pestaña activa). Los cambios de la IA **no entran en el Ctrl+Z** de la persona: se **aceptan** o **revierten** uno a uno (clic derecho sobre el cambio) o todos (barra de estado «Claude · N cambios», panel de chat, paleta). Ctrl+Alt+J localiza a la IA, Ctrl+Alt+K oculta/muestra las marcas. `write_document` solo marca las líneas que cambian.
 
-Herramientas (12): `pyx_state`, `list_files`, `read_document`, `edit_document`, `write_document`, `save_document`, `open_document`, `compile`, `get_problems`, `run_python`, `read_excel`, `pdf_page` (página del PDF como imagen). **Si eres un asistente conectado**: empieza por `pyx_state`; lee con `read_document` justo antes de editar (la persona puede haber escrito entretanto); `edit_document` con el texto EXACTO y cambios pequeños; compila y revisa `get_problems`; no guardes salvo que te lo pidan.
+Herramientas (18) — lo que la IA puede hacer dentro de Pyx:
+
+| Herramienta | Para qué |
+|---|---|
+| `pyx_context` | **Todo lo que la persona tiene delante**: documento activo, línea del cursor, **texto seleccionado** (con sus líneas), celda y sección donde está, índice del documento, última compilación con sus primeros errores, kernel. La primera llamada siempre. |
+| `pyx_state` | Resumen breve: documentos abiertos, proyecto, PDF. |
+| `read_document` | Texto numerado de un documento (el abierto con sus cambios sin guardar, o el del disco; también archivos de configuración y plantillas). |
+| `edit_document` | Sustituye un fragmento EXACTO: el cambio se ve al momento, marcado, con el cursor de la IA. |
+| `write_document` | Crea un archivo o reemplaza todo su texto (solo marca lo que cambia). |
+| `save_document`, `open_document`, `list_files` | Guardar, abrir en Pyx, listar una carpeta. |
+| `compile` | Compila (ejecuta celdas, lee Excel, genera el PDF) y devuelve errores y avisos. |
+| `get_problems` | Errores y avisos de la última compilación (archivo, línea, mensaje). |
+| `get_log` | El **registro** completo; `errors_only` deja solo los errores con contexto; `grep`, `tail`. |
+| `list_cells` | Celdas de Python con número, líneas, código y **su última salida o error** (`index` para una). |
+| `point_at` | Lleva el cursor de la IA a una línea con una nota («falta la unidad») y opcionalmente la vista de la persona. |
+| `run_python` | Ejecuta código en el kernel del documento (mismas variables que las celdas; devuelve figuras). |
+| `read_excel` | Valores de un rango de Excel/CSV como los lee `\celda`. |
+| `pdf_page` | Una página del PDF como imagen, para comprobar la maquetación. |
+| `pyx_app` | Dónde está todo en ese equipo: versión, instalación, **manual en PDF**, **ejemplos**, **guía para IAs** (`skill/`) y la **carpeta de configuración** (`config.json`, `theme.css`, plantillas de tablas/figuras/archivos, `macros.json`, `symbols.json`), editable si la persona lo pide. |
+| `pyx_guide` | Esta guía (resumen, sintaxis, funciones, problemas, app, kernel, ejemplos, desarrollo), incluida en la instalación. |
+
+**Si eres un asistente conectado**: 1) `pyx_context`; 2) antes de escribir Pyx, `pyx_guide` (resumen); 3) lee el documento entero con `read_document` para entender el contexto y cambia **solo** lo pedido con `edit_document` (texto exacto, cambios pequeños; vuelve a leer antes de cada cambio porque la persona puede estar escribiendo); «mejora la redacción de lo seleccionado» = edita esas líneas y nada más; 4) `compile`, y si falla `get_problems` / `get_log` (`errors_only`) / `list_cells` para localizar el error, `point_at` para señalarlo y corrígelo; 5) no guardes salvo que te lo pidan.
+
+**El chat local** recibe esta guía (resumen) en su primer mensaje —está en la carpeta `skill/` de la instalación— y cada mensaje de la persona lleva el contexto actual (documento, cursor, selección, celda, errores), así que «mejora lo seleccionado» o «revisa la celda 3» funcionan sin explicar más.
+
+### Cómo conectar una IA a Pyx (pasos para dar a la persona)
+
+1. Abre Pyx. En la pestaña **Inicio**, grupo **IA**, pulsa **Conectar IA** (o Ctrl+Alt+M).
+2. **Claude (app de escritorio)**: en su tarjeta, **«Conectar y abrir»**. Si Claude estaba abierto, Pyx pregunta y lo reinicia. En Claude aparece Pyx entre las herramientas (icono de herramientas/conectores); pídele algo sobre tu documento.
+3. **ChatGPT**: la app de ChatGPT no admite servidores locales; se usa **Codex** con tu cuenta de ChatGPT. Tarjeta «ChatGPT · Codex» → **«Conectar y abrir»**: abre una terminal con Codex en la carpeta del proyecto (si no está instalado, **«Descargar»**; se instala con `npm i -g @openai/codex` y se inicia sesión con la cuenta de ChatGPT).
+4. **Claude Code, Gemini CLI, Cursor, VS Code · Copilot, Windsurf, LM Studio, Jan, AnythingLLM**: igual, «Conectar y abrir» en su tarjeta.
+5. **Modelo local sin apps** (Ollama, LM Studio, Jan, llama.cpp…): abre el servidor (Pyx inicia Ollama o LM Studio si están instalados), Inicio → IA → **Chat** (Ctrl+Alt+A), elige el modelo detectado y escribe. Recomendados con herramientas: qwen2.5, llama3.1, mistral-nemo, gpt-oss. Un servidor remoto compatible con OpenAI vale con su dirección y clave.
+6. **Otra app MCP**: «Conectar IA» → Avanzado → copia el JSON (stdio: `Pyx --mcp-stdio`; o HTTP en `127.0.0.1` con token).
+7. Para quitarlo: «Desconectar» en la tarjeta (se restaura la configuración anterior, guardada como `*.antes-de-pyx`). Para ocultarlo todo: Configuración → General → «Mostrar el conector de IA».
+
+Problemas típicos: la IA no ve a Pyx → reinicia la app de IA tras conectar; «Pyx no responde» → abre Pyx (con Pyx cerrado, el puente lo abre y espera); un modelo local que solo habla y no edita → no sabe usar herramientas, cambia de modelo.
 
 Configuración → General → **«Mostrar el conector de IA»**: desactivado, desaparecen el grupo IA, el panel de chat, sus atajos y comandos, y el servidor se apaga.
 
@@ -440,6 +483,7 @@ Prioridad: motor elegido para el documento (Configuración → Compilación) ›
 
 ## Visor de PDF
 
+- **Ajuste en un solo botón (2.7)**: una pulsación ajusta a la página entera (alto), la siguiente al ancho, y así (como el visor de Google). Ajustado, la página llega al borde sin marco gris. Antes de compilar, una portada con el botón Compilar.
 - Modos: continuo, **una página a la vez**, **dos páginas** (botón de páginas de la barra o Configuración → Visor). En «una página» solo se ve una: la rueda la recorre si está ampliada y pasa de página al final; AvPág/RePág, ← →, Inicio y Fin pasan de página.
 - Las anotaciones se mantienen al hacer zoom mientras se dibuja; la figura de Python (`figure()`) se escribe de forma atómica y solo si cambia. Una imagen dibujada como **recuadro con su ruta** era la antigua «vista previa rápida» (retirada en 2.5).
 - Ctrl+clic → código (SyncTeX); con el visor ampliado, el editor vuelve para mostrar el sitio.
@@ -449,6 +493,9 @@ Prioridad: motor elegido para el documento (Configuración → Compilación) ›
 
 ## Editor
 
+- **Autocompletado de Python que entiende el código (2.7)**, también sin kernel (con kernel, jedi + el mismo orden): dentro de `print(▮` las variables con su tipo; tras `np.`, `pd.`, `plt.`, `math.`, `df.` (DataFrame), `ax.` (Axes), `fig.`, una lista, un dict o una cadena, sus funciones y métodos; en `plt.plot(x, y, ▮` los argumentos `label=`, `color=`… y los parámetros de las funciones propias. Se abre al escribir `(` o `,`. **Orden por probabilidad** en Python y LaTeX: frecuencia general (`pr` → `print`, `\se` → `\section`), uso en el proyecto y lo que la persona elige (se recuerda).
+- **Panel lateral redimensionable (2.7)**: se arrastra su borde derecho; doble clic, ancho normal.
+- Los símbolos dibujados vuelven a su comando solo con el **cursor** encima, no con una selección (antes la vista temblaba al seleccionar).
 - **Carteles al pasar el ratón (2.6)** sobre `\py{}`, `\celda{}`, una fórmula, una firma de Python o un error: no salen mientras se escribe (1,5 s de calma y un movimiento real del ratón), cualquier tecla los cierra, la rueda también, y se abren **hacia el lado contrario a la línea del cursor** (nunca la tapan). Un solo cartel reúne error + acciones (corregir, «No volver a marcar esto»). Configuración → Editor → «Carteles al pasar el ratón»: automáticos / **solo con Ctrl** / nunca, y el retardo (por defecto 700 ms).
 - **Selección en columna** con el botón central del ratón (como VS Code); **Alt+Mayús+F alinea** las `&` y `\\` de la tabla del código.
 - **Listas de opciones** en los argumentos: entornos de `\begin{`, rutas en `\input{`/`\includegraphics{`, hojas en `\hoja`/`\celda[`, etiquetas en `\ref{`, paquetes y clases, colores.

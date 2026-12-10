@@ -42,8 +42,26 @@ window.PYX_NOVEDADES = [
         ],
       },
       {
+        nombre: "La IA entiende tu proyecto",
+        cambios: [
+          "**Ve lo que tienes delante**: el documento, el cursor, **el texto que has seleccionado**, la celda y la sección donde estás y los errores. «Mejora la redacción de lo seleccionado» o «revisa la celda 3» funcionan sin explicar nada más, y solo cambia lo pedido.",
+          "**Lee el registro y las celdas** para localizar un error, lo **señala** con su cursor y lo corrige; sabe dónde están el manual, los ejemplos y la carpeta de configuración (plantillas, tema, macros) y puede editarlos si se lo pides.",
+          "La **guía de Pyx viene incluida en la instalación**: el chat con modelos locales la estudia en el primer mensaje para no inventarse la sintaxis.",
+        ],
+      },
+      {
+        nombre: "Autocompletado que entiende el código",
+        cambios: [
+          "**En Python, también sin kernel**: dentro de `print(` salen tus variables con su tipo; tras `np.`, `df.` o `ax.`, sus funciones y métodos; en `plt.plot(x, y, ` los argumentos `label=`, `color=`…",
+          "**Ordenado por probabilidad** en Python y en LaTeX: lo más usado, lo que más usa tu proyecto y lo que tú eliges sube arriba (`pr` → `print`, `\\se` → `\\section`).",
+        ],
+      },
+      {
         nombre: "Y además",
         cambios: [
+          "**La pantalla ya no tiembla al seleccionar** texto con el ratón.",
+          "**Panel lateral redimensionable**: arrastra su borde, como en VS Code.",
+          "Visor: **un solo botón** de ajuste (página entera ↔ ancho) que lleva la página hasta el borde, y una portada nueva antes de compilar. Las celdas ya no tocan el borde derecho y el chat tiene una flecha de enviar.",
           "El conector se puede **ocultar** en Configuración → General: desaparecen el grupo IA, el chat y sus atajos, y el servidor se apaga.",
           "Se retira el módulo de gráficos de la 2.6; los `.tikz` siguen siendo pgfplots normal y compilan con `\\input`.",
           "Manual de usuario 2.7 con el capítulo «Trabajar con una IA» reescrito.",
@@ -77,8 +95,26 @@ window.PYX_NOVEDADES = [
           ],
         },
         {
+          nombre: "The AI understands your project",
+          cambios: [
+            "**It sees what you have in front of you**: the document, the cursor, **the text you selected**, the cell and section you are in and the errors. «Improve the wording of the selection» or «check cell 3» work with no more explaining, and only what is asked changes.",
+            "**It reads the log and the cells** to find an error, **points at it** with its caret and fixes it; it knows where the manual, the examples and the settings folder (templates, theme, macros) are and can edit them if you ask.",
+            "The **Pyx guide is bundled with the install**: the local-model chat studies it in its first message so it does not make up the syntax.",
+          ],
+        },
+        {
+          nombre: "Completion that understands the code",
+          cambios: [
+            "**In Python, even without a kernel**: inside `print(` your variables with their type; after `np.`, `df.` or `ax.`, their functions and methods; in `plt.plot(x, y, ` the arguments `label=`, `color=`…",
+            "**Ordered by likelihood** in Python and LaTeX: what is most used, what your project uses most and what you pick move up (`pr` → `print`, `\\se` → `\\section`).",
+          ],
+        },
+        {
           nombre: "And also",
           cambios: [
+            "**The screen no longer shakes when selecting** text with the mouse.",
+            "**Resizable side panel**: drag its edge, as in VS Code.",
+            "Viewer: **one fit button** (whole page ↔ width) that takes the page to the edge, and a new placeholder before compiling. Cells no longer touch the right edge and the chat has a send arrow.",
             "The connector can be **hidden** in Settings → General: the AI group, the chat and its shortcuts disappear, and the server is switched off.",
             "The graphs module of 2.6 is removed; `.tikz` files are still plain pgfplots and compile with `\\input`.",
             "User manual 2.7 with the chapter “Working with an AI” rewritten.",

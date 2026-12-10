@@ -58,6 +58,12 @@ js/ai/                      catalog (apps), connector (servidor, conectar y abri
 js/editor/ai-marks.js       cursor y marcas de la IA (StateField: se mapean con las ediciones del
                             usuario); setup.js: applyAiChanges/acceptAi/revertAi (fuera del historial)
 js/solid/components/AiDialog.jsx, AiChat.jsx   la ventana «Conectar una IA» y el panel de chat
+                            (contexto automático y guía de skill/ en el primer mensaje: chat-store.js)
+js/editor/py-complete.js    autocompletado de Python sin kernel: imports y alias, variables con su tipo
+                            inferido, llamada en curso (kwargs), miembros por tipo; rankJedi con kernel
+js/editor/ac-rank.js        orden de las sugerencias: prior general + uso en el proyecto + elecciones
+                            recordadas (localStorage pyx.ac.picks); rankLatex
+src-tauri/resources/skill/  esta guía, empaquetada (comando app_paths; herramienta pyx_guide)
 js/editor/hover-policy.js   cuándo y hacia dónde se abren los carteles del ratón (politeHover)
 js/editor/lint-hover.js     el cartel único de errores (las fuentes de lint usan noLintBox)
 test/*.test.js              vitest (los de kernel-* lanzan kernel.py real; se saltan sin Python)
