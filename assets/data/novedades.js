@@ -13,6 +13,67 @@
    ========================================================================== */
 window.PYX_NOVEDADES = [
   {
+    version: "2.8.0",
+    fecha: "2026-12-11",
+    titulo: "Guardar como Word, sin plantillas, y tu corrector en un solo archivo",
+    destacada: true,
+    grupos: [
+      {
+        nombre: "Guardar como Word",
+        cambios: [
+          "**Botón Word** en Inicio y en Archivo, y el tipo «Documento de Word» en **Guardar como**: Pyx compila y convierte tu documento a `.docx` él solo.",
+          "**Sin plantillas ni estilos fijos**: mide tu PDF (página, márgenes, fuentes, tamaños, colores, sangrías y espacios) y crea con ello los estilos de Word. Vale para un artículo, un informe, una tesis o un libro, con cualquier clase y paquetes.",
+          "Se conservan la **estructura y su numeración**, los **índices** general, de figuras y de tablas (campos de Word que se actualizan con F9), las **referencias cruzadas** (`\\ref`, `\\eqref`, `\\pageref`, `\\cref`) como enlaces vivos, las **citas y la bibliografía**, las **notas al pie**, las listas, el código y las imágenes.",
+          "**Ecuaciones editables de Word**, numeradas y alineadas como en el PDF; **tablas** con bordes, celdas combinadas, colores y cabecera repetida en las largas.",
+          "Tus **macros** y las de los `.sty`/`.cls` del proyecto se expanden antes de convertir; lo que Word no dibuja (TikZ, portadas a medida) entra como **imagen recortada del propio PDF**.",
+        ],
+      },
+      {
+        nombre: "Corrector sin conexión",
+        cambios: [
+          "**Un solo archivo, `diccionario.txt`**, con tus palabras, todas las reglas de gramática en español e inglés (las de Pyx y las tuyas) y los avisos desactivados. Se abre desde Configuración → Comprobación del lenguaje y se edita como cualquier texto: `expresión => corrección | explicación`.",
+          "**Reglas nuevas**: dequeísmo, «haber si», «echo» por «hecho», «haiga», «dijistes», «could of», «then» por «than», «a»/«an»…",
+        ],
+      },
+      {
+        nombre: "Por dentro",
+        cambios: [
+          "**Código partido en módulos más pequeños** (compilador, visor PDF, celdas, kernel, Configuración y la parte en Rust): Pyx hace lo mismo y es más fácil de mantener.",
+          "Incluye la **2.7.1**: arranque más ligero, librerías al día (Vite 8, Tauri 2.13, pdf.js, KaTeX 0.19) y código sin partes sin uso.",
+        ],
+      },
+    ],
+    en: {
+      titulo: "Save as Word, with no templates, and your proofreader in one file",
+      grupos: [
+        {
+          nombre: "Save as Word",
+          cambios: [
+            "**Word button** in Home and in File, and the «Word document» type in **Save as**: Pyx compiles your document and converts it to `.docx` by itself.",
+            "**No templates or fixed styles**: it measures your PDF (page, margins, fonts, sizes, colours, indents and spacing) and builds Word's styles from it. It works for a paper, a report, a thesis or a book, with any class and packages.",
+            "It keeps the **structure and its numbering**, the **tables of contents** and lists of figures and tables (Word fields that update with F9), **cross-references** (`\\ref`, `\\eqref`, `\\pageref`, `\\cref`) as live links, **citations and the bibliography**, **footnotes**, lists, code and images.",
+            "**Editable Word equations**, numbered and aligned as in the PDF; **tables** with rules, merged cells, colours and a repeated header on long ones.",
+            "Your **macros** and those of the project's `.sty`/`.cls` files are expanded before converting; what Word cannot draw (TikZ, custom title pages) goes in as an **image cropped from the PDF itself**.",
+          ],
+        },
+        {
+          nombre: "Offline proofreading",
+          cambios: [
+            "**One file, `diccionario.txt`**, with your words, every grammar rule in Spanish and English (Pyx's and yours) and the switched-off warnings. Open it from Settings → Language checking and edit it like any text: `expression => fix | explanation`.",
+            "**New rules**: «could of», «then» for «than», «a»/«an», and Spanish ones such as «dequeísmo» or «haber si».",
+          ],
+        },
+        {
+          nombre: "Under the hood",
+          cambios: [
+            "**Code split into smaller modules** (compiler, PDF viewer, cells, kernel, Settings and the Rust side): Pyx does the same and is easier to maintain.",
+            "Includes **2.7.1**: a lighter start-up, up-to-date libraries (Vite 8, Tauri 2.13, pdf.js, KaTeX 0.19) and no unused code.",
+          ],
+        },
+      ],
+    },
+  },
+  {
     version: "2.7.0",
     fecha: "2026-12-10",
     titulo: "Tu IA con un botón, y escribiendo a la vez que tú",

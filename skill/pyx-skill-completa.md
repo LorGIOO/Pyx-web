@@ -1,5 +1,5 @@
 # Pyx — conocimiento completo para asistentes de IA (Claude, ChatGPT…)
-Este archivo reúne la skill de Pyx en un solo documento: súbelo como «conocimiento» de un GPT personalizado o de un proyecto, o pégalo como instrucciones. Versión 2.7. Web: https://lorgioo.github.io/Pyx-web/ · Código: https://github.com/LorGIOO/Pyx
+Este archivo reúne la skill de Pyx en un solo documento: súbelo como «conocimiento» de un GPT personalizado o de un proyecto, o pégalo como instrucciones. Versión 2.8. Web: https://lorgioo.github.io/Pyx-web/ · Código: https://github.com/LorGIOO/Pyx
 
 
 <!-- ===== SKILL.md ===== -->
@@ -152,7 +152,7 @@ de suponer: no inventes macros que la plantilla no define.
 - `referencia/funciones.md` — cuadernos y `.py` (`\pynotebook`, `\pyfile`), Excel/CSV (`\hoja`, `\celda`
   con el formato de Excel, celdas vacías o con error, referencias que siguen a su celda), conector de IA
   (MCP, chat local, cursor y marcas de la IA), carteles al pasar el ratón, notas `\todo`, panel «Por hacer», comparar versiones, motor, velocidad,
-  visor (modos, reglas), editor, archivos de configuración, actualizaciones y estructura interna.
+  visor (modos, reglas), editor, guardar como Word (.docx), corrector y diccionario.txt, archivos de configuración, actualizaciones y estructura interna.
 
 
 <!-- ===== referencia/sintaxis.md ===== -->
@@ -507,10 +507,16 @@ Prioridad: motor elegido para el documento (Configuración → Compilación) ›
 - **Botones de tabla** (añadir/quitar filas y columnas) en cualquier entorno con columnas: `tabular`, `tabularx`, `longtable`, `array`, entornos propios (`tablagris`…), columnas `P{1}{3}`, `@{}`, `>{…}`; respeta `\\[2pt]` y las celdas con `\celda`.
 - Comandos de símbolo dibujados: `\textordfeminine` → ª, `\S` → §, `\textdegree` → °… (vuelven al tocarlos; Configuración → Editor).
 - «Mis símbolos» (panel Σ): comandos propios y **símbolos desde un SVG** (se convierten en un comando dibujado con TikZ, del tamaño y color del texto; Pyx lo define al compilar).
-- Ortografía: «Añadir al diccionario» guarda en `diccionario.txt`.
+- **Corrector sin conexión (2.8): un solo `diccionario.txt`** (carpeta de configuración) con `[palabras]` («Agregar al diccionario»), `[gramática es]` y `[gramática en]` (una regla por línea: `expresión => corrección | explicación`; `a|b` = alternativas; la corrección es opcional) y `[desactivadas]` («No volver a marcar esto»). Pyx escribe en él sus reglas la primera vez; la persona las edita, borra o añade, y las versiones nuevas solo añaden las nuevas. Se abre en Configuración → Comprobación del lenguaje → «Abrir diccionario.txt»; al guardarlo se aplica.
 - Explorador (Abrir carpeta): arrastrar archivos a una carpeta los mueve (con el puntero: funciona en Windows; soltar en el hueco vacío = raíz); «Nuevo archivo/carpeta» de la cabecera crean en la carpeta seleccionada; F2 renombra; Supr a la papelera; Mayús+Alt+C copia la ruta, Ctrl+Mayús+Alt+C la relativa.
 - Pegar con clic derecho no pide permiso (Pyx lee el portapapeles).
 - Las pestañas abiertas vuelven al reabrir Pyx (Configuración → General → Restaurar la sesión).
+
+## Guardar como Word (.docx) (2.8)
+
+Botón **Word** en Inicio (grupo Compilación) y en Archivo, comando «Guardar como Word» de la paleta, o **Guardar como** con el tipo «Documento de Word». Pyx compila si hace falta y convierte el `.build.tex` (con los `\py{}` ya resueltos) usando el `.aux`, `.toc`, `.lof`, `.lot`, `.bbl`, el PDF y SyncTeX. **Sin plantillas**: mide el PDF (página, márgenes, fuentes, tamaños, colores, sangrías, espacios) y crea los estilos de Word; vale para cualquier clase y paquetes. Se conservan: estructura y numeración, índices (campos TOC, F9 en Word), `\ref`/`\eqref`/`\pageref`/`\cref` como campos REF/PAGEREF, citas y bibliografía (BibTeX/biblatex), notas al pie, listas, tablas (bordes, celdas combinadas, cabecera repetida en `longtable`), ecuaciones como **ecuaciones editables de Word** (OMML), imágenes, código y colores. Expande las macros del documento y de los `.sty`/`.cls` del proyecto. Lo que Word no dibuja (TikZ, portadas o cajas a medida) entra como imagen recortada del PDF. Los avisos salen al terminar. El `.docx` es una copia: los cambios en Word no vuelven al `.pltx`.
+
+Si la persona pide un Word: sugiérele este botón; no hace falta pandoc.
 
 ## Archivos de configuración
 
