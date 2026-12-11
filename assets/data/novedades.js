@@ -26,6 +26,9 @@ window.PYX_NOVEDADES = [
           "Se conservan la **estructura y su numeración**, los **índices** general, de figuras y de tablas (campos de Word que se actualizan con F9), las **referencias cruzadas** (`\\ref`, `\\eqref`, `\\pageref`, `\\cref`) como enlaces vivos, las **citas y la bibliografía**, las **notas al pie**, las listas, el código y las imágenes.",
           "**Ecuaciones editables de Word**, numeradas y alineadas como en el PDF; **tablas** con bordes, celdas combinadas, colores y cabecera repetida en las largas.",
           "Tus **macros** y las de los `.sty`/`.cls` del proyecto se expanden antes de convertir; lo que Word no dibuja (TikZ, portadas a medida) entra como **imagen recortada del propio PDF**.",
+          "**Entiende el contexto del proyecto**: rutas y tamaño real de las imágenes, color y grosor de las líneas de las tablas, colores de celdas y filas (también dentro de tus macros), el separador decimal del PDF, la **cabecera de página** con su logo, las **portadas con `\\includepdf`**, tus índices propios y cálculos con `\\fpeval`. Si redefines `\\section` o `\\caption`, se respeta su significado y el aspecto se mide en el PDF.",
+          "**Ventana de exportación**: la app no se bloquea. Muestra cada paso, el porcentaje y el tiempo, deja **Cancelar** y al terminar lista los avisos.",
+          "**Ayuda opcional de IA**: una casilla que pregunta a tu IA del chat (local o de un proveedor) solo por las órdenes que Pyx no reconoce. Sin ella, la exportación es completa igualmente.",
         ],
       },
       {
@@ -54,6 +57,9 @@ window.PYX_NOVEDADES = [
             "It keeps the **structure and its numbering**, the **tables of contents** and lists of figures and tables (Word fields that update with F9), **cross-references** (`\\ref`, `\\eqref`, `\\pageref`, `\\cref`) as live links, **citations and the bibliography**, **footnotes**, lists, code and images.",
             "**Editable Word equations**, numbered and aligned as in the PDF; **tables** with rules, merged cells, colours and a repeated header on long ones.",
             "Your **macros** and those of the project's `.sty`/`.cls` files are expanded before converting; what Word cannot draw (TikZ, custom title pages) goes in as an **image cropped from the PDF itself**.",
+            "**It understands the project's context**: image paths and real sizes, the colour and width of table rules, cell and row colours (even inside your macros), the PDF's decimal separator, the **page header** with its logo, **title pages made with `\\includepdf`**, your own contents lists and `\\fpeval` calculations. If you redefine `\\section` or `\\caption`, its meaning is kept and its look is measured in the PDF.",
+            "**Export window**: the app does not freeze. It shows each step, the percentage and the time, lets you **Cancel** and lists the warnings at the end.",
+            "**Optional AI help**: a box that asks your chat AI (local or from a provider) only about the commands Pyx does not recognise. Without it the export is just as complete.",
           ],
         },
         {
