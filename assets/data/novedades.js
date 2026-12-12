@@ -13,6 +13,62 @@
    ========================================================================== */
 window.PYX_NOVEDADES = [
   {
+    version: "2.8.1",
+    fecha: "2026-12-12",
+    titulo: "Tus \\celda siguen siempre a su celda, el PDF se guarda solo y Word con todos sus estilos",
+    grupos: [
+      {
+        nombre: "Excel: trazabilidad completa",
+        cambios: [
+          "**`\\celda` sigue siempre a su celda**: si borras o añades filas o columnas en Excel, Pyx reescribe la referencia en tu código (`\\celda{D44}` pasa a `\\celda{D43}`) en todos los archivos del proyecto, abiertos o no. Ya no hay que revisar cada `\\celda` tras cambiar el Excel.",
+          "**También si cortas y pegas la celda** en otro sitio de la hoja: Pyx recuerda su valor, el rótulo de su fila y la cabecera de su columna, y la encuentra aunque la hoja sea grande y el cambio pequeño (`\\celda{F2}` pasa a `\\celda{I11}`). Si solo cambias su valor, la referencia no se toca.",
+          "**Al guardar el libro en Excel** el documento se compila solo y las referencias se actualizan en el momento, aunque la compilación al escribir esté apagada. En los archivos abiertos, un solo Ctrl+Z lo deshace.",
+        ],
+      },
+      {
+        nombre: "PDF",
+        cambios: [
+          "**Guardar el PDF automáticamente**: nueva opción en *Configuración → Compilación → El PDF*. Activada, cada compilación deja `documento.pdf` junto a tu `.pltx`/`.tex`; desactivada (por defecto), lo descargas desde el visor como hasta ahora.",
+        ],
+      },
+      {
+        nombre: "Guardar como Word",
+        cambios: [
+          "**Todos los estilos en el panel de Estilos de Word**: Título 1 a Título 6 (también los niveles que tu documento no usa), Strong, Emphasis y el resto, cada uno con su **letra y su tamaño** explícitos para cambiarlos en «Modificar estilo».",
+          "**Interlineado y tamaños como en el PDF**: el texto, las notas, los pies de figura y los índices usan el **interlineado exacto de LaTeX** (con Latin Modern, Word abría 15,6 pt donde LaTeX pone 13,6 pt); los párrafos con fórmulas o imágenes se abren lo necesario, sin recortes. Las notas al pie usan el `\\footnotesize` real de la clase. Comprobado con artículos, informes, libros, KOMA-Script y un trabajo real.",
+          "Corregido: una `\\part` y una `\\section` en el mismo nivel ya no crean dos estilos «Título 1».",
+        ],
+      },
+    ],
+    en: {
+      titulo: "Your \\cell always follows its cell, the PDF saves itself and Word gets every style",
+      grupos: [
+        {
+          nombre: "Excel: full traceability",
+          cambios: [
+            "**`\\cell` always follows its cell**: if you delete or add rows or columns in Excel, Pyx rewrites the reference in your code (`\\cell{D44}` becomes `\\cell{D43}`) in every file of the project, open or not. No more checking every `\\cell` after changing the workbook.",
+            "**Also when you cut and paste the cell** elsewhere in the sheet: Pyx remembers its value, its row label and its column header, and finds it even when the sheet is large and the change small (`\\cell{F2}` becomes `\\cell{I11}`). Changing only its value leaves the reference alone.",
+            "**Saving the workbook in Excel** compiles the document by itself and updates the references right away, even with compile-while-typing off. In open files a single Ctrl+Z undoes it.",
+          ],
+        },
+        {
+          nombre: "PDF",
+          cambios: [
+            "**Save the PDF automatically**: new option in *Settings → Compilation → The PDF*. On, every compile leaves `document.pdf` next to your `.pltx`/`.tex`; off (the default), you download it from the viewer as before.",
+          ],
+        },
+        {
+          nombre: "Save as Word",
+          cambios: [
+            "**Every style in Word's Styles pane**: Heading 1 to Heading 6 (also the levels your document does not use), Strong, Emphasis and the rest, each with its **font and size** stated, ready to change in «Modify Style».",
+            "**Line spacing and sizes as in the PDF**: body text, notes, captions and contents use **LaTeX's exact line spacing** (with Latin Modern, Word opened 15.6 pt lines where LaTeX sets 13.6 pt); paragraphs with maths or images open up as needed, nothing is clipped. Footnotes use the class's real `\\footnotesize`. Checked with papers, reports, books, KOMA-Script and a real project.",
+            "Fixed: a `\\part` and a `\\section` on the same level no longer create two «Heading 1» styles.",
+          ],
+        },
+      ],
+    },
+  },
+  {
     version: "2.8.0",
     fecha: "2026-12-11",
     titulo: "Guardar como Word, sin plantillas, y tu corrector en un solo archivo",

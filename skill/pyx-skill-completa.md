@@ -1,7 +1,5 @@
 # Pyx — conocimiento completo para asistentes de IA (Claude, ChatGPT…)
-Este archivo reúne la skill de Pyx en un solo documento: súbelo como «conocimiento» de un GPT personalizado o de un proyecto, o pégalo como instrucciones. Versión 2.8. Web: https://lorgioo.github.io/Pyx-web/ · Código: https://github.com/LorGIOO/Pyx
-
-
+Este archivo reúne la skill de Pyx en un solo documento: súbelo como «conocimiento» de un GPT personalizado o de un proyecto, o pégalo como instrucciones. Versión 2.8.1. Web: https://lorgioo.github.io/Pyx-web/ · Código: https://github.com/LorGIOO/Pyx
 
 <!-- ===== SKILL.md ===== -->
 
@@ -158,7 +156,6 @@ de suponer: no inventes macros que la plantilla no define.
   con el formato de Excel, celdas vacías o con error, referencias que siguen a su celda), conector de IA
   (MCP, chat local, cursor y marcas de la IA), carteles al pasar el ratón, notas `\todo`, panel «Por hacer», comparar versiones, motor, velocidad,
   visor (modos, reglas), editor, guardar como Word (.docx), corrector y diccionario.txt, archivos de configuración, actualizaciones y estructura interna.
-
 
 <!-- ===== referencia/sintaxis.md ===== -->
 
@@ -346,7 +343,6 @@ significativas).
 - `% !TeX program = pdflatex` (o `xelatex`, `lualatex`) — motor del documento (por defecto
   xelatex; el ajuste por documento en Configuración tiene prioridad).
 
-
 <!-- ===== referencia/funciones.md ===== -->
 
 # Todo lo demás que hace Pyx (2.7)
@@ -391,6 +387,7 @@ El presupuesto total es de \celda{E8} euros, $x = \celda{E9}$.
 - **Tablas con columnas normales** (`l`, `c`, `r`, `p{…}`): no hacen falta columnas siunitx `S`/`P{…}{…}`/`Q{…}{…}` para los números. Filas escritas a mano conviven con las de `\celda`. (El texto de una celda va entre llaves `{muy bien}`, inofensivo en cualquier columna.)
 - **Vacías y con error no escriben nada (2.6)**: una celda vacía o con `#¡REF!`, `#¡DIV/0!`, `#N/A`, `#¡VALOR!`… **no pone nada en el PDF** (ni símbolo ni marca), como si estuviera en blanco. **Nunca detienen la compilación, el índice ni la tabla.** El aviso está en el editor: texto naranja junto al comando («E44 está vacía — no sale en el PDF»), cartel del ratón y lista de Problemas. Lo mismo para una dirección, hoja o archivo que no existe.
 - **Referencias ancladas (2.6)**: Pyx guarda una «foto» de cada hoja usada (solo huellas de los valores). Al compilar, si en Excel se insertaron o borraron filas/columnas, encuentra dónde fue cada celda y **reescribe la referencia en el documento** (`\celda{E44}` → `\celda{E45}`), también en capítulos cerrados. Mientras se escribe, el valor en gris avisa «ahora en E45 (se corrige al compilar)». Cambiar valores sin mover nada no toca ninguna referencia; con cambios masivos + filas movidas solo corrige lo seguro y lo dice el registro.
+- **Trazabilidad completa (2.8.1)**: de cada celda usada se recuerda también su valor, el **rótulo de su fila** (texto a la izquierda) y la **cabecera de su columna** (texto encima). Así se encuentra aunque la hoja sea grande y el cambio pequeño, y también si se **corta y pega** en otro sitio (`\celda{F2}` → `\celda{I11}`, se respetan los `$`). Editar el valor sin moverla no cambia la referencia. Pyx **vigila los libros** del documento: al guardar en Excel compila solo (aunque la compilación en vivo esté apagada) y reescribe todos los `\celda` afectados (abiertos en el editor con un solo Ctrl+Z; cerrados, en disco). La IA no tiene que «arreglar» referencias a mano tras cambios en el Excel.
 - **Condicional**: `\celdaif{A1}{>0.35}{sí}{no}` (`{no}` opcional): `> < >= <= = <>` con número o texto (`="muy bien"`, sin mayúsculas), `vacía`/`empty`, `no vacía`. Las ramas pueden llevar `\celda`.
 - El valor se ve en gris junto al comando en el editor (errores y vacías en naranja; en `\celdaif`, «valor prueba → sí/no»); al pasar el ratón, un cartel muestra lo que se imprimirá. Ctrl+clic abre Excel en esa celda. Sin subrayado azul.
 - Autocompletado de argumentos (2.6): dentro de `\celda[`/`\hoja[` se ofrecen las hojas del libro; en `\hoja{`, `\input{`, `\includegraphics{`, las rutas del proyecto.
@@ -519,7 +516,7 @@ Prioridad: motor elegido para el documento (Configuración → Compilación) ›
 
 ## Guardar como Word (.docx) (2.8)
 
-Botón **Word** en Inicio (grupo Compilación) y en Archivo, comando «Guardar como Word» de la paleta, o **Guardar como** con el tipo «Documento de Word». Pyx compila si hace falta y convierte el `.build.tex` (con los `\py{}` ya resueltos) usando el `.aux`, `.toc`, `.lof`, `.lot`, `.bbl`, el PDF y SyncTeX. **Sin plantillas**: mide el PDF (página, márgenes, fuentes, tamaños, colores, sangrías, espacios) y crea los estilos de Word; vale para cualquier clase y paquetes. Se conservan: estructura y numeración, índices (campos TOC, F9 en Word), `\ref`/`\eqref`/`\pageref`/`\cref` como campos REF/PAGEREF, citas y bibliografía (BibTeX/biblatex), notas al pie, listas, tablas (bordes, celdas combinadas, cabecera repetida en `longtable`), ecuaciones como **ecuaciones editables de Word** (OMML), imágenes, código y colores. Expande las macros del documento y de los `.sty`/`.cls` del proyecto. Fórmulas con Cambria Math (la letra de fórmulas de todo Word: se ven también en tablas y ecuaciones numeradas); en celdas, las sencillas (`$D_{50}$`, `$\rho_s$`, números) salen como texto con esa letra y las complejas como ecuación; `\exp`, `\ln`… toman su argumento entre paréntesis o corchetes; cada `\[…\]` y cada línea de `align` es un solo bloque; numeración con los signos del documento (`[1]`, `(1)`…). Índice como campo TOC de Word con el aspecto del PDF en los estilos TOC 1…n (sigue igual tras F9). Nunca «??»: una etiqueta sin definir se enlaza a la más parecida o muestra su nombre; los rótulos usan el nombre que imprime el PDF. TikZ/pgfplots: cada figura se compila aparte (paquete preview) a alta resolución y se comprueba que su texto (ejes, valores) coincide con el del PDF; si no, se usa la del PDF a esa resolución. Portadas o cajas a medida entran como imagen del PDF. Páginas en blanco de `\newpage` con `\null`/`\mbox{}` también en Word; numeración de páginas leída del PDF (sin número en portada e índice, romanos, 1 donde empieza el texto) con una sección de Word por tramo. Tablas centradas según el PDF, sin partirse (salvo las largas), rótulo pegado y líneas continuas. Entiende el contexto del proyecto: rutas y tamaño real de las imágenes, color y grosor de las líneas de las tablas, `\cellcolor`/`\rowcolor`/`\arrayrulecolor` (también dentro de macros), separador decimal tal como sale en el PDF, cabecera de página (texto e imágenes), portadas con `\includepdf`, índices propios (`\@starttoc`) y `\fpeval`. Si el usuario redefine órdenes de estructura (`\section`, `\caption`…) se respeta su significado y el aspecto se mide en el PDF. También: celdas de tabla con solo una fórmula, `\includepdf[pages={1,3-5}]` (busca también en `\graphicspath`), `siunitx` con `output-decimal-marker={,}` (en `\sisetup` o como opción del paquete) y columnas `S`, `\cref` en el idioma que se le da a `cleveref` (no el de babel) y `\crefname`, `\makecell`/`\thead`/`\shortstack`, `threeparttable`, `subfiles` (solo el cuerpo del subarchivo), `adjustbox`, `wrapfigure`. Exporta en una **ventana con progreso** (pasos, porcentaje, tiempo, Cancelar) sin bloquear la app. Opciones de la ventana: PDF de `\includepdf` como imagen (150/300/600 ppp) u omitidos; resolución de las figuras TikZ (300/600/1200 ppp); un solo .docx o uno por archivo de `\input`/`\include` («nombre - archivo.docx»). Casilla opcional **Ayuda de IA**: Pyx compara cada fórmula, tabla y entrada de bibliografía de Word con el PDF compilado (textos, valores, cifras) y solo pasa a la IA del chat lo que no coincide, con el texto del PDF como referencia; cada corrección se reconvierte y se compara otra vez, y solo se queda si Word queda más igual (hasta dos rondas, diciéndole a la IA lo que ya probó); los avisos dicen qué se corrigió y qué sigue distinto; también propone equivalentes para las órdenes desconocidas. Si la IA falla, se guarda la conversión normal y el motivo va a los avisos; sin IA la exportación es completa. Los avisos salen al terminar. El `.docx` es una copia: los cambios en Word no vuelven al `.pltx`.
+Botón **Word** en Inicio (grupo Compilación) y en Archivo, comando «Guardar como Word» de la paleta, o **Guardar como** con el tipo «Documento de Word». Pyx compila si hace falta y convierte el `.build.tex` (con los `\py{}` ya resueltos) usando el `.aux`, `.toc`, `.lof`, `.lot`, `.bbl`, el PDF y SyncTeX. **Sin plantillas**: mide el PDF (página, márgenes, fuentes, tamaños, colores, sangrías, espacios) y crea los estilos de Word; vale para cualquier clase y paquetes. Se conservan: estructura y numeración, índices (campos TOC, F9 en Word), `\ref`/`\eqref`/`\pageref`/`\cref` como campos REF/PAGEREF, citas y bibliografía (BibTeX/biblatex), notas al pie, listas, tablas (bordes, celdas combinadas, cabecera repetida en `longtable`), ecuaciones como **ecuaciones editables de Word** (OMML), imágenes, código y colores. Expande las macros del documento y de los `.sty`/`.cls` del proyecto. Fórmulas con Cambria Math (la letra de fórmulas de todo Word: se ven también en tablas y ecuaciones numeradas); en celdas, las sencillas (`$D_{50}$`, `$\rho_s$`, números) salen como texto con esa letra y las complejas como ecuación; `\exp`, `\ln`… toman su argumento entre paréntesis o corchetes; cada `\[…\]` y cada línea de `align` es un solo bloque; numeración con los signos del documento (`[1]`, `(1)`…). Índice como campo TOC de Word con el aspecto del PDF en los estilos TOC 1…n (sigue igual tras F9). Nunca «??»: una etiqueta sin definir se enlaza a la más parecida o muestra su nombre; los rótulos usan el nombre que imprime el PDF. TikZ/pgfplots: cada figura se compila aparte (paquete preview) a alta resolución y se comprueba que su texto (ejes, valores) coincide con el del PDF; si no, se usa la del PDF a esa resolución. Portadas o cajas a medida entran como imagen del PDF. Páginas en blanco de `\newpage` con `\null`/`\mbox{}` también en Word; numeración de páginas leída del PDF (sin número en portada e índice, romanos, 1 donde empieza el texto) con una sección de Word por tramo. Tablas centradas según el PDF, sin partirse (salvo las largas), rótulo pegado y líneas continuas. Entiende el contexto del proyecto: rutas y tamaño real de las imágenes, color y grosor de las líneas de las tablas, `\cellcolor`/`\rowcolor`/`\arrayrulecolor` (también dentro de macros), separador decimal tal como sale en el PDF, cabecera de página (texto e imágenes), portadas con `\includepdf`, índices propios (`\@starttoc`) y `\fpeval`. Si el usuario redefine órdenes de estructura (`\section`, `\caption`…) se respeta su significado y el aspecto se mide en el PDF. También: celdas de tabla con solo una fórmula, `\includepdf[pages={1,3-5}]` (busca también en `\graphicspath`), `siunitx` con `output-decimal-marker={,}` (en `\sisetup` o como opción del paquete) y columnas `S`, `\cref` en el idioma que se le da a `cleveref` (no el de babel) y `\crefname`, `\makecell`/`\thead`/`\shortstack`, `threeparttable`, `subfiles` (solo el cuerpo del subarchivo), `adjustbox`, `wrapfigure`. Exporta en una **ventana con progreso** (pasos, porcentaje, tiempo, Cancelar) sin bloquear la app. Opciones de la ventana: PDF de `\includepdf` como imagen (150/300/600 ppp) u omitidos; resolución de las figuras TikZ (300/600/1200 ppp); un solo .docx o uno por archivo de `\input`/`\include` («nombre - archivo.docx»). Casilla opcional **Ayuda de IA**: Pyx compara cada fórmula, tabla y entrada de bibliografía de Word con el PDF compilado (textos, valores, cifras) y solo pasa a la IA del chat lo que no coincide, con el texto del PDF como referencia; cada corrección se reconvierte y se compara otra vez, y solo se queda si Word queda más igual (hasta dos rondas, diciéndole a la IA lo que ya probó); los avisos dicen qué se corrigió y qué sigue distinto; también propone equivalentes para las órdenes desconocidas. Si la IA falla, se guarda la conversión normal y el motivo va a los avisos; sin IA la exportación es completa. **Estilos (2.8.1)**: el panel de Estilos de Word trae siempre Título 1–6 (también niveles no usados), Normal, Título, Descripción, Texto de nota al pie, TDC 1–6, Bibliografía, Código, Cita, Strong y Emphasis, y cada estilo de párrafo lleva **fuente y tamaño explícitos** (lo que muestra «Modificar estilo»). Interlineado **exacto** de LaTeX en texto, notas, rótulos, bibliografía e índices (Word abriría las líneas según la letra: Latin Modern 1,42 em); los párrafos con fórmulas, imágenes o letra mayor pasan a «al menos» para no recortarse. Notas al pie con el `\footnotesize` real de la clase. Los avisos salen al terminar. El `.docx` es una copia: los cambios en Word no vuelven al `.pltx`.
 
 Si la persona pide un Word: sugiérele este botón; no hace falta pandoc.
 
@@ -537,7 +534,6 @@ Pyx busca nuevas versiones en GitHub (también la **misma versión publicada de 
 - Código: Tauri 2 (Rust, `src-tauri/src`) + SolidJS (`js/`). Compilación: `js/compile/compiler.js` (orquesta celdas, copias `.build.tex`, guardas) y `src-tauri/src/latex.rs` (motor, pasadas, motor en pausa, vigilante). Visor: `js/pdf/preview.js`; anotaciones `js/pdf/annotate.js`; reglas `js/pdf/rulers*.js(x)`. Excel: `src-tauri/src/sheets.rs` + `js/compile/sheets.js` + `js/compile/excel-format.js`. Comparar: `js/compile/latex-diff.js`.
 - Carpeta de trabajo de cada proyecto: `%LOCALAPPDATA%\Pyx\build\<nombre>-<huella>\` (PDF, log, aux, SyncTeX, `.build.tex`, `pyx-mapas.json`). Nunca se editan los `.build.tex`.
 - Guardas inyectadas antes de `\begin{document}`: paquetes que faltan, `\py` vacío, archivos que no existen → recuadro «No encontrado», PDFs ilegibles → recuadro, `\FloatBarrier` antes de cada sección, notas al margen, símbolos SVG.
-
 
 <!-- ===== referencia/app.md ===== -->
 
@@ -599,7 +595,11 @@ Proyecto/
 **Carpeta de trabajo**: `%LOCALAPPDATA%\Pyx\build\<nombre>-<huella>\` (en Linux `~/.cache/Pyx`,
 en macOS `~/Library/Caches/Pyx`). Ahí están el PDF, el `.log`, el `.aux`, el SyncTeX, los
 `.build.tex` y `pyx-mapas.json`. Se empaqueta dentro del `.pltx` al guardar. Para exportar el
-PDF hay una acción explícita (copia).
+PDF hay una acción explícita (copia: «Guardar una copia del PDF» del visor). **2.8.1**: con
+*Configuración → Compilación → El PDF → «Guardar el PDF junto al documento al compilar»*
+(`autoSavePdf`, apagado por defecto) cada compilación copia el PDF junto al documento principal
+con su nombre (`Informe.pltx` → `Informe.pdf`); si está bloqueado por otro programa, solo avisa
+en el registro.
 
 ### Modos
 
@@ -707,7 +707,6 @@ Python 3 en el PATH (o elegido en Configuración → Python; la detección autom
 con numpy) y una distribución LaTeX con xelatex (MiKTeX en Windows). Paquetes habituales:
 `pip install numpy scipy matplotlib pandas sympy pint handcalcs openpyxl jinja2`.
 
-
 <!-- ===== referencia/kernel.md ===== -->
 
 # El kernel Python de Pyx
@@ -777,7 +776,6 @@ algunas garantías extra pensadas para memorias de cálculo.
   `python` es el mismo intérprete que muestra la barra de estado de Pyx (si hay varios Python
   instalados, `pip` a secas puede instalar en otro).
 - Tras instalar, reinicia el kernel (Ctrl+Alt+R) si la librería ya se había intentado importar.
-
 
 <!-- ===== referencia/problemas.md ===== -->
 
@@ -923,7 +921,6 @@ El vigilante detiene una pasada en bucle y lo explica al final del registro
   mostrar código usa `listings` (o `verbatim`).
 - Fuentes de `fontspec` que no existen en el sistema: instalar la fuente o cambiarla en la
   plantilla.
-
 
 <!-- ===== referencia/ejemplos.md ===== -->
 
@@ -1343,7 +1340,6 @@ anexo_planos = "\n".join(rf"\includepdf[pages=-, fitpaper=true]{{{p.as_posix()}}
   «No encontrado» / «PDF ilegible o incompleto» en su lugar y el resto compila.
 - Planos muy pesados ralentizan el motor y el visor: exporta los PDF con resolución razonable.
 
-
 <!-- ===== referencia/word-con-ia.md ===== -->
 
 # Subskill: exportar a Word «a pelo» con una IA
@@ -1409,6 +1405,12 @@ No conviertas nada hasta haber leído el proyecto entero. Haz un inventario:
 
 - **Estilos, no formato suelto**: Título 1/2/3 numerados como en el PDF, Normal con la fuente,
   tamaño, interlineado y sangría medidos, Descripción para rótulos, TDC 1…n para el índice.
+  Define **todos** los estilos (Título 1–6 aunque no se usen, Strong, Emphasis…) con fuente y
+  tamaño **explícitos** en cada uno, para que la persona los vea y cambie en el panel de Estilos.
+- **Interlineado exacto** (`w:lineRule="exact"`) con el de LaTeX en el texto: con «al menos»
+  Word abre la línea según la fuente (Latin Modern: 15,6 pt a 11 pt, LaTeX 13,6 pt). En párrafos
+  con fórmulas o imágenes, «al menos» para que no se recorten. Comprueba tamaños e interlineado
+  midiendo el PDF original y el Word renderizado.
 - **Índices** como campos de Word (`TOC \o "1-3" \h`, `TOC \c "Tabla"`), que se actualizan con F9.
 - **Referencias**: marcadores en cada etiqueta y campos `REF`/`PAGEREF`; rótulos con `SEQ` y el
   nombre que imprime el PDF («Tabla», «Cuadro», «Figura»). Nunca «??».
