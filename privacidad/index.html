@@ -10,8 +10,8 @@
   <link rel="icon" href="../assets/img/logo.svg" type="image/svg+xml">
   <link rel="icon" href="../assets/img/favicon-32.png" sizes="32x32" type="image/png">
   <script>try{var t=localStorage.getItem('pyx-tema');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-  <link rel="stylesheet" href="../assets/css/base.css?v=20261211a">
-  <link rel="stylesheet" href="../assets/css/doc.css?v=20261211a">
+  <link rel="stylesheet" href="../assets/css/base.css?v=20261223a">
+  <link rel="stylesheet" href="../assets/css/doc.css?v=20261223a">
   <link rel="alternate" hreflang="es" href="https://lorgioo.github.io/Pyx-web/privacidad/">
   <link rel="alternate" hreflang="en" href="https://lorgioo.github.io/Pyx-web/en/privacy/">
 </head>
@@ -49,14 +49,14 @@
 
 <div class="doc-layout single">
   <main class="doc-body legal" id="contenido">
-    <p class="updated">Última actualización: 16 de noviembre de 2026</p>
+    <p class="updated">Última actualización: 23 de diciembre de 2026</p>
 
     <div class="summary">
       <ul>
         <li><strong>Esta web</strong> no usa cookies, analítica ni recursos de terceros: las fuentes y las imágenes se sirven desde aquí. Solo recuerda en tu navegador el tema (claro u oscuro) si lo cambias.</li>
         <li><strong>Lo que escribes o pegas en las demostraciones</strong> se queda en tu navegador. No se envía a ningún sitio.</li>
-        <li><strong>La aplicación Pyx</strong> no tiene telemetría, informes de errores automáticos ni cuentas. Tus documentos no salen de tu equipo.</li>
-        <li>Pyx se conecta a Internet <strong>solo</strong> para buscar actualizaciones, preparar Python o <span class="latex">L<sup>a</sup>T<sub>e</sub>X</span> cuando lo pides, instalar una librería que falta y, si tú lo configuras, revisar el texto con LanguageTool.</li>
+        <li><strong>La aplicación Pyx</strong> no tiene telemetría, informes de errores automáticos ni cuentas. Tus documentos no salen de tu equipo, salvo que tú uses una IA en la nube.</li>
+        <li>Pyx se conecta a Internet <strong>solo</strong> para buscar actualizaciones, preparar Python o <span class="latex">L<sup>a</sup>T<sub>e</sub>X</span> cuando lo pides, instalar una librería que falta y, si tú lo configuras, revisar el texto con LanguageTool o usar un proveedor de IA con tu clave.</li>
       </ul>
     </div>
 
@@ -74,7 +74,7 @@
     <p>El laboratorio, el corrector, el autocompletado, el pegado de tablas y las anotaciones funcionan enteros en tu navegador, con JavaScript. Lo que escribes, pegas o dibujas no se guarda ni se envía, y desaparece al cerrar la página.</p>
 
     <h2 id="app">3. La aplicación Pyx</h2>
-    <p>Pyx funciona sin conexión. No pide registro, no envía estadísticas de uso ni informes de errores, y no lee ni sube tus documentos. Lo que escribes, tus datos y tus resultados se quedan en las carpetas de tus proyectos y en la carpeta de datos de Pyx en tu equipo: <code>%LOCALAPPDATA%\com.pyx.studio</code> en Windows y <code>~/.local/share/pyx</code> en Linux. Al desinstalar Pyx, el desinstalador ofrece borrar esa carpeta.</p>
+    <p>Pyx funciona sin conexión. No pide registro, no envía estadísticas de uso ni informes de errores, y no sube tus documentos a ningún sitio, salvo que tú uses una IA en la nube (ver la tabla). Lo que escribes, tus datos y tus resultados se quedan en las carpetas de tus proyectos y en la carpeta de datos de Pyx en tu equipo, donde también está el historial de cambios de tus archivos: <code>%LOCALAPPDATA%\com.pyx.studio</code> en Windows y <code>~/.local/share/pyx</code> en Linux. Al desinstalar Pyx, el desinstalador ofrece borrar esa carpeta.</p>
     <p>Estas son todas las conexiones que hace, y cuándo:</p>
     <div class="table-wrap">
       <table>
@@ -85,6 +85,8 @@
           <tr><td>Cuando Tectonic compila un documento que necesita paquetes de <span class="latex">L<sup>a</sup>T<sub>e</sub>X</span> que aún no tiene</td><td>Los servidores de paquetes de Tectonic</td><td>La petición de esos paquetes. El documento se compila en tu equipo.</td></tr>
           <tr><td>Al pulsar <span class="ui-btn">Instalar …</span> en una librería que falta, o al usar <code>pip</code> en el terminal de Pyx</td><td>PyPI</td><td>El nombre de la librería que se instala.</td></tr>
           <tr><td>Solo si escribes un servidor en <span class="menu">Configuración → Comprobación del lenguaje → Servidor de LanguageTool</span></td><td>El servidor que hayas escrito</td><td>El texto del documento, para revisarlo. Con tu propio servidor (<code>http://localhost:8081</code>) no sale de tu equipo; con el público (<code>api.languagetool.org</code>) lo recibe LanguageTool.</td></tr>
+          <tr><td>Solo si pones tu clave de un proveedor de IA (Claude, OpenAI, Gemini, Mistral, OpenRouter u otro servidor) en el chat</td><td>El proveedor que hayas elegido</td><td>Lo que escribes en el chat y lo que la IA lee de tu proyecto para responder: el documento abierto y los archivos que consulte. Con un modelo local (Ollama, LM Studio…) no sale de tu equipo.</td></tr>
+          <tr><td>Solo si conectas un asistente (Claude, Codex, Cursor…) desde <span class="menu">Inicio → IA → Conectar IA</span></td><td>Esa aplicación, dentro de tu equipo</td><td>Lo que el asistente pida leer. Lo que haga después con ello depende de su propia política.</td></tr>
           <tr><td>Con cuadernos de Jupyter vinculados</td><td>El Jupyter de tu propio equipo (<code>localhost</code>)</td><td>Nada sale del equipo.</td></tr>
         </tbody>
       </table>
@@ -112,6 +114,6 @@
   </div>
   <div class="endmark"><span>© <span data-year>2026</span> Pyx · Software libre</span><span>∎</span></div>
 </footer>
-<script src="../assets/js/common.js?v=20261211a"></script>
+<script src="../assets/js/common.js?v=20261223a"></script>
 </body>
 </html>

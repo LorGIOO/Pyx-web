@@ -530,6 +530,81 @@
   })();
 
   /* ------------------------------------------------------------------------
+     § 6 — Excel: \celda sigue a su celda
+     ------------------------------------------------------------------------ */
+  (function excel() {
+    const root = $('[data-xc]');
+    if (!root) return;
+    const grid = $('[data-xc-grid]', root), code = $('[data-xc-code]', root), pdf = $('[data-xc-pdf]', root), note = $('[data-xc-note]', root);
+    const [HOJA, CELDA, SI] = EN ? ['\\sheet', '\\cell', '\\cellif'] : ['\\hoja', '\\celda', '\\celdaif'];
+    const LIMIT = 20000;
+    const start = () => ({
+      dec: 2,
+      rows: [
+        { name: T('Excavación', 'Excavation'), q: 120, p: 8.5 },
+        { id: 'conc', name: T('Hormigón', 'Concrete'), q: 86, p: 112.4 },
+        { name: T('Acero', 'Steel'), q: 5400, p: 1.35 },
+      ],
+    });
+    const EXTRA = { name: T('Encofrado', 'Formwork'), q: 64, p: 24.75 };
+    let st = start(), refs = {};
+    const num = (x, d) => x.toLocaleString(EN ? 'en-GB' : 'es-ES', { minimumFractionDigits: d, maximumFractionDigits: d, useGrouping: 'always' });
+    const model = () => {
+      const last = st.rows.length + 1, conc = st.rows.findIndex((r) => r.id === 'conc');
+      const total = st.rows.reduce((s, r) => s + r.q * r.p, 0);
+      return { last, conc: st.rows[conc], total, r: { total: `D${last + 1}`, q: `B${conc + 2}`, range: `A2:D${last}` } };
+    };
+    const drawGrid = (fresh) => {
+      const m = model();
+      const cell = (i, k, v) => `<td class="in"><input class="xl-in" size="6" inputmode="decimal" value="${num(v, k === 'p' ? 2 : 0)}" data-i="${i}" data-k="${k}" aria-label="${esc(st.rows[i].name)}, ${k === 'p' ? T('precio', 'price') : T('cantidad', 'quantity')}"></td>`;
+      grid.innerHTML = `<table><thead><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th></tr></thead><tbody>
+        <tr><th>1</th><td>${T('Partida', 'Item')}</td><td class="n">${T('Cantidad', 'Quantity')}</td><td class="n">${T('Precio', 'Price')}</td><td class="n">${T('Importe', 'Amount')}</td></tr>
+        ${st.rows.map((r, i) => `<tr class="${fresh === i ? 'new' : ''}"><th>${i + 2}</th><td>${esc(r.name)}</td>${cell(i, 'q', r.q)}${cell(i, 'p', r.p)}<td class="n" data-amount="${i}">${num(r.q * r.p, st.dec)}</td></tr>`).join('')}
+        <tr class="total"><th>${m.last + 1}</th><td>Total</td><td></td><td></td><td class="n used" data-total>${num(m.total, st.dec)}</td></tr></tbody></table>`;
+    };
+    const drawDoc = () => {
+      const m = model(), old = refs; refs = m.r;
+      const total = num(m.total, st.dec), big = m.total > LIMIT;
+      const c = (s) => `<span class="tk-cmd">${s}</span>`, py = (s) => `<span class="tk-py">${s}</span>`;
+      const ref = (k) => `<span class="ref${old[k] && old[k] !== refs[k] ? ' moved' : ''}">${refs[k]}</span>`;
+      const g = (s) => `<span class="ghost"> = ${esc(s)}</span>`;
+      const yes = T('Necesita aprobación.', 'It needs approval.'), no = T('No necesita aprobación.', 'It needs no approval.');
+      code.innerHTML = [
+        `${py(HOJA)}{${T('presupuesto', 'budget')}.xlsx}`, '',
+        `${T('La obra cuesta', 'The works cost')} ${py(CELDA)}{${ref('total')}}${g(total)}~€,`,
+        `${T('con', 'with')} ${py(CELDA)}{${ref('q')}}${g(num(m.conc.q, 0))}~m$^3$ ${T('de hormigón.', 'of concrete.')}`,
+        `${py(SI)}{${ref('total')}}{&gt;${LIMIT}}{${yes}}{${no}}`, '',
+        `${c('\\begin')}{tabular}{lrrr}`, `  ${c('\\toprule')}`, `  ${py(CELDA)}{A1:D1} \\\\`, `  ${c('\\midrule')}`, `  ${py(CELDA)}{${ref('range')}}`, `  ${c('\\bottomrule')}`, `${c('\\end')}{tabular}`,
+      ].join('\n');
+      pdf.innerHTML = `<p>${T('La obra cuesta', 'The works cost')} <b>${total}</b>&nbsp;€, ${T('con', 'with')} <b>${num(m.conc.q, 0)}</b>&nbsp;m³ ${T('de hormigón.', 'of concrete.')} <b>${big ? yes : no}</b></p>
+        <table class="booktabs"><thead><tr><th style="text-align:left">${T('Partida', 'Item')}</th>${[T('Cantidad', 'Quantity'), T('Precio', 'Price'), T('Importe', 'Amount')].map((h) => `<th style="text-align:right">${h}</th>`).join('')}</tr></thead><tbody>${st.rows.map((r) => `<tr><td style="text-align:left">${esc(r.name)}</td>${[num(r.q, 0), num(r.p, 2), num(r.q * r.p, st.dec)].map((v) => `<td style="text-align:right">${v}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+      const moved = Object.keys(refs).filter((k) => old[k] && old[k] !== refs[k]).map((k) => `${old[k]} → ${refs[k]}`);
+      note.textContent = moved.length ? `✓ ${T('Referencias corregidas', 'References corrected')}: ${moved.join(' · ')}` : '';
+    };
+    const all = (fresh) => { drawGrid(fresh); drawDoc(); };
+    const add = $('[data-xc-add]', root), dec = $('[data-xc-dec]', root);
+    const labels = () => {
+      add.textContent = st.rows.includes(EXTRA) ? T('Borrar la fila', 'Delete the row') : T('Insertar una fila', 'Insert a row');
+      dec.textContent = st.dec ? T('Quitar los decimales', 'Remove the decimals') : T('Poner dos decimales', 'Show two decimals');
+    };
+    add.addEventListener('click', () => { const i = st.rows.indexOf(EXTRA); if (i < 0) st.rows.splice(1, 0, EXTRA); else st.rows.splice(i, 1); all(i < 0 ? 1 : -1); labels(); });
+    dec.addEventListener('click', () => { st.dec = st.dec ? 0 : 2; all(); labels(); });
+    $('[data-xc-reset]', root).addEventListener('click', () => { st = start(); refs = {}; all(); labels(); });
+    grid.addEventListener('input', (e) => {
+      const el = e.target, s = el.value.trim();
+      const n = Number(EN ? s.replace(/,/g, '') : s.replace(/\.(?=\d{3}(\D|$))/g, '').replace(',', '.'));
+      const ok = s !== '' && Number.isFinite(n) && n >= 0 && n < 1e7;
+      el.classList.toggle('bad', !ok);
+      if (!ok) return;
+      st.rows[+el.dataset.i] = Object.assign(st.rows[+el.dataset.i], { [el.dataset.k]: n });
+      $(`[data-amount="${el.dataset.i}"]`, grid).textContent = num(st.rows[+el.dataset.i].q * st.rows[+el.dataset.i].p, st.dec);
+      $('[data-total]', grid).textContent = num(model().total, st.dec);
+      drawDoc();
+    });
+    all();
+  })();
+
+  /* ------------------------------------------------------------------------
      § 6.1 — Corrector: rojo ortografía, azul puntuación, verde redacción
      ------------------------------------------------------------------------ */
   (function spell() {
@@ -1046,7 +1121,7 @@
     const fecha = new Date(`${v.fecha}T12:00:00`).toLocaleDateString(EN ? 'en-GB' : 'es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
     $('[data-news-title]').innerHTML = `Pyx ${esc(v.version)}. <em>${esc(v.titulo.split(':')[0])}.</em>`;
     box.insertAdjacentHTML('beforebegin', `<p class="eyebrow" style="margin:-36px 0 28px"><span>${esc(fecha)}</span><span class="n">${esc(v.titulo.includes(':') ? v.titulo.split(':').slice(1).join(':').trim() : '')}</span></p>`);
-    box.innerHTML = v.grupos.map((g) => `<div class="news-group"><h3>${esc(g.nombre)}</h3><ul>${g.cambios.slice(0, 4).map((c) => `<li>${md(c)}</li>`).join('')}</ul></div>`).join('');
+    box.innerHTML = v.grupos.slice(0, 4).map((g) => `<div class="news-group"><h3>${esc(g.nombre)}</h3><ul>${g.cambios.slice(0, 4).map((c) => `<li>${md(c)}</li>`).join('')}</ul></div>`).join('');
   })();
 
   /* ------------------------------------------------------------------------
@@ -1054,7 +1129,7 @@
      ------------------------------------------------------------------------ */
   (function detectOS() {
     const ua = (navigator.userAgentData?.platform || navigator.platform || '') + ' ' + navigator.userAgent;
-    const os = /win/i.test(ua) ? 'windows' : /mac/i.test(ua) && !/iphone|ipad/i.test(ua) ? 'mac' : /linux|x11/i.test(ua) && !/android/i.test(ua) ? 'linux' : null;
+    const os = /win/i.test(ua) ? 'windows' : /linux|x11/i.test(ua) && !/android/i.test(ua) ? 'linux' : null;
     if (os) $(`.dl-card[data-os="${os}"]`)?.classList.add('is-you');
   })();
 })();

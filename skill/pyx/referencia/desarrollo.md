@@ -25,7 +25,8 @@ js/main.jsx                 arranque del frontend, eventos entre ventanas (synct
 js/compile/compiler.js      orquesta la compilación (compileActive): celdas (ledger incremental),
                             \py/\pyif, copias .build.tex, motor. Partido en (2.8): roots.js (raíz
                             del documento), gather.js (árbol de \input), live-compile.js (compilar
-                            al escribir), show-pdf.js (mostrar el PDF), compile-control.js (cola,
+                            al escribir), run-python.js (ejecutar las celdas), read-sheets.js
+                            (\hoja/\celda), write-builds.js (las copias), show-pdf.js (mostrar el PDF), compile-control.js (cola,
                             cancelación, vigilante), compile-state.js (estado compartido: objeto C)
 js/compile/latex-bridge.js  transformaciones puras: findPyExprs, resolvePyIf, resolvePyText,
                             neutralizeCells (quita celdas / pone handcalcs + mapa de líneas),
@@ -48,18 +49,22 @@ js/editor/user-dictionary.js  diccionario.txt: [palabras], [gramática es|en] (e
 js/editor/ns-ledger.js      registro de lo que el kernel ya ejecutó (+ archivos leídos)
 js/editor/py-ghost.js       vista previa en gris de \py{}
 js/editor/commands.js       comandos del editor (forwardSearch = SyncTeX código → PDF)
-js/pdf/preview.js           visor PDF.js (geometría, ventana de páginas, carga); viewer-synctex.js
+js/pdf/preview.js           visor PDF.js (carga, zoom y ajuste); viewer-layout.js (geometría), viewer-render.js
+                            (páginas en pantalla y su dibujo), viewer-synctex.js
                             (enlaces, Ctrl+clic → synctexJump), viewer-nav.js (marcadores, páginas),
                             viewer-events.js, viewer-search.js, viewer-loupe.js, viewer-state.js (V)
 js/export/word.js           «Guardar como Word»: compila, lee el build y el PDF y escribe el .docx
                             (exportActiveToWord con onStep/signal/ai y las opciones includedPdfs,
-                            pdfDpi, figureDpi, split; aiOverrides pide equivalentes para las órdenes
-                            desconocidas; aiReview revisa fórmulas/tablas/bibliografía → mapa de
-                            correcciones «m|t|b\u0000original» → LaTeX que el conversor aplica)
+                            pdfDpi, figureDpi, split)
+js/export/word-ai.js        ayuda opcional de la IA (improveWithAi): equivalentes para las órdenes
+                            desconocidas y correcciones de fórmulas/tablas/bibliografía, un mapa
+                            «m|t|b\u0000original» → LaTeX; rehace la conversión con redo(), la
+                            compara con el PDF (review-check.js) y solo deja lo que mejora
 js/solid/components/WordExportDialog.jsx  ventana de exportación: opciones, progreso, Cancelar, IA
 js/export/docx/             el conversor LaTeX → .docx, sin plantillas: reader/macros (expande macros
                             y .sty/.cls locales), measure/pdf-probe/styles (estilos medidos del PDF),
-                            h-*.js (estructura, texto, listas, tablas, mates→OMML, refs, flotantes),
+                            h-*.js (estructura, texto, listas, tablas, tblr, mates→OMML, refs,
+                            flotantes, beamer),
                             synctex.js (recortes del PDF), figurePages en index.js (TikZ compilado
                             aparte con preview; sameText comprueba que es la misma figura del PDF),
                             ooxml.js/zip.js (el .docx, con la fuente matemática incrustada)
@@ -70,17 +75,19 @@ src-tauri/src/latex/        ejecución del motor (mod.rs): process, toolchain, e
                             chktex, tectonic, copies, pdf, diagnose; vigilante, Job Object,
                             cancelación, -recorder, -no-pdf/-draftmode, limpieza, SyncTeX
 src-tauri/src/sheets/, ai/, update/   también partidos en submódulos (xlsx, formulas, csv…)
-src-tauri/src/kernel.rs     proceso Python (kernel.py va INCRUSTADO con include_str!)
+src-tauri/src/kernel.rs     proceso Python (los capítulos de python/kernel van INCRUSTADOS)
 src-tauri/src/pltx.rs       leer/escribir el contenedor .pltx (zip)
 src-tauri/src/workspace.rs  árbol de archivos
-src-tauri/python/kernel.py  el kernel (protocolo JSON por descriptores privados, _fmt de \py,
-                            módulo pyx, handcalcs, restauración de estado, read tracking)
+src-tauri/python/kernel/    el kernel en capítulos numerados que se unen en un solo script (kernel.rs;
+                            test/kernel-file.js en las pruebas): protocolo JSON por descriptores
+                            privados (01), módulo pyx (02), _fmt de \py (05), cuadernos (07, 08), handcalcs, restauración de estado, read tracking)
 js/mcp/tools.js             herramientas del servidor MCP (callTool(name, args, quién)); el servidor es
                             src-tauri/src/mcp.rs (HTTP + puente stdio que abre Pyx si está cerrado)
-src-tauri/src/ai.rs         conector: escribe Pyx en la config de cada app de IA, la abre/cierra,
+src-tauri/src/ai/           conector: escribe Pyx en la config de cada app de IA, la abre/cierra,
                             sondea servidores locales (/v1/models) y hace el streaming HTTP del chat
-js/ai/                      catalog (apps), connector (servidor, conectar y abrir), chat (bucle
-                            OpenAI con tool calling), chat-store, marks-commands, diff (por líneas)
+js/ai/                      catalog (apps), connector (servidor, conectar y abrir), transport (peticiones,
+                            formato OpenAI y el nativo de Ollama, errores), chat (bucle de
+                            herramientas; también lo usa Word), chat-store, marks-commands, diff (por líneas)
 js/editor/ai-marks.js       cursor y marcas de la IA (StateField: se mapean con las ediciones del
                             usuario); setup.js: applyAiChanges/acceptAi/revertAi (fuera del historial)
 js/solid/components/AiDialog.jsx, AiChat.jsx   la ventana «Conectar una IA» y el panel de chat
@@ -153,7 +160,7 @@ abre la app (no lo lances en pruebas automáticas).
 ## Probar un cambio sin la app
 
 Patrón probado: un script Node en el scratchpad que importa las funciones reales del repo
-(`js/editor/cell-parse.js`, `js/compile/latex-bridge.js`), lanza `python -u kernel.py` con
+(`js/editor/cell-parse.js`, `js/compile/latex-bridge.js`), lanza `python -u` con los capítulos del kernel unidos (test/kernel-file.js) y
 `MPLBACKEND=Agg`, ejecuta las celdas y los `evals` por el protocolo, construye el `.build.tex`
 como `compiler.js` y lo compila con `xelatex -output-directory=…` desde una copia del proyecto.
 Para ver el PDF, PyMuPDF (`fitz`) → PNG y leer la imagen.
@@ -171,7 +178,7 @@ Para ver el PDF, PyMuPDF (`fitz`) → PNG y leer la imagen.
 - El scratchpad puede vaciarse entre sesiones: recrea lo que necesites.
 - Pruebas Rust que usan el estado global del motor deben serializarse (mutex `engine_turn`).
 - Al comprobar procesos con PowerShell, excluye el propio PowerShell del recuento.
-- `kernel.py` y el Rust van dentro del binario: el usuario necesita **reconstruir/reinstalar**
+- El kernel y el Rust van dentro del binario: el usuario necesita **reconstruir/reinstalar**
   la app para notar cambios en ellos; el frontend también se empaqueta en el instalador.
 
 ## Pendiente conocido (a fecha de esta skill)

@@ -10,8 +10,8 @@
   <link rel="icon" href="../assets/img/logo.svg" type="image/svg+xml">
   <link rel="icon" href="../assets/img/favicon-32.png" sizes="32x32" type="image/png">
   <script>try{var t=localStorage.getItem('pyx-tema');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-  <link rel="stylesheet" href="../assets/css/base.css?v=20261211a">
-  <link rel="stylesheet" href="../assets/css/doc.css?v=20261211a">
+  <link rel="stylesheet" href="../assets/css/base.css?v=20261223a">
+  <link rel="stylesheet" href="../assets/css/doc.css?v=20261223a">
   <link rel="alternate" hreflang="es" href="https://lorgioo.github.io/Pyx-web/skill/">
   <link rel="alternate" hreflang="en" href="https://lorgioo.github.io/Pyx-web/en/ai-skill/">
 </head>
@@ -48,7 +48,7 @@
 <div class="doc-layout single">
   <main class="doc-body" id="contenido">
     <div class="summary">
-      <p style="margin:0"><strong>Descargas</strong> (versión 2.8.1):
+      <p style="margin:0"><strong>Descargas</strong> (versión 2.9.0):
         <a href="pyx-skill.zip" download>skill para Claude (pyx-skill.zip)</a> ·
         <a href="pyx-skill-completa.md" download>todo en un archivo para ChatGPT u otros (pyx-skill-completa.md)</a> ·
         <a href="pyx/SKILL.md">ver SKILL.md</a></p>
@@ -79,7 +79,7 @@
       <li><strong>Claude</strong> (app de escritorio): en su tarjeta, <strong>Conectar y abrir</strong>. Si estaba abierto, Pyx lo reinicia (te pregunta antes). Pyx aparece entre las herramientas de Claude.</li>
       <li><strong>ChatGPT</strong>: su app no admite servidores locales, así que se usa <strong>Codex</strong> con tu cuenta de ChatGPT: tarjeta «ChatGPT · Codex» → <strong>Conectar y abrir</strong> (si no lo tienes, <strong>Descargar</strong>).</li>
       <li><strong>Claude Code, Gemini CLI, Cursor, VS Code, Windsurf, LM Studio, Jan, AnythingLLM</strong>: lo mismo, desde su tarjeta.</li>
-      <li><strong>Modelo local</strong> (Ollama, LM Studio, Jan, llama.cpp…): <strong>Inicio → IA → Chat</strong> (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>A</kbd>), elige el modelo detectado y escribe. Mejor uno que sepa usar herramientas: qwen2.5, llama3.1, mistral-nemo, gpt-oss.</li>
+      <li><strong>Modelo local</strong> (Ollama, LM Studio, Jan, llama.cpp…): <strong>Inicio → IA → Chat</strong> (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>A</kbd>), elige el modelo detectado y escribe. Mejor uno que sepa usar herramientas: qwen3 (de 4B en adelante), gpt-oss, llama3.1, mistral-nemo. También puedes usar tu clave de Claude, OpenAI, Gemini, Mistral u OpenRouter.</li>
       <li>Para quitarlo, <strong>Desconectar</strong> en la tarjeta; para ocultarlo todo, Configuración → General → «Mostrar el conector de IA».</li>
     </ol>
     <h3 id="mcp">Qué puede hacer la IA dentro de Pyx (servidor MCP)</h3>
@@ -92,7 +92,7 @@
     </ul>
 
     <h2 id="que-es">Qué es Pyx (lo primero que aprende la IA)</h2>
-    <p>Pyx es un editor de <strong>LaTeX con celdas de Python</strong> al estilo Jupyter, para Windows, macOS y Linux. El cálculo y el documento viven en el mismo archivo (<code>.pltx</code>, o un <code>.tex</code> con celdas): las celdas calculan, <code>\py{}</code> pone los resultados en el texto y al compilar sale un PDF con los números ya calculados. Cambias un dato y todo el informe se recalcula. Se usa sobre todo para memorias de cálculo de ingeniería, informes técnicos y trabajos académicos.</p>
+    <p>Pyx es un editor de <strong>LaTeX con celdas de Python</strong> al estilo Jupyter, para Windows y Linux. El cálculo y el documento viven en el mismo archivo (<code>.pltx</code>, o un <code>.tex</code> con celdas): las celdas calculan, <code>\py{}</code> pone los resultados en el texto y al compilar sale un PDF con los números ya calculados. Cambias un dato y todo el informe se recalcula. Se usa sobre todo para memorias de cálculo de ingeniería, informes técnicos y trabajos académicos.</p>
 
     <h2 id="sintaxis">La sintaxis</h2>
 <pre><code>%#python
@@ -163,6 +163,6 @@ Total: \celda{E8} €.                   % con el formato de la celda</code></pr
   </div>
   <div class="endmark"><span>© <span data-year>2026</span> Pyx · Software libre</span><span>∎</span></div>
 </footer>
-<script src="../assets/js/common.js?v=20261211a"></script>
+<script src="../assets/js/common.js?v=20261223a"></script>
 </body>
 </html>

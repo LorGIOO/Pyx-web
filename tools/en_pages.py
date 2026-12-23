@@ -53,14 +53,14 @@ PRIVACY = '''<header class="page-head">
 
 <div class="doc-layout single">
   <main class="doc-body legal" id="contenido">
-    <p class="updated">Last updated: 22 November 2026</p>
+    <p class="updated">Last updated: 23 December 2026</p>
 
     <div class="summary">
       <ul>
         <li><strong>This website</strong> uses no cookies, analytics or third-party resources: fonts and images are served from here. It only remembers the theme (light or dark) in your browser if you change it.</li>
         <li><strong>What you type or paste in the demos</strong> stays in your browser. It is not sent anywhere.</li>
-        <li><strong>The Pyx application</strong> has no telemetry, automatic error reports or accounts. Your documents do not leave your computer.</li>
-        <li>Pyx connects to the Internet <strong>only</strong> to look for updates, set up Python or <span class="latex">L<sup>a</sup>T<sub>e</sub>X</span> when you ask, install a missing library and, if you configure it, check the text with LanguageTool.</li>
+        <li><strong>The Pyx application</strong> has no telemetry, automatic error reports or accounts. Your documents do not leave your computer unless you use a cloud AI.</li>
+        <li>Pyx connects to the Internet <strong>only</strong> to look for updates, set up Python or <span class="latex">L<sup>a</sup>T<sub>e</sub>X</span> when you ask, install a missing library and, if you configure it, check the text with LanguageTool or use an AI provider with your key.</li>
       </ul>
     </div>
 
@@ -78,7 +78,7 @@ PRIVACY = '''<header class="page-head">
     <p>The lab, the spell checker, completion, table pasting and annotations run entirely in your browser, with JavaScript. What you type, paste or draw is neither saved nor sent, and it disappears when you close the page.</p>
 
     <h2 id="app">3. The Pyx application</h2>
-    <p>Pyx works offline. It asks for no registration, sends no usage statistics or error reports, and neither reads nor uploads your documents. What you write, your data and your results stay in your project folders and in Pyx’s data folder on your computer: <code>%LOCALAPPDATA%\\com.pyx.studio</code> on Windows and <code>~/.local/share/pyx</code> on Linux. The settings are kept in <code>%APPDATA%\\Pyx\\config.json</code> (<code>~/.config/Pyx</code> on Linux). When you uninstall Pyx, the uninstaller offers to delete the data folder.</p>
+    <p>Pyx works offline. It asks for no registration, sends no usage statistics or error reports, and does not upload your documents anywhere, unless you use a cloud AI (see the table). What you write, your data and your results stay in your project folders and in Pyx’s data folder on your computer: <code>%LOCALAPPDATA%\\com.pyx.studio</code> on Windows and <code>~/.local/share/pyx</code> on Linux. The settings are kept in <code>%APPDATA%\\Pyx\\config.json</code> (<code>~/.config/Pyx</code> on Linux). When you uninstall Pyx, the uninstaller offers to delete the data folder.</p>
     <p>These are all the connections it makes, and when:</p>
     <div class="table-wrap">
       <table>
@@ -89,6 +89,8 @@ PRIVACY = '''<header class="page-head">
           <tr><td>When Tectonic compiles a document that needs <span class="latex">L<sup>a</sup>T<sub>e</sub>X</span> packages it does not have yet</td><td>Tectonic’s package servers</td><td>The request for those packages. The document is compiled on your computer.</td></tr>
           <tr><td>When you press <span class="ui-btn">Install …</span> for a missing library, or use <code>pip</code> in Pyx’s terminal</td><td>PyPI</td><td>The name of the library being installed.</td></tr>
           <tr><td>Only if you type a server in <span class="menu">Settings → Proofing → LanguageTool server</span></td><td>The server you typed</td><td>The document’s text, to check it. With your own server (<code>http://localhost:8081</code>) it does not leave your computer; with the public one (<code>api.languagetool.org</code>) LanguageTool receives it.</td></tr>
+          <tr><td>Only if you enter your key for an AI provider (Claude, OpenAI, Gemini, Mistral, OpenRouter or another server) in the chat</td><td>The provider you chose</td><td>What you type in the chat and what the AI reads from your project to answer: the open document and the files it looks up. With a local model (Ollama, LM Studio…) nothing leaves your computer.</td></tr>
+          <tr><td>Only if you connect an assistant (Claude, Codex, Cursor…) from <span class="menu">Home → AI → Connect AI</span></td><td>That application, inside your computer</td><td>What the assistant asks to read. What it does with it afterwards depends on its own policy.</td></tr>
           <tr><td>With linked Jupyter notebooks</td><td>The Jupyter on your own computer (<code>localhost</code>)</td><td>Nothing leaves the computer.</td></tr>
         </tbody>
       </table>

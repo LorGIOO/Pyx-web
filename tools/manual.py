@@ -29,15 +29,15 @@ RAIZ = Path(__file__).resolve().parent.parent
 # Valores que calcularon las celdas del manual la última vez que se compiló.
 # Si el manual cambia de versión, basta con actualizarlos aquí.
 VALORES_PY = {
-    "fecha": "14 de noviembre de 2026",
-    "mes_anio": "noviembre de 2026",
-    "version_python": "3.13.7",
-    "version_numpy": "2.3.4",
+    "fecha": "23 de diciembre de 2026",
+    "mes_anio": "diciembre de 2026",
+    "version_python": "3.13.18",
+    "version_numpy": "2.5.5",
     'f"{flecha:.2f}"': "7.69",
     'f"{admisible:.1f}"': "10.0",
 }
 VALORES_PYIF = {"flecha <= admisible": True}
-VALORES_PY_EN = dict(VALORES_PY, fecha="November 22, 2026", mes_anio="November 2026")
+VALORES_PY_EN = dict(VALORES_PY, fecha="December 23, 2026", mes_anio="December 2026")
 
 # --en: the English manual (manual-pyx-en.pltx) into en/manual/.
 EN = "--en" in sys.argv
@@ -583,7 +583,7 @@ class Conversor:
                 mm = re.match(r"([\d.]+)\\linewidth", ancho)
                 if mm:
                     estilo = f' style="max-width:{float(mm.group(1)) * 100:.0f}%"'
-            src = ("../../assets/img/" if EN else "../assets/img/") + archivo.replace(".png", ".webp")
+            src = ("../../assets/img/en/" if EN else "../assets/img/") + archivo.replace(".png", ".webp")
             imgs.append(f'<img src="{src}" alt="{html.escape(plano(pie))}" loading="lazy" decoding="async"{estilo}>')
         return (f'{BLOQUE}<figure class="shot" id="{ident}"><button class="shot-zoom" type="button" aria-label="{L('Ampliar la imagen', 'Enlarge the image')}">'
                 f'{"".join(imgs)}</button><figcaption><span class="fig-num">{L("Figura", "Figure")} {num}</span> {pie}</figcaption></figure>{BLOQUE}')
@@ -599,7 +599,7 @@ class Conversor:
                 archivo, src = "flecha", ("../../assets/img/flecha-en.png" if EN else "../assets/img/flecha.png")
             else:
                 archivo = img.split("/")[-1]
-                src = ("../../assets/img/" if EN else "../assets/img/") + archivo.replace(".png", ".webp")
+                src = ("../../assets/img/en/" if EN else "../assets/img/") + archivo.replace(".png", ".webp")
             self.figura += 1
             num = f"{self.capitulo}.{self.figura}"
             ident = self.nuevo_id("fig-" + slug(archivo.rsplit(".", 1)[0]))

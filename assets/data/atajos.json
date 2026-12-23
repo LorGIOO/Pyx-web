@@ -68,6 +68,37 @@
  {
   "grupo": "Archivo",
   "teclas": [
+   "Alt",
+   "F"
+  ],
+  "texto": "Alt+F",
+  "accion": "Menú Archivo"
+ },
+ {
+  "grupo": "Archivo",
+  "teclas": [
+   "Ctrl",
+   "Alt",
+   "Mayús",
+   "D",
+   "P"
+  ],
+  "texto": "Ctrl+Alt+Mayús+D / P",
+  "accion": "Exportar a Word / a PDF"
+ },
+ {
+  "grupo": "Archivo",
+  "teclas": [
+   "Ctrl",
+   "Alt",
+   "V"
+  ],
+  "texto": "Ctrl+Alt+V",
+  "accion": "Comparar versiones"
+ },
+ {
+  "grupo": "Archivo",
+  "teclas": [
    "Ctrl",
    ","
   ],
@@ -412,6 +443,27 @@
   "teclas": [
    "Ctrl",
    "Alt",
+   "Mayús",
+   "W"
+  ],
+  "texto": "Ctrl+Alt+Mayús+W",
+  "accion": "Sacar la pestaña a otra ventana, o devolverla"
+ },
+ {
+  "grupo": "Vista",
+  "teclas": [
+   "Ctrl",
+   "Mayús",
+   "H"
+  ],
+  "texto": "Ctrl+Mayús+H",
+  "accion": "Panel Historial de cambios"
+ },
+ {
+  "grupo": "Vista",
+  "teclas": [
+   "Ctrl",
+   "Alt",
    "Z"
   ],
   "texto": "Ctrl+Alt+Z",
@@ -535,13 +587,81 @@
   "accion": "Insertarla como figura"
  },
  {
-  "grupo": "Vista",
+  "grupo": "Visor y anotaciones",
+  "teclas": [
+   "Alt",
+   "G"
+  ],
+  "texto": "Alt+G",
+  "accion": "Abrir o cerrar la barra de anotar"
+ },
+ {
+  "grupo": "Visor y anotaciones",
+  "teclas": [
+   "Alt",
+   "1",
+   "9"
+  ],
+  "texto": "Alt+1…9",
+  "accion": "Seleccionar, resaltar, subrayar, tachar, lápiz, rotulador, cuadro de texto, comentario y borrador"
+ },
+ {
+  "grupo": "Visor y anotaciones",
+  "teclas": [
+   "Mayús"
+  ],
+  "texto": "Mayús al trazar",
+  "accion": "Línea recta"
+ },
+ {
+  "grupo": "Visor y anotaciones",
+  "teclas": [
+   "Alt",
+   "Mayús",
+   "S",
+   "I",
+   "T"
+  ],
+  "texto": "Alt+Mayús+S / I / T",
+  "accion": "Regla / escuadra / transportador"
+ },
+ {
+  "grupo": "Visor y anotaciones",
+  "teclas": [
+   "Alt",
+   "L",
+   "Alt",
+   "V"
+  ],
+  "texto": "Alt+L / Alt+V",
+  "accion": "Lista de comentarios / mostrarlos u ocultarlos"
+ },
+ {
+  "grupo": "Visor y anotaciones",
+  "teclas": [
+   "Alt",
+   "I"
+  ],
+  "texto": "Alt+I",
+  "accion": "Modo noche"
+ },
+ {
+  "grupo": "Visor y anotaciones",
+  "teclas": [
+   "Alt",
+   "Z"
+  ],
+  "texto": "Alt+Z",
+  "accion": "Ampliar el visor"
+ },
+ {
+  "grupo": "Visor y anotaciones",
   "teclas": [],
   "texto": "Botón derecho + arrastrar en el PDF",
   "accion": "Mover la página"
  },
  {
-  "grupo": "Vista",
+  "grupo": "Visor y anotaciones",
   "teclas": [
    "Ctrl"
   ],
@@ -559,6 +679,12 @@
   "teclas": [],
   "texto": "Nuevo documento",
   "accion": "Ctrl+N"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Abrir el menú Archivo",
+  "accion": "Alt+F"
  },
  {
   "grupo": "",
@@ -587,6 +713,18 @@
  {
   "grupo": "",
   "teclas": [],
+  "texto": "Guardar como Word (.docx)",
+  "accion": "Ctrl+Alt+Mayús+D"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Exportar el PDF",
+  "accion": "Ctrl+Alt+Mayús+P"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
   "texto": "Guardar todo",
   "accion": "Ctrl+Alt+S"
  },
@@ -600,7 +738,7 @@
   "grupo": "",
   "teclas": [],
   "texto": "Comparar versiones",
-  "accion": ""
+  "accion": "Ctrl+Alt+V"
  },
  {
   "grupo": "",
@@ -612,13 +750,43 @@
   "grupo": "",
   "teclas": [],
   "texto": "Pestaña siguiente",
-  "accion": "Ctrl+PageDown"
+  "accion": "Ctrl+AvPág"
  },
  {
   "grupo": "",
   "teclas": [],
   "texto": "Pestaña anterior",
-  "accion": "Ctrl+PageUp"
+  "accion": "Ctrl+RePág"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Deshacer",
+  "accion": "Ctrl+Z"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Rehacer",
+  "accion": "Ctrl+Y"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Cortar",
+  "accion": "Ctrl+X"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Copiar",
+  "accion": "Ctrl+C"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Pegar",
+  "accion": "Ctrl+V"
  },
  {
   "grupo": "",
@@ -647,8 +815,206 @@
  {
   "grupo": "",
   "teclas": [],
+  "texto": "Comentar o descomentar",
+  "accion": "Ctrl+T"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Subir la línea o la celda",
+  "accion": "Alt+\\uparrow"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Bajar la línea o la celda",
+  "accion": "Alt+\\downarrow"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Otro cursor en la línea de arriba",
+  "accion": "Ctrl+Alt+\\uparrow"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Otro cursor en la línea de abajo",
+  "accion": "Ctrl+Alt+\\downarrow"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Volver a la posición anterior",
+  "accion": "Alt+\\leftarrow"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Ir a la posición siguiente",
+  "accion": "Alt+\\rightarrow"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Poner o quitar un marcador",
+  "accion": "Ctrl+F2"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Marcador siguiente",
+  "accion": "F2"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Marcador anterior",
+  "accion": "Mayús+F2"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Problema siguiente",
+  "accion": "F8"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Problema anterior",
+  "accion": "Mayús+F8"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Lista de problemas",
+  "accion": "Ctrl+Mayús+M"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
   "texto": "Alinear la tabla en el código (todas, fuera de una)",
   "accion": "Alt+Mayús+F"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Añadir fila",
+  "accion": "Ctrl+Alt+Mayús+F"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Añadir columna",
+  "accion": "Ctrl+Alt+Mayús+C"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Eliminar fila",
+  "accion": "Ctrl+Alt+Mayús+X"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Eliminar columna",
+  "accion": "Ctrl+Alt+Mayús+Y"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Línea horizontal",
+  "accion": "Ctrl+Alt+Mayús+H"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Columna a la izquierda",
+  "accion": "Ctrl+Alt+Mayús+L"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Columna centrada",
+  "accion": "Ctrl+Alt+Mayús+M"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Columna a la derecha",
+  "accion": "Ctrl+Alt+Mayús+R"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Negrita",
+  "accion": "Ctrl+B"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Cursiva",
+  "accion": "Ctrl+I"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Subrayado",
+  "accion": "Ctrl+U"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Tachado",
+  "accion": "Alt+Mayús+X"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Subíndice de texto",
+  "accion": "Alt+Mayús+J"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Superíndice de texto",
+  "accion": "Alt+Mayús+H"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "MAYÚSCULAS",
+  "accion": "Alt+Mayús+U"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "minúsculas",
+  "accion": "Alt+Mayús+L"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Tipo oración (solo la inicial)",
+  "accion": "—"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Cada Palabra En Mayúscula",
+  "accion": "—"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "aLTERNAR mAYÚS/minús",
+  "accion": "—"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Envolver en un entorno",
+  "accion": "Alt+Mayús+B"
  },
  {
   "grupo": "",
@@ -667,6 +1033,60 @@
   "teclas": [],
   "texto": "Insertar archivo (Excel, cuaderno, PDF)",
   "accion": "Ctrl+Alt+Mayús+A"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Fórmula en línea $$",
+  "accion": "Alt+M"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Fórmula en línea ()",
+  "accion": "Alt+Mayús+M"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Fórmula independiente []",
+  "accion": "Alt+E"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Subíndice",
+  "accion": "Alt+B"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Superíndice",
+  "accion": "Alt+P"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Raíz",
+  "accion": "Alt+R"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Fracción",
+  "accion": "Alt+Q"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Fracción grande (dfrac)",
+  "accion": "Alt+Mayús+D"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Matriz (array)",
+  "accion": "Alt+A"
  },
  {
   "grupo": "",
@@ -707,6 +1127,30 @@
  {
   "grupo": "",
   "teclas": [],
+  "texto": "Limpiar las salidas",
+  "accion": "Ctrl+Alt+X"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Ocultar o mostrar las salidas",
+  "accion": "Ctrl+Alt+H"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Minimizar o expandir todas las celdas",
+  "accion": "Ctrl+Alt+G"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Macro 19",
+  "accion": "Alt+Mayús+19"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
   "texto": "Compilar y ver",
   "accion": "Ctrl+Mayús+B"
  },
@@ -720,13 +1164,13 @@
   "grupo": "",
   "teclas": [],
   "texto": "Detener la compilación",
-  "accion": ""
+  "accion": "Ctrl+Alt+Mayús+S"
  },
  {
   "grupo": "",
   "teclas": [],
   "texto": "Compilar al escribir (alternar)",
-  "accion": ""
+  "accion": "Ctrl+Alt+W"
  },
  {
   "grupo": "",
@@ -767,6 +1211,18 @@
  {
   "grupo": "",
   "teclas": [],
+  "texto": "Cerrar el panel del editor",
+  "accion": "Ctrl+Alt+N"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Sacar la pestaña a otra ventana / devolverla",
+  "accion": "Ctrl+Alt+Mayús+W"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
   "texto": "Mostrar/ocultar la barra lateral",
   "accion": "Ctrl+Alt+B"
  },
@@ -803,19 +1259,241 @@
  {
   "grupo": "",
   "teclas": [],
-  "texto": "Visor: continuo → una página → dos páginas",
-  "accion": ""
+  "texto": "Panel: Historial de cambios",
+  "accion": "Ctrl+Mayús+H"
  },
  {
   "grupo": "",
   "teclas": [],
-  "texto": "Visor: modo noche",
-  "accion": ""
+  "texto": "Manual de usuario",
+  "accion": "F1"
  },
  {
   "grupo": "",
   "teclas": [],
-  "texto": "Conectar una IA (Claude, ChatGPT, local…)",
+  "texto": "Continuo → una página → dos páginas",
+  "accion": "Alt+Y"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Modo noche",
+  "accion": "Alt+I"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Primera página",
+  "accion": "Ctrl+Alt+Inicio"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Página anterior",
+  "accion": "Alt+RePág"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Página siguiente",
+  "accion": "Alt+AvPág"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Última página",
+  "accion": "Ctrl+Alt+Fin"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Acercar",
+  "accion": "Ctrl++"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Alejar",
+  "accion": "Ctrl+-"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Zoom al 100 %",
+  "accion": "Alt+0"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Ajustar a la página o al ancho",
+  "accion": "Alt+W"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Seleccionar texto",
+  "accion": "Alt+S"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Mover (mano)",
+  "accion": "Alt+H"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Marcadores del PDF",
+  "accion": "Alt+O"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Mostrar u ocultar las notas \\todo",
+  "accion": "Alt+Mayús+O"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Ampliar el visor",
+  "accion": "Alt+Z"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Sacar el visor a otra ventana",
+  "accion": "Alt+Mayús+W"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Abrir el PDF en otra aplicación",
+  "accion": "Alt+X"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Lista de comentarios",
+  "accion": "Alt+L"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Mostrar u ocultar los comentarios en las páginas",
+  "accion": "Alt+V"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Anotar: abrir o cerrar la barra",
+  "accion": "Alt+G"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Anotar: seleccionar y editar marcas",
+  "accion": "Alt+1"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Anotar: resaltar texto",
+  "accion": "Alt+2"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Anotar: subrayar texto",
+  "accion": "Alt+3"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Anotar: tachar texto",
+  "accion": "Alt+4"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Anotar: lápiz",
+  "accion": "Alt+5"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Anotar: rotulador",
+  "accion": "Alt+6"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Anotar: línea",
+  "accion": "Alt+J"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Anotar: flecha",
+  "accion": "Alt+Mayús+G"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Anotar: recuadro",
+  "accion": "Alt+Mayús+K"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Anotar: elipse",
+  "accion": "Alt+Mayús+P"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Anotar: cuadro de texto",
+  "accion": "Alt+7"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Anotar: comentario",
+  "accion": "Alt+8"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Anotar: borrador",
+  "accion": "Alt+9"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Anotar: láser",
+  "accion": "Alt+Mayús+Y"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Anotar: regla",
+  "accion": "Alt+Mayús+S"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Anotar: escuadra",
+  "accion": "Alt+Mayús+I"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Anotar: transportador",
+  "accion": "Alt+Mayús+T"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "Conectar una IA (Claude, ChatGPT, local)",
   "accion": "Ctrl+Alt+M"
  },
  {
@@ -839,19 +1517,25 @@
  {
   "grupo": "",
   "teclas": [],
-  "texto": "IA: siguiente cambio / cambio anterior",
-  "accion": "—"
+  "texto": "IA: siguiente cambio",
+  "accion": "Ctrl+Alt+Mayús+N"
  },
  {
   "grupo": "",
   "teclas": [],
-  "texto": "IA: aceptar / revertir todos sus cambios",
-  "accion": "—"
+  "texto": "IA: cambio anterior",
+  "accion": "Ctrl+Alt+Mayús+K"
  },
  {
   "grupo": "",
   "teclas": [],
-  "texto": "Manual de usuario",
-  "accion": "F1"
+  "texto": "IA: aceptar todos sus cambios",
+  "accion": "Ctrl+Alt+Mayús+Intro"
+ },
+ {
+  "grupo": "",
+  "teclas": [],
+  "texto": "IA: revertir todos sus cambios",
+  "accion": "Ctrl+Alt+Mayús+Retroceso"
  }
 ]

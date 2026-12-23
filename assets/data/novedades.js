@@ -13,6 +13,101 @@
    ========================================================================== */
 window.PYX_NOVEDADES = [
   {
+    version: "2.9.0",
+    fecha: "2026-12-23",
+    destacada: true,
+    titulo: "Historial de todos tus archivos, tablas que se editan en el PDF y pestañas en su ventana",
+    grupos: [
+      {
+        nombre: "Escribir y organizarse",
+        cambios: [
+          "**Historial de cambios de todos los archivos** (Ctrl+Mayús+H): la línea del tiempo del proyecto, también de los `.sty`, preámbulos, `.bib` y capítulos. Ves lo que había antes y lo que hay ahora, y vuelves a esa versión **solo en ese archivo**.",
+          "**Pestañas en ventanas independientes**: arrastra una pestaña fuera de Pyx y llévala a otro monitor. Es el mismo documento: se escribe, se deshace y se compila igual.",
+          "**Menú Archivo como el de Word**: recientes con buscador, información del documento, comparar versiones y exportar a PDF o Word. El botón de Word deja la pestaña Inicio.",
+          "**Un atajo para cada herramienta**, todos cambiables en *Configuración → Atajos de teclado*.",
+          "**Recordar u olvidar la sesión**: elige si Pyx continúa donde lo dejaste o empieza de cero.",
+        ],
+      },
+      {
+        nombre: "El visor",
+        cambios: [
+          "**Editar las tablas desde el PDF**: pulsa una celda y cambia su texto, añade o quita filas y columnas, alinea y pon líneas. El código se cambia solo.",
+          "**Comentarios como los del Acrobat clásico**: unidos al texto que seleccionas, discretos, sin salirse de la página y con su lista (Alt+L). Al recompilar siguen a sus palabras.",
+          "**Lápiz y rotulador rectos con Mayús**, un clic deja un punto, y las **reglas miden** la distancia y el ángulo de lo que trazas.",
+          "**El PDF sigue a la vista** al abrir un `.sty`, un `.bib` o cualquier archivo auxiliar, y el **modo noche** ya no cambia las imágenes.",
+        ],
+      },
+      {
+        nombre: "Word",
+        cambios: [
+          "**Más fiel con cualquier documento**: proyectos repartidos en archivos y paquetes propios, tablas con sus medidas, reglas y colores del PDF, páginas apaisadas, varias columnas, libros a doble cara y presentaciones.",
+          "**La IA solo interviene en lo que falla**, en partes pequeñas que caben en un modelo local, y cada propuesta se comprueba con el PDF antes de quedarse.",
+        ],
+      },
+      {
+        nombre: "Inteligencia artificial",
+        cambios: [
+          "**El chat funciona también con tu clave** de Claude, OpenAI, Gemini, Mistral u OpenRouter, además de los modelos locales, y conoce el documento que tienes delante.",
+          "**Respuestas mucho más rápidas con Ollama**, peticiones desde el clic derecho sobre una selección y botón «Insertar» en cada bloque de código.",
+        ],
+      },
+      {
+        nombre: "Corregido",
+        cambios: [
+          "Los proyectos de ejemplo venían vacíos en los instaladores: ahora están completos, en español y en inglés.",
+          "Con el LaTeX que instala Pyx, un documento con una imagen se quedaba sin PDF. Y «Compilado» ya no sale en verde si una celda de Python ha fallado.",
+          "La configuración ya no se pierde al reinstalar, y `import handcalcs.render` funciona en un Python recién preparado.",
+        ],
+      },
+    ],
+    en: {
+      titulo: "A history of all your files, tables you edit in the PDF and tabs in their own window",
+      grupos: [
+        {
+          nombre: "Writing and organising",
+          cambios: [
+            "**Change history of every file** (Ctrl+Shift+H): the project’s timeline, including `.sty` files, preambles, `.bib` files and chapters. See what was there before and what is there now, and go back to that version **in that file alone**.",
+            "**Tabs in separate windows**: drag a tab out of Pyx and take it to another monitor. It is the same document: you write, undo and compile just the same.",
+            "**A File menu like Word’s**: recent files with search, document information, comparing versions, and export to PDF or Word. The Word button leaves the Home tab.",
+            "**A shortcut for every tool**, all of them editable in *Settings → Keyboard shortcuts*.",
+            "**Remember or forget the session**: choose whether Pyx continues where you left off or starts afresh.",
+          ],
+        },
+        {
+          nombre: "The viewer",
+          cambios: [
+            "**Edit tables from the PDF**: click a cell and change its text, add or remove rows and columns, align and add rules. The code changes by itself.",
+            "**Comments like classic Acrobat’s**: tied to the text you select, discreet, never leaving the page, and with their list (Alt+L). They follow their words when you recompile.",
+            "**Straight pen and highlighter strokes with Shift**, a click leaves a dot, and the **rulers measure** the distance and angle of what you draw.",
+            "**The PDF stays in view** when you open a `.sty`, a `.bib` or any auxiliary file, and **night mode** no longer changes pictures.",
+          ],
+        },
+        {
+          nombre: "Word",
+          cambios: [
+            "**More faithful with any document**: projects split into files and packages of your own, tables with the PDF’s measures, rules and colours, landscape pages, several columns, two-sided books and slides.",
+            "**The AI only steps in where something is wrong**, in small parts that fit a local model, and each proposal is checked against the PDF before it stays.",
+          ],
+        },
+        {
+          nombre: "Artificial intelligence",
+          cambios: [
+            "**The chat also works with your key** for Claude, OpenAI, Gemini, Mistral or OpenRouter, besides local models, and it knows the document in front of you.",
+            "**Much faster answers with Ollama**, requests from a right click on a selection, and an “Insert” button on every code block.",
+          ],
+        },
+        {
+          nombre: "Fixed",
+          cambios: [
+            "The example projects came empty in the installers: they are now complete, in Spanish and in English.",
+            "With the LaTeX Pyx installs, a document with an image was left without a PDF. And “Compiled” no longer turns green when a Python cell has failed.",
+            "Settings are no longer lost when reinstalling, and `import handcalcs.render` works in a freshly set up Python.",
+          ],
+        },
+      ],
+    },
+  },
+  {
     version: "2.8.1",
     fecha: "2026-12-12",
     titulo: "Tus \\celda siguen siempre a su celda, el PDF se guarda solo y Word con todos sus estilos",

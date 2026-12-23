@@ -17,7 +17,7 @@ su historia, sus herramientas, las novedades de cada versión y el manual de usu
 
 | Página | Archivo | Qué cuenta |
 |---|---|---|
-| Portada | `index.html` | La historia de Pyx en once capítulos, con demostraciones que funcionan en el navegador: la hoja que se gira, el laboratorio con una memoria de cálculo de verdad, el grafo reactivo, los cuadernos vinculados, el corrector, el autocompletado, el pegado de tablas y las anotaciones del visor. |
+| Portada | `index.html` | La historia de Pyx en trece capítulos, con demostraciones que funcionan en el navegador: la hoja que se gira, el laboratorio con una memoria de cálculo de verdad, el grafo reactivo, los cuadernos vinculados, el corrector, el Excel con `\celda`, el autocompletado, el pegado de tablas y las anotaciones del visor. |
 | Manual | `manual/index.html` | El manual de usuario entero, con índice, buscador y prueba de atajos. **Se genera**; no se edita a mano (ver abajo). |
 | Novedades | `novedades/index.html` | Todas las versiones, a partir de `assets/data/novedades.js`. |
 | Privacidad | `privacidad/index.html` | Qué datos trata la web y qué conexiones hace la aplicación. |
