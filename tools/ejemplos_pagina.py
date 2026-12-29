@@ -65,11 +65,11 @@ EJEMPLOS = [
                  "unidades y las conversiones se hacen solas.",
         "muestra": [
             "Letras griegas y subíndices a partir de los nombres: <code>lamb_r</code> se escribe λ<sub>r</sub>.",
-            "<code>\\pyif</code> compara kPa con MPa sin conversiones a mano.",
+            "<code>\\pyif</code> compara kN/m² con MPa sin conversiones a mano.",
             "Una curva de pandeo con el punto del pilar y una tabla resumen.",
         ],
         "abrir": "calculo-con-unidades.pltx",
-        "fragmentos": [("calculo-con-unidades.pltx", [(62, 71)])],
+        "fragmentos": [("calculo-con-unidades.pltx", [(65, 74)])],
     },
     {
         "slug": "03-cuaderno-de-jupyter",

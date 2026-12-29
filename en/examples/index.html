@@ -177,7 +177,7 @@ in bending.</code></pre></figure>
   <div class="ej-grid">
     <div class="ej-text">
       <p>A single file with the most striking side of Pyx for a technical calculation: a footing and a column. <code>%%render</code> cells put the full development of each formula in the PDF; <code>%%render params</code> writes the data in columns. Every quantity carries its units and conversions happen by themselves.</p>
-      <ul class="ej-list"><li>Greek letters and subscripts from the names: <code>lamb_r</code> is written λ<sub>r</sub>.</li><li><code>\pyif</code> compares kPa with MPa without manual conversions.</li><li>A buckling curve with the column's point and a summary table.</li></ul>
+      <ul class="ej-list"><li>Greek letters and subscripts from the names: <code>lamb_r</code> is written λ<sub>r</sub>.</li><li><code>\pyif</code> compares kN/m² with MPa without manual conversions.</li><li>A buckling curve with the column's point and a summary table.</li></ul>
       <div class="ej-actions">
         <a class="key primary" href="../../ejemplos/descargas/02-handcalcs-and-units.zip" download><svg aria-hidden="true"><use href="#i-down"/></svg>Download .zip <span class="k-hint">3 KB</span></a>
         <a class="key" href="../../ejemplos/pdf/02-handcalcs-and-units.pdf">View the PDF</a>
@@ -193,11 +193,11 @@ in bending.</code></pre></figure>
 <span class="tk-magic">%%render</span>
 A = B**<span class="tk-num">2</span>
 W = B**<span class="tk-num">3</span> / <span class="tk-num">6</span>
-sigma_max = (N / A + M / W).to(u.kPa)
-sigma_min = (N / A - M / W).to(u.kPa)
+sigma_max = N / A + M / W
+sigma_min = N / A - M / W
 <span class="tk-cell">%#end</span>
 
-The maximum pressure is <span class="tk-py">\py</span>{round(sigma_max, 1)} and the allowable one <span class="tk-py">\py</span>{sigma_adm.to(u.kPa)}:
+The maximum pressure is <span class="tk-py">\py</span>{round(sigma_max.to(u.kPa), 1)}, and the allowable one, <span class="tk-py">\py</span>{sigma_adm.to(u.kPa)}:
 <span class="tk-py">\pyif</span>{sigma_max &lt;= sigma_adm}{the footing <span class="tk-cmd">\pass</span>.}{the footing <span class="tk-cmd">\fail</span>: it must be enlarged.}</code></pre></figure>
 </article>
 <article class="ej" id="03-jupyter-notebook" data-chapter="<b>03</b> · Only a Jupyter notebook">

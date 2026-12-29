@@ -177,9 +177,9 @@ a flexión.</code></pre></figure>
   <div class="ej-grid">
     <div class="ej-text">
       <p>Un solo archivo con lo más vistoso para un cálculo técnico: una zapata y un pilar. Las celdas <code>%%render</code> ponen en el PDF el desarrollo completo de cada fórmula; <code>%%render params</code> escribe los datos en columnas. Cada magnitud lleva sus unidades y las conversiones se hacen solas.</p>
-      <ul class="ej-list"><li>Letras griegas y subíndices a partir de los nombres: <code>lamb_r</code> se escribe λ<sub>r</sub>.</li><li><code>\pyif</code> compara kPa con MPa sin conversiones a mano.</li><li>Una curva de pandeo con el punto del pilar y una tabla resumen.</li></ul>
+      <ul class="ej-list"><li>Letras griegas y subíndices a partir de los nombres: <code>lamb_r</code> se escribe λ<sub>r</sub>.</li><li><code>\pyif</code> compara kN/m² con MPa sin conversiones a mano.</li><li>Una curva de pandeo con el punto del pilar y una tabla resumen.</li></ul>
       <div class="ej-actions">
-        <a class="key primary" href="descargas/02-handcalcs-y-unidades.zip" download><svg aria-hidden="true"><use href="#i-down"/></svg>Descargar .zip <span class="k-hint">3 KB</span></a>
+        <a class="key primary" href="descargas/02-handcalcs-y-unidades.zip" download><svg aria-hidden="true"><use href="#i-down"/></svg>Descargar .zip <span class="k-hint">4 KB</span></a>
         <a class="key" href="pdf/02-handcalcs-y-unidades.pdf">Ver el PDF</a>
         <a class="key" href="https://github.com/LorGIOO/Pyx-web/tree/main/ejemplos/src/02-handcalcs-y-unidades">Ver en GitHub</a>
       </div>
@@ -193,11 +193,11 @@ a flexión.</code></pre></figure>
 <span class="tk-magic">%%render</span>
 A = B**<span class="tk-num">2</span>
 W = B**<span class="tk-num">3</span> / <span class="tk-num">6</span>
-sigma_max = (N / A + M / W).to(u.kPa)
-sigma_min = (N / A - M / W).to(u.kPa)
+sigma_max = N / A + M / W
+sigma_min = N / A - M / W
 <span class="tk-cell">%#end</span>
 
-La tensión máxima es <span class="tk-py">\py</span>{round(sigma_max, 1)} y la admisible <span class="tk-py">\py</span>{sigma_adm.to(u.kPa)}:
+La tensión máxima es <span class="tk-py">\py</span>{round(sigma_max.to(u.kPa), 1)}, y la admisible, <span class="tk-py">\py</span>{sigma_adm.to(u.kPa)}:
 <span class="tk-py">\pyif</span>{sigma_max &lt;= sigma_adm}{la zapata <span class="tk-cmd">\cumple</span>.}{la zapata <span class="tk-cmd">\nocumple</span>: hay que agrandarla.}</code></pre></figure>
 </article>
 <article class="ej" id="03-cuaderno-de-jupyter" data-chapter="<b>03</b> · Solo un cuaderno de Jupyter">
