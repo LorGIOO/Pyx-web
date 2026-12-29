@@ -146,7 +146,7 @@ def write():
     <ol class="ej-steps" aria-label="How to use them">
       <li><b>Download</b> the <code>.zip</code> and unzip it wherever you like.</li>
       <li><b>Open</b> in Pyx the main file each one names.</li>
-      <li><b>Compile</b> with <span class="menu">Compile &amp; view</span> (Ctrl+Shift+B). The libraries they use come with the Python Pyx sets up.</li>
+      <li><b>Compile</b> with <span class="menu">Compile &amp; view</span> (Ctrl+Shift+B). If your Python lacks any library the example uses, click the <b>⚠ Missing</b> notice in the status bar and Pyx installs it.</li>
     </ol>
     <nav class="ej-index" aria-label="Examples"><ol>{index}</ol></nav>
 {body}

@@ -10,8 +10,8 @@
   <link rel="icon" href="../assets/img/logo.svg" type="image/svg+xml">
   <link rel="icon" href="../assets/img/favicon-32.png" sizes="32x32" type="image/png">
   <script>try{var t=localStorage.getItem('pyx-tema');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-  <link rel="stylesheet" href="../assets/css/base.css?v=20261223a">
-  <link rel="stylesheet" href="../assets/css/doc.css?v=20261223a">
+  <link rel="stylesheet" href="../assets/css/base.css?v=20261229a">
+  <link rel="stylesheet" href="../assets/css/doc.css?v=20261229a">
   <link rel="alternate" hreflang="es" href="https://lorgioo.github.io/Pyx-web/privacidad/">
   <link rel="alternate" hreflang="en" href="https://lorgioo.github.io/Pyx-web/en/privacy/">
 </head>
@@ -49,7 +49,7 @@
 
 <div class="doc-layout single">
   <main class="doc-body legal" id="contenido">
-    <p class="updated">Última actualización: 23 de diciembre de 2026</p>
+    <p class="updated">Última actualización: 29 de diciembre de 2026</p>
 
     <div class="summary">
       <ul>
@@ -80,8 +80,8 @@
       <table>
         <thead><tr><th>Cuándo</th><th>A dónde</th><th>Qué se envía</th></tr></thead>
         <tbody>
-          <tr><td>Unos segundos después de arrancar, y al pulsar <span class="ui-btn">Buscar actualizaciones</span></td><td><code>api.github.com</code>; <code>github.com</code> si descargas la versión nueva</td><td>Una consulta de cuál es la última versión publicada. El instalador descargado se comprueba con su huella SHA-256 antes de instalarse.</td></tr>
-          <tr><td>Al pulsar <span class="ui-btn">Preparar</span> en «Preparar Pyx»</td><td><code>github.com</code> (uv, Python independiente y Tectonic) y el índice de paquetes de Python, PyPI (las librerías)</td><td>Peticiones de descarga normales. Nada de tus documentos.</td></tr>
+          <tr><td>Unos segundos después de arrancar, y al pulsar <span class="ui-btn">Buscar actualizaciones</span></td><td><code>github.com</code>; <code>api.github.com</code> si lo anterior no responde o si recibes versiones de prueba</td><td>Una consulta de cuál es la última versión publicada. El instalador descargado se comprueba con su huella SHA-256 antes de instalarse.</td></tr>
+          <tr><td>Al pulsar <span class="ui-btn">Preparar</span> en «Preparar Pyx»</td><td><code>github.com</code> (uv, Python independiente y Tectonic) y el índice de paquetes de Python, PyPI</td><td>Peticiones de descarga normales. Nada de tus documentos.</td></tr>
           <tr><td>Cuando Tectonic compila un documento que necesita paquetes de <span class="latex">L<sup>a</sup>T<sub>e</sub>X</span> que aún no tiene</td><td>Los servidores de paquetes de Tectonic</td><td>La petición de esos paquetes. El documento se compila en tu equipo.</td></tr>
           <tr><td>Al pulsar <span class="ui-btn">Instalar …</span> en una librería que falta, o al usar <code>pip</code> en el terminal de Pyx</td><td>PyPI</td><td>El nombre de la librería que se instala.</td></tr>
           <tr><td>Solo si escribes un servidor en <span class="menu">Configuración → Comprobación del lenguaje → Servidor de LanguageTool</span></td><td>El servidor que hayas escrito</td><td>El texto del documento, para revisarlo. Con tu propio servidor (<code>http://localhost:8081</code>) no sale de tu equipo; con el público (<code>api.languagetool.org</code>) lo recibe LanguageTool.</td></tr>
@@ -114,6 +114,6 @@
   </div>
   <div class="endmark"><span>© <span data-year>2026</span> Pyx · Software libre</span><span>∎</span></div>
 </footer>
-<script src="../assets/js/common.js?v=20261223a"></script>
+<script src="../assets/js/common.js?v=20261229a"></script>
 </body>
 </html>

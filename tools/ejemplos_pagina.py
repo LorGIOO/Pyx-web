@@ -301,7 +301,7 @@ def escribir() -> None:
     <ol class="ej-steps" aria-label="Cómo se usan">
       <li><b>Descarga</b> el <code>.zip</code> y descomprímelo donde quieras.</li>
       <li><b>Abre</b> en Pyx el archivo principal que se indica en cada uno.</li>
-      <li><b>Compila</b> con <span class="menu">Compilar y ver</span> (Ctrl+Mayús+B). Las librerías que usan las trae el Python que prepara Pyx.</li>
+      <li><b>Compila</b> con <span class="menu">Compilar y ver</span> (Ctrl+Mayús+B). Si a tu Python le falta alguna biblioteca de las que usa el ejemplo, pulsa el aviso <b>⚠ Falta</b> de la barra de estado y Pyx la instala.</li>
     </ol>
     <nav class="ej-index" aria-label="Ejemplos"><ol>{indice}</ol></nav>
 {cuerpo}

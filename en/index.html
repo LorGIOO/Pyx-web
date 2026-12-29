@@ -19,8 +19,8 @@
   <script>try{var t=localStorage.getItem('pyx-tema');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
   <link rel="preload" href="../assets/fonts/cmu-serif-500-roman.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/jetbrains-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/css/base.css?v=20261223a">
-  <link rel="stylesheet" href="../assets/css/home.css?v=20261223a">
+  <link rel="stylesheet" href="../assets/css/base.css?v=20261229a">
+  <link rel="stylesheet" href="../assets/css/home.css?v=20261229a">
   <link rel="alternate" hreflang="es" href="https://lorgioo.github.io/Pyx-web/">
   <link rel="alternate" hreflang="en" href="https://lorgioo.github.io/Pyx-web/en/">
 </head>
@@ -70,7 +70,7 @@
   <div class="hero-stage">
     <div class="hero-copy">
       <div class="hero-step is-on" data-step="0">
-        <p class="eyebrow"><span>v2.9.0</span><span class="n">Windows · Linux · Free (MIT)</span></p>
+        <p class="eyebrow"><span>v3.0.0</span><span class="n">Windows · Linux · Free (MIT)</span></p>
         <h1 class="hero-title">
           <span class="glyphs" aria-hidden="true"><i class="g-cursor"></i><svg class="g-int" viewBox="10 -4 62 106"><path d="M67.2 16.93C67.2-1.91 41.1-1.91 41.1 23.21V73.46C41.1 98.59 15 98.59 15 79.74"/></svg><i class="g-run"></i></span>
           <span class="word">Pyx</span>
@@ -211,7 +211,7 @@
       </div>
       <div class="gest-visual" aria-hidden="true">
         <div class="win">
-          <div class="win-bar"><span></span><span></span><span></span><b>report.pltx — Pyx 2.9.0</b></div>
+          <div class="win-bar"><span></span><span></span><span></span><b>report.pltx — Pyx 3.0.0</b></div>
           <div class="win-body">
             <div class="win-editor">
               <div class="wl"><em>14</em><span class="tk-cmd">\section</span>{Input data}</div>
@@ -638,7 +638,7 @@
     <header class="chap-head reveal">
       <p class="eyebrow"><span>§ 11</span><span class="n">Nothing to set up</span></p>
       <h2>No Python or <span class="latex">L<sup>a</sup>T<sub>e</sub>X</span>? <em>One&nbsp;click.</em></h2>
-      <p class="chap-sub">If you already have them (Anaconda, python.org, MiKTeX, TeX Live…), Pyx finds them and uses them. If not, it sets them up in its own folder, without touching the system or the PATH.</p>
+      <p class="chap-sub">If you already have them (Anaconda, python.org, MiKTeX, TeX Live…), Pyx finds them and uses them. If not, it sets them up in its own folder, without touching the system or the PATH. Python libraries are your choice: if your document lacks one, Pyx says so and installs it with another click.</p>
     </header>
 
     <div class="setup">
@@ -648,9 +648,9 @@
           <li data-t="0"><span class="dim">checking…</span> Python: <span class="bad">not found</span> · LaTeX: <span class="bad">not found</span></li>
           <li data-t="1"><span class="arr">↓</span> uv, the fast Python installer <span class="ok">done</span></li>
           <li data-t="2"><span class="arr">↓</span> standalone Python 3.12 <span class="ok">done</span></li>
-          <li data-t="3"><span class="arr">↓</span> numpy scipy sympy pandas matplotlib<br><span class="pad"></span>handcalcs pint openpyxl ipython jedi <span class="ok">done</span></li>
-          <li data-t="4"><span class="arr">↓</span> Tectonic, LaTeX in a single program (30 MB) <span class="ok">done</span></li>
-          <li data-t="5"><span class="ok">✓</span> Pyx now uses that Python and that LaTeX. The PATH is unchanged.</li>
+          <li data-t="3"><span class="arr">↓</span> Tectonic, LaTeX in a single program (30 MB) <span class="ok">done</span></li>
+          <li data-t="4"><span class="ok">✓</span> Pyx now uses that Python and that LaTeX. The PATH is unchanged.</li>
+          <li data-t="5"><span class="bad">⚠ Missing:</span> pandas, matplotlib <span class="dim">· one click on the notice</span> <span class="ok">installed</span></li>
         </ol>
         <div class="term-progress"><i data-term-bar></i></div>
       </div>
@@ -733,7 +733,7 @@
         <span class="key dl-key">Download for Linux</span>
       </a>
     </div>
-    <p class="dl-req caption reveal">Requirements: 4&nbsp;GB of memory and about 600&nbsp;MB of disk if Pyx sets up its own Python (200&nbsp;MB if you use one you already have). Internet only the first time and to look for updates. First time? Start with <a href="manual/#cap-installation-and-first-start">chapter 2 of the manual</a> and open one of the <a href="examples/">example projects</a>.</p>
+    <p class="dl-req caption reveal">Requirements: 4&nbsp;GB of memory and about 300&nbsp;MB of disk if Pyx sets up its own Python (200&nbsp;MB if you use one you already have). Internet only the first time and to look for updates. First time? Start with <a href="manual/#cap-installation-and-first-start">chapter 2 of the manual</a> and open one of the <a href="examples/">example projects</a>.</p>
   </div>
 </section>
 
@@ -753,8 +753,8 @@
   <div class="endmark"><span>© <span data-year>2026</span> Pyx · Free software</span><span>∎</span></div>
 </footer>
 
-<script src="../assets/data/novedades.js?v=20261223a"></script>
-<script src="../assets/js/common.js?v=20261223a"></script>
-<script src="../assets/js/home.js?v=20261223a"></script>
+<script src="../assets/data/novedades.js?v=20261229a"></script>
+<script src="../assets/js/common.js?v=20261229a"></script>
+<script src="../assets/js/home.js?v=20261229a"></script>
 </body>
 </html>

@@ -147,3 +147,7 @@ table.shortcuts tr.match td { background: var(--hl); }
 .legal .summary ul { margin: 0; padding-left: 1.2em; }
 .legal .summary li { margin: .4em 0; }
 .legal .updated { font: 13px var(--mono); color: var(--ink-3); }
+
+/* En el móvil, el código largo se parte o se desplaza dentro de su caja. */
+.doc-body > pre { overflow-x: auto; }
+@media (max-width: 700px) { p code, li code, dd code, dt code, td code { white-space: normal; overflow-wrap: anywhere; } }

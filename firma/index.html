@@ -10,8 +10,8 @@
   <link rel="icon" href="../assets/img/logo.svg" type="image/svg+xml">
   <link rel="icon" href="../assets/img/favicon-32.png" sizes="32x32" type="image/png">
   <script>try{var t=localStorage.getItem('pyx-tema');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-  <link rel="stylesheet" href="../assets/css/base.css?v=20261223a">
-  <link rel="stylesheet" href="../assets/css/doc.css?v=20261223a">
+  <link rel="stylesheet" href="../assets/css/base.css?v=20261229a">
+  <link rel="stylesheet" href="../assets/css/doc.css?v=20261229a">
   <link rel="alternate" hreflang="es" href="https://lorgioo.github.io/Pyx-web/firma/">
   <link rel="alternate" hreflang="en" href="https://lorgioo.github.io/Pyx-web/en/signing/">
 </head>
@@ -76,8 +76,8 @@
     <h2 id="privacy">Privacy policy</h2>
     <p>Pyx has no telemetry, no crash reporting and no user accounts, and it never uploads the user’s documents. It connects to other networked systems only in these cases:</p>
     <ul>
-      <li><strong>Update check:</strong> a few seconds after start-up, and when the user clicks “Check for updates”, Pyx asks <code>api.github.com</code> for the latest published release. If the user installs it, the installer is downloaded from <code>github.com</code> and verified with its SHA-256 hash.</li>
-      <li><strong>Setup, on request:</strong> when the user clicks “Prepare”, Pyx downloads uv, a standalone Python and Tectonic from GitHub and Python packages from PyPI; Tectonic downloads the LaTeX packages a document needs the first time it compiles it.</li>
+      <li><strong>Update check:</strong> a few seconds after start-up, and when the user clicks “Check for updates”, Pyx asks <code>github.com</code> for the latest published release (and <code>api.github.com</code> if that does not answer or if the user receives test versions). If the user installs it, the installer is downloaded from <code>github.com</code> and verified with its SHA-256 hash.</li>
+      <li><strong>Setup, on request:</strong> when the user clicks “Prepare”, Pyx downloads uv, a standalone Python (with no libraries) and Tectonic from GitHub, and pip from PyPI; Tectonic downloads the LaTeX packages a document needs the first time it compiles it.</li>
       <li><strong>Installing a missing package, on request:</strong> the package name is sent to PyPI.</li>
       <li><strong>LanguageTool, only if configured by the user:</strong> the document text is sent to the server the user enters (their own server, or the public one at <code>api.languagetool.org</code>).</li>
     </ul>
@@ -103,6 +103,6 @@
   </div>
   <div class="endmark"><span>© <span data-year>2026</span> Pyx · Software libre</span><span>∎</span></div>
 </footer>
-<script src="../assets/js/common.js?v=20261223a"></script>
+<script src="../assets/js/common.js?v=20261229a"></script>
 </body>
 </html>

@@ -1117,7 +1117,7 @@
     if (!box || !data?.length) return;
     const v0 = data[0];
     const v = EN && v0.en ? { ...v0, ...v0.en } : v0;
-    const md = (s) => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+    const md = (s) => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/(^|[^*\w])\*([^*\s][^*<]*)\*(?![*\w])/g, '$1<em>$2</em>');
     const fecha = new Date(`${v.fecha}T12:00:00`).toLocaleDateString(EN ? 'en-GB' : 'es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
     $('[data-news-title]').innerHTML = `Pyx ${esc(v.version)}. <em>${esc(v.titulo.split(':')[0])}.</em>`;
     box.insertAdjacentHTML('beforebegin', `<p class="eyebrow" style="margin:-36px 0 28px"><span>${esc(fecha)}</span><span class="n">${esc(v.titulo.includes(':') ? v.titulo.split(':').slice(1).join(':').trim() : '')}</span></p>`);

@@ -53,7 +53,7 @@ PRIVACY = '''<header class="page-head">
 
 <div class="doc-layout single">
   <main class="doc-body legal" id="contenido">
-    <p class="updated">Last updated: 23 December 2026</p>
+    <p class="updated">Last updated: 29 December 2026</p>
 
     <div class="summary">
       <ul>
@@ -78,14 +78,14 @@ PRIVACY = '''<header class="page-head">
     <p>The lab, the spell checker, completion, table pasting and annotations run entirely in your browser, with JavaScript. What you type, paste or draw is neither saved nor sent, and it disappears when you close the page.</p>
 
     <h2 id="app">3. The Pyx application</h2>
-    <p>Pyx works offline. It asks for no registration, sends no usage statistics or error reports, and does not upload your documents anywhere, unless you use a cloud AI (see the table). What you write, your data and your results stay in your project folders and in Pyx’s data folder on your computer: <code>%LOCALAPPDATA%\\com.pyx.studio</code> on Windows and <code>~/.local/share/pyx</code> on Linux. The settings are kept in <code>%APPDATA%\\Pyx\\config.json</code> (<code>~/.config/Pyx</code> on Linux). When you uninstall Pyx, the uninstaller offers to delete the data folder.</p>
+    <p>Pyx works offline. It asks for no registration, sends no usage statistics or error reports, and does not upload your documents anywhere, unless you use a cloud AI (see the table). What you write, your data and your results stay in your project folders and in Pyx’s data folder on your computer, which also holds the change history of your files: <code>%LOCALAPPDATA%\\com.pyx.studio</code> on Windows and <code>~/.local/share/pyx</code> on Linux. The settings are kept in <code>%APPDATA%\\Pyx\\config.json</code> (<code>~/.config/Pyx</code> on Linux). When you uninstall Pyx, the uninstaller offers to delete the data folder.</p>
     <p>These are all the connections it makes, and when:</p>
     <div class="table-wrap">
       <table>
         <thead><tr><th>When</th><th>Where to</th><th>What is sent</th></tr></thead>
         <tbody>
-          <tr><td>A few seconds after start-up, and when you press <span class="ui-btn">Check for updates</span></td><td><code>api.github.com</code>; <code>github.com</code> if you download the new version</td><td>A query for the latest published version. The downloaded installer is checked with its SHA-256 fingerprint before it is installed.</td></tr>
-          <tr><td>When you press <span class="ui-btn">Set up</span> in «Set up Pyx»</td><td><code>github.com</code> (uv, standalone Python and Tectonic) and the Python Package Index, PyPI (the libraries)</td><td>Normal download requests. Nothing from your documents.</td></tr>
+          <tr><td>A few seconds after start-up, and when you press <span class="ui-btn">Check for updates</span></td><td><code>github.com</code>; <code>api.github.com</code> if that does not answer or if you receive test versions</td><td>A query for the latest published version. The downloaded installer is checked with its SHA-256 fingerprint before it is installed.</td></tr>
+          <tr><td>When you press <span class="ui-btn">Set up</span> in «Set up Pyx»</td><td><code>github.com</code> (uv, standalone Python and Tectonic) and the Python Package Index, PyPI</td><td>Normal download requests. Nothing from your documents.</td></tr>
           <tr><td>When Tectonic compiles a document that needs <span class="latex">L<sup>a</sup>T<sub>e</sub>X</span> packages it does not have yet</td><td>Tectonic’s package servers</td><td>The request for those packages. The document is compiled on your computer.</td></tr>
           <tr><td>When you press <span class="ui-btn">Install …</span> for a missing library, or use <code>pip</code> in Pyx’s terminal</td><td>PyPI</td><td>The name of the library being installed.</td></tr>
           <tr><td>Only if you type a server in <span class="menu">Settings → Proofing → LanguageTool server</span></td><td>The server you typed</td><td>The document’s text, to check it. With your own server (<code>http://localhost:8081</code>) it does not leave your computer; with the public one (<code>api.languagetool.org</code>) LanguageTool receives it.</td></tr>

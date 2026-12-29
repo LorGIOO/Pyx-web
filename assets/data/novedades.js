@@ -13,6 +13,81 @@
    ========================================================================== */
 window.PYX_NOVEDADES = [
   {
+    version: "3.0.0",
+    fecha: "2026-12-29",
+    destacada: true,
+    titulo: "Lo de siempre, más fiable: sin números viejos en el PDF y un Word colocado como tu documento",
+    grupos: [
+      {
+        nombre: "Cálculo",
+        cambios: [
+          "**Sin números viejos en el PDF**: al cambiar una celda, un cuaderno vinculado o un libro de Excel podía quedarse algún valor anterior. Ahora se recalcula todo lo que depende del cambio, y solo eso.",
+          "**`\\py{}` sin ruido**: listas, matrices y magnitudes con unidades siguen la misma regla que un número suelto (`0.3`, no `0.30000000000000004`), y las tablas de pandas aguantan `%`, `_` y `&`.",
+          "**Excel**: las fórmulas de libros guardados sin resultados y los formatos de número poco habituales salen como en Excel.",
+        ],
+      },
+      {
+        nombre: "Exportar",
+        cambios: [
+          "**Word, colocado como en el PDF**: cada párrafo, tabla y figura a su altura, encabezados y pies de verdad, la letra de LaTeX dentro del archivo y las mismas líneas por párrafo.",
+          "**También cartas, exámenes, currículums y artículos con varios autores**, que antes salían a medias.",
+          "**Exportar el PDF guarda lo que hay escrito ahora**, no la última compilación, y cada imagen se guarda en su formato.",
+        ],
+      },
+      {
+        nombre: "Python",
+        cambios: [
+          "**Pyx solo necesita Python**: *Preparar Pyx* ya no instala bibliotecas por su cuenta. Las que use cada documento las instalas tú, con un clic en el aviso. Las que ya tengas no se tocan.",
+          "**handcalcs 1 o 2**, la que tengas instalada.",
+        ],
+      },
+      {
+        nombre: "Corregido",
+        cambios: [
+          "**Comparar versiones** da PDF también cuando el texto cambiado tiene unidades, citas, colores o celdas.",
+          "**Arranque más rápido**: el corrector ortográfico ya no detiene la ventana al abrir Pyx.",
+          "Al editar una tabla desde el visor, una primera celda escrita entre llaves ya no sale vacía.",
+        ],
+      },
+    ],
+    en: {
+      titulo: "The same tools, more dependable: no old numbers in the PDF and a Word file laid out like your document",
+      grupos: [
+        {
+          nombre: "Calculation",
+          cambios: [
+            "**No old numbers in the PDF**: after changing a cell, a linked notebook or an Excel workbook, an earlier value could remain. Now everything that depends on the change is computed again, and only that.",
+            "**`\\py{}` without noise**: lists, matrices and quantities with units follow the same rule as a single number (`0.3`, not `0.30000000000000004`), and pandas tables cope with `%`, `_` and `&`.",
+            "**Excel**: formulas of workbooks saved without results and the less common number formats come out as in Excel.",
+          ],
+        },
+        {
+          nombre: "Exporting",
+          cambios: [
+            "**Word, laid out as in the PDF**: every paragraph, table and figure at its height, real headers and footers, LaTeX’s typeface inside the file and the same lines per paragraph.",
+            "**Letters, exams, CVs and articles with several authors too**, which used to come out half done.",
+            "**Exporting the PDF saves what is written now**, not the last compile, and each picture is saved in its own format.",
+          ],
+        },
+        {
+          nombre: "Python",
+          cambios: [
+            "**Pyx only needs Python**: *Set up Pyx* no longer installs libraries on its own. The ones each document uses are yours to install, with one click on the notice. Those you already have are not touched.",
+            "**handcalcs 1 or 2**, whichever you have installed.",
+          ],
+        },
+        {
+          nombre: "Fixed",
+          cambios: [
+            "**Compare versions** also gives a PDF when the changed text has units, citations, colours or cells.",
+            "**A faster start**: the spell checker no longer holds the window while Pyx opens.",
+            "When editing a table from the viewer, a first cell written in braces no longer comes out empty.",
+          ],
+        },
+      ],
+    },
+  },
+  {
     version: "2.9.0",
     fecha: "2026-12-23",
     destacada: true,

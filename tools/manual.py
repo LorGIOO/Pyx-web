@@ -29,15 +29,15 @@ RAIZ = Path(__file__).resolve().parent.parent
 # Valores que calcularon las celdas del manual la última vez que se compiló.
 # Si el manual cambia de versión, basta con actualizarlos aquí.
 VALORES_PY = {
-    "fecha": "23 de diciembre de 2026",
+    "fecha": "29 de diciembre de 2026",
     "mes_anio": "diciembre de 2026",
     "version_python": "3.13.18",
-    "version_numpy": "2.5.5",
+    "version_numpy": "2.6.0",
     'f"{flecha:.2f}"': "7.69",
     'f"{admisible:.1f}"': "10.0",
 }
 VALORES_PYIF = {"flecha <= admisible": True}
-VALORES_PY_EN = dict(VALORES_PY, fecha="December 23, 2026", mes_anio="December 2026")
+VALORES_PY_EN = dict(VALORES_PY, fecha="December 29, 2026", mes_anio="December 2026")
 
 # --en: the English manual (manual-pyx-en.pltx) into en/manual/.
 EN = "--en" in sys.argv
@@ -660,16 +660,16 @@ PLANTILLA_EN = [
     ('content="Todo Pyx, capítulo a capítulo."', 'content="All of Pyx, chapter by chapter."'),
     ('<a href="../manual/" aria-current="page">Manual</a>', '<a href="./" aria-current="page">Manual</a>'),
     ('<span class="n">Escrito y compilado con Pyx</span>', '<span class="n">Written and compiled with Pyx</span>'),
+    ('<span>Versión ', '<span>Version '),
     ("<h1>Manual de <em>usuario</em></h1>", "<h1>User <em>manual</em></h1>"),
     ('href="manual-pyx.pdf"', 'href="pyx-user-manual.pdf"'),
     (">Manual en PDF <span", ">Manual as PDF <span"),
     ('href="#cap-atajos-de-teclado">', 'href="#cap-keyboard-shortcuts">'),
-    ("<span>Versión 2.2.1</span>", "<span>Version 2.2.1</span>"),
-    (">1,8 MB</span>", ">1.8 MB</span>"),
+    (">3,3 MB</span>", ">3.1 MB</span>"),
     ("<p class=\"lede\">Todo Pyx, capítulo a capítulo: desde instalarlo hasta el último atajo de teclado. Es el mismo texto que el PDF, que se escribió en Pyx con celdas de Python que se ejecutaron al compilarlo.</p>",
      "<p class=\"lede\">All of Pyx, chapter by chapter: from installing it to the last keyboard shortcut. It is the same text as the PDF, which was written in Pyx with Python cells that ran when it was compiled.</p>"),
-    ('content="El manual de usuario completo de Pyx 2.2: instalación, la interfaz, LaTeX, celdas de Python, \\py{} y \\pyif, cuadernos de Jupyter, datos de Excel, ejecución reactiva, compilación, el visor de PDF, macros, configuración y atajos."',
-     'content="The complete Pyx 2.2 user manual: installation, the interface, LaTeX, Python cells, \\py{} and \\pyif, Jupyter notebooks, Excel data, reactive execution, compiling, the PDF viewer, macros, settings and shortcuts."'),
+    ('content="El manual de usuario completo de Pyx 3.0: instalación, la interfaz, LaTeX, celdas de Python, \\py{} y \\pyif, cuadernos de Jupyter, datos de Excel, ejecución reactiva, compilación, el visor de PDF, macros, configuración y atajos."',
+     'content="The complete Pyx 3.0 user manual: installation, the interface, LaTeX, Python cells, \\py{} and \\pyif, Jupyter notebooks, Excel data, reactive execution, compiling, the PDF viewer, macros, settings and shortcuts."'),
     ('href="#cap-solucion-de-problemas">Solución de problemas</a>', 'href="#cap-troubleshooting">Troubleshooting</a>'),
     ('aria-label="Índice del manual"', 'aria-label="Contents of the manual"'),
     ('placeholder="Buscar en el manual" aria-label="Buscar en el manual"', 'placeholder="Search the manual" aria-label="Search the manual"'),
